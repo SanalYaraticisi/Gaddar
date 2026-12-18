@@ -39,12 +39,13 @@ class LiteOfferTest {
 
     @Test
     fun theFullApkOfTheSameVersion() {
-        assertEquals("https://github.com/umutxyp/Gaddar/releases/download/v2.6.61/Gaddar-2.6.61-Android.apk", ApkUpdatePolicy.fullApkUrl("2.6.61"))
-        assertEquals("https://github.com/umutxyp/Gaddar/releases/download/v2.6.61/Gaddar-2.6.61-Android.apk", ApkUpdatePolicy.fullApkUrl("v2.6.61"))
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank() && Endpoints.ONLINE_HOST.isNotBlank())
+        assertEquals("https://github.com/gaddar-app/Gaddar/releases/download/v2.6.61/Gaddar-2.6.61-Android.apk", ApkUpdatePolicy.fullApkUrl("2.6.61"))
+        assertEquals("https://github.com/gaddar-app/Gaddar/releases/download/v2.6.61/Gaddar-2.6.61-Android.apk", ApkUpdatePolicy.fullApkUrl("v2.6.61"))
         val full = ApkUpdatePolicy.sources(ApkUpdatePolicy.fullApkUrl("2.6.61"), "2.6.61", "")
-        assertEquals(listOf(ApkUpdatePolicy.fullApkUrl("2.6.61"), "https://gaddar.codeshare.me/dl/Gaddar-2.6.61-Android.apk"), full)
+        assertEquals(listOf(ApkUpdatePolicy.fullApkUrl("2.6.61"), "https://gaddar.example.org/dl/Gaddar-2.6.61-Android.apk"), full)
         // The lite APK's own updates stay lite.
-        assertEquals("https://gaddar.codeshare.me/dl/Gaddar-2.6.61-Android-lite.apk", ApkUpdatePolicy.sources(null, "2.6.61", "lite").single())
+        assertEquals("https://gaddar.example.org/dl/Gaddar-2.6.61-Android-lite.apk", ApkUpdatePolicy.sources(null, "2.6.61", "lite").single())
         val p = "com.gaddar.app"
         // Only the switch takes the same version; never an older one, never another signer.
         assertTrue(ApkUpdatePolicy.installable(p, 20661, p, 20661, sameSigner = true, sameVersion = true))

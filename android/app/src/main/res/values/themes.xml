@@ -18,7 +18,7 @@
         <item name="accentSoft">@color/accent_soft</item>
         <item name="accentLine">@color/accent_line</item>
         <item name="accentButtonStart">@color/brand_royal</item>
-        <item name="accentButtonEnd">@color/accent</item>
+        <item name="accentButtonEnd">@color/accent_deep</item>
     </style>
 
     <style name="Theme.Gaddar.Dialog" parent="android:Theme.Material.Dialog.Alert">

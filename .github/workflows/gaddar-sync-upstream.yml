@@ -1,0 +1,130 @@
+# Gaddar: orijinal projede (upstream) yeni sürüm çıkınca değişiklikleri alır,
+# Gaddar markasını yeniden uygular, debug APK'yı derler ve bu depoda sürüm
+# olarak yayınlar. Uygulama güncellemeleri bu deponun "releases" sayfasından
+# kontrol eder (GADDAR_REPO = bu depo).
+#
+# Kurulum: depo Settings → Actions → General → "Workflow permissions" → Read and
+# write. İmzalı (release) APK için ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD /
+# ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD gizli değişkenlerini ekleyin; yoksa
+# debug anahtarıyla imzalanır (telefon, farklı anahtarla imzalı sürümü üzerine
+# kurmaz; başından itibaren tek anahtar kullanın).
+name: Gaddar – upstream senkron ve sürüm
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 6 saatte bir
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Zorla alınacak upstream etiketi (boş: en yeni sürüm)"
+        required: false
+        default: ""
+
+env:
+  UPSTREAM: https://github.com/umutxyp/Shroudly.git
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upstream'de yeni sürüm var mı?
+        id: up
+        run: |
+          set -e
+          want="${{ github.event.inputs.tag }}"
+          if [ -z "$want" ]; then
+            want=$(git ls-remote --tags --refs "$UPSTREAM" 'v*' | awk -F/ '{print $NF}' | sort -V | tail -1)
+          fi
+          have=$(cat .upstream-version 2>/dev/null || echo none)
+          echo "upstream=$want" >> "$GITHUB_OUTPUT"
+          echo "have=$have"    >> "$GITHUB_OUTPUT"
+          if [ "$want" = "$have" ] && [ -z "${{ github.event.inputs.tag }}" ]; then
+            echo "new=false" >> "$GITHUB_OUTPUT"; echo "Zaten $have sürümündeyiz."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"; echo "Yeni upstream sürümü: $want (bizde $have)"
+          fi
+
+      - name: Upstream'i birleştir ve markayı yeniden uygula
+        if: steps.up.outputs.new == 'true'
+        run: |
+          set -e
+          git config user.name "gaddar-bot"
+          git config user.email "gaddar-bot@users.noreply.github.com"
+          git remote add upstream "$UPSTREAM"
+          git fetch upstream "refs/tags/${{ steps.up.outputs.upstream }}:refs/tags/upstream-${{ steps.up.outputs.upstream }}"
+          # Upstream'in eski paket yolu (me/codeshare/shroudly) bizde com/gaddar/app:
+          # yeniden adlandırma takibi için eşik düşürülür.
+          if ! git -c merge.renameLimit=20000 -c diff.renameLimit=20000 merge --no-edit -X find-renames=30% "upstream-${{ steps.up.outputs.upstream }}"; then
+            # Upstream'in kendi CI dosyaları (silinmişti) ve LICENSE dışı çakışmalar elle çözülür.
+            for f in $(git diff --name-only --diff-filter=U); do
+              case "$f" in .github/*) git rm -q -f "$f" ;; esac
+            done
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "::error::Birleştirme çakıştı; elle çözülmesi gerekiyor (git merge upstream-${{ steps.up.outputs.upstream }})."
+              git diff --name-only --diff-filter=U
+              exit 1
+            fi
+            git commit --no-edit
+          fi
+          python3 scripts/gaddar-rebrand.py
+          node android/scripts/gen-strings.js
+          echo "${{ steps.up.outputs.upstream }}" > .upstream-version
+          git add -A
+          git commit -m "Upstream ${{ steps.up.outputs.upstream }} alındı, Gaddar markası yeniden uygulandı" || true
+
+      - uses: actions/setup-java@v4
+        if: steps.up.outputs.new == 'true'
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-node@v4
+        if: steps.up.outputs.new == 'true'
+        with: { node-version: "20" }
+      - uses: android-actions/setup-android@v3
+        if: steps.up.outputs.new == 'true'
+
+      - name: Derle
+        if: steps.up.outputs.new == 'true'
+        env:
+          GADDAR_REPO: ${{ github.repository }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          cd android
+          node scripts/fetch-hev.js
+          chmod +x gradlew
+          ver=$(node -p "require('../package.json').version")
+          mkdir -p ../dist
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks" ./gradlew --no-daemon assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk "../dist/Gaddar-$ver-Android.apk"
+          else
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "../dist/Gaddar-$ver-Android.apk"
+          fi
+          echo "VER=$ver" >> "$GITHUB_ENV"
+
+      - name: Değişiklikleri gönder
+        if: steps.up.outputs.new == 'true'
+        run: |
+          git push origin HEAD:${{ github.ref_name }}
+          git tag -f "v$VER" && git push -f origin "v$VER"
+
+      - name: Sürüm yayınla
+        if: steps.up.outputs.new == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VER }}
+          name: Gaddar ${{ env.VER }}
+          body: "Upstream ${{ steps.up.outputs.upstream }} temel alınarak otomatik derlendi."
+          files: dist/Gaddar-*-Android.apk

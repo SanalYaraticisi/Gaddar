@@ -21,8 +21,8 @@ import javax.net.ssl.SSLSocketFactory
 
 /*
  * "Something not working?" (ReportActivity): what the user wrote, a few facts
- * about the device and the log (Diagnostics.report), sent to codeshare.me
- * (POST /api/gaddar/report, on Codeshare's own server), which mails it to
+ * about the device and the log (Diagnostics.report), sent to the report server
+ * (POST Endpoints.REPORT_PATH, on the project's own server), which mails it to
  * the developer and keeps nothing. Only when the user taps Send, after
  * reading what goes. The same as the desktop's (electron/report.js) and the
  * Apple app's: the same body, limits and reference numbers.
@@ -243,7 +243,7 @@ object Report {
         return n
     }
 
-    /* The proof of work the server asks of every report (codeshare.me,
+    /* The proof of work the server asks of every report (the report server,
      * server/gaddar/report.ts powOk): "<unix seconds>.<nonce>" such that
      * SHA-256 of "gaddar-report-v1\n<seconds>\n<SHA-256 of the body, hex>\n
      * <nonce>" starts with POW_BITS zero bits. About a second on a slow TV;

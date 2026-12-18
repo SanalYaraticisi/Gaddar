@@ -1384,6 +1384,7 @@ open class MainActivity : Activity() {
     }
 
     private fun open(url: String) {
+        if (url.isBlank()) return
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (_: ActivityNotFoundException) {

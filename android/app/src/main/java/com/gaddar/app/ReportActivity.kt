@@ -240,7 +240,7 @@ class ReportActivity : Activity() {
                 "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})", "${Build.MANUFACTURER} ${Build.MODEL}", lang, log)
             var r = Report.send(body, "$platform/${BuildConfig.VERSION_NAME}", Protection.socksPort, Protection.socksAuth)
             // Not through the usual way, with Tor ready: once more through
-            // Tor (Russia's networks slow Cloudflare, where codeshare.me is,
+            // Tor (Russia's networks slow Cloudflare, where the report server is,
             // down until nothing gets through, other VPNs there with it).
             val torDone = if (!r.ok && r.error == "network" && Protection.socksPort > 0) torForReport(ctx) else null
             if (torDone != null) {

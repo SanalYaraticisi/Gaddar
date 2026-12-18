@@ -29,12 +29,12 @@ import javax.net.ssl.SSLSocketFactory
  * and the build made for Play, never ask GitHub (InstallSource).
  */
 object UpdateCheck {
-    const val REPO_URL = "https://github.com/umutxyp/Gaddar"
-    const val RELEASES_URL = "$REPO_URL/releases"
+    val REPO_URL: String get() = Endpoints.REPO_URL
+    val RELEASES_URL: String get() = if (Endpoints.REPO.isBlank()) "" else "$REPO_URL/releases"
     const val PRIVACY_URL = Endpoints.PRIVACY
     private const val API_HOST = "api.github.com"
-    private const val API_PATH = "/repos/umutxyp/Gaddar/releases/latest"
-    // Gaddar's download server serves the latest release's files by name
+    private val API_PATH: String get() = "/repos/${Endpoints.REPO}/releases/latest"
+    // The app's download server serves the latest release's files by name
     // (server/stats/server.js); its update feed carries the version.
     private const val MIRROR_HOST = OnlineHttp.HOST
     private const val MIRROR_FEED = "/dl/latest.yml"

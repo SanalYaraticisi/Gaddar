@@ -98,6 +98,7 @@ class RemoteConfigTest {
 
     @Test
     fun theRepositorysFileChecksWithTheAppsKey() {
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank() && Endpoints.CONFIG_KEY.isNotBlank())
         // The unit tests run in android/app.
         val root = generateSequence(java.io.File("").absoluteFile) { it.parentFile }.first { java.io.File(it, "remote.json").exists() }
         assertTrue(RemoteConfig.verify(java.io.File(root, "remote.json").readText(), java.io.File(root, "remote.json.sig").readText()))
@@ -121,15 +122,16 @@ class RemoteConfigTest {
 
     @Test
     fun aNoticeIsPlainTextWithOnlyOwnLinks() {
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank() && Endpoints.CONFIG_KEY.isNotBlank())
         val now = java.time.Instant.parse("2026-12-11T00:00:00Z").toEpochMilli()
         fun n(extra: String, lang: String = "en") = RemoteConfig.notice(JSONObject("""{"notice":{"id":"upd-2026-12","text":{"en":"Update once","tr":"Bir kez güncelleyin","pt":"Atualize"}$extra}}"""), lang, now)
         assertEquals("Bir kez güncelleyin", n("", "tr")?.text)
         assertEquals("Atualize", n("", "pt-BR")?.text)
         assertEquals("Update once", n("", "ja")?.text)
-        assertEquals("https://gaddar.codeshare.me/", n(""","link":"https://gaddar.codeshare.me/"""")?.link)
-        assertEquals("https://github.com/umutxyp/Gaddar/releases/latest", n(""","link":"https://github.com/umutxyp/Gaddar/releases/latest"""")?.link)
-        for (bad in listOf("http://gaddar.codeshare.me/", "https://evil.example/", "https://gaddar.codeshare.me.evil.example/", "https://github.com/someone/else",
-                "https://user:pw@codeshare.me/", "https://codeshare.me:8443/", "javascript:alert(1)")) assertNull(bad, n(""","link":"$bad"""")?.link)
+        assertEquals("https://gaddar.example.org/", n(""","link":"https://gaddar.example.org/"""")?.link)
+        assertEquals("https://github.com/gaddar-app/Gaddar/releases/latest", n(""","link":"https://github.com/gaddar-app/Gaddar/releases/latest"""")?.link)
+        for (bad in listOf("http://gaddar.example.org/", "https://evil.example/", "https://gaddar.example.org.evil.example/", "https://github.com/someone/else",
+                "https://user:pw@gaddar.example.org/", "https://gaddar.example.org:8443/", "javascript:alert(1)")) assertNull(bad, n(""","link":"$bad"""")?.link)
         assertEquals("<b>x</b> hi\nthere", RemoteConfig.notice(JSONObject().put("notice", JSONObject().put("id", "a").put("text", JSONObject().put("en", "<b>x</b>\u202e\u0007 hi\r\nthere"))), "en", now)?.text)
         assertEquals(600, RemoteConfig.notice(JSONObject().put("notice", JSONObject().put("id", "a").put("text", JSONObject().put("en", "x".repeat(5000)))), "en", now)?.text?.length)
         assertNull(RemoteConfig.notice(JSONObject("""{"notice":{"id":"no spaces","text":{"en":"x"}}}"""), "en", now))

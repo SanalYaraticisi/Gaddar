@@ -11,4 +11,9 @@ internal object Endpoints {
     const val CONFIG_HOST = ""
     const val CONFIG_PATH = ""
     const val CONFIG_KEY = ""
+
+    // GitHub deposu "sahip/depo" biçiminde (güncelleme, reklam listesi, mağaza ve
+    // rehber bağlantıları için). Boş bırakılırsa bu uzak kontroller kapalıdır.
+    val REPO: String = BuildConfig.REPO
+    val REPO_URL: String get() = if (REPO.isBlank()) "" else "https://github.com/$REPO"
 }

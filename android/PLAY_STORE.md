@@ -52,7 +52,7 @@ benzer adlı menüye bak.
 Google, `VpnService` kullanan uygulamaları yalnızca **kuruluş hesaplarından**
 kabul ediyor. Kişisel hesapla bu uygulama yayınlanamaz.
 
-- Codeshare Technology Ltd adına bir kuruluş hesabı aç ya da kişisel hesabı
+- Şirket adına bir kuruluş hesabı aç ya da kişisel hesabı
   kuruluşa çevir.
 - Bunun için bir **D-U-N-S numarası** gerekir (ücretsiz). Alınması 30 güne
   kadar sürebilir; bu yüzden ilk iş bunu başlat.
@@ -149,10 +149,10 @@ destek üzerinden sıfırlanabilir; uygulama imzalama anahtarı sıfırlanamaz.
 4. GitHub secret'larını ekle. `gh` şifreleri ekranda göstermeden sorar:
 
        base64 -i "$HOME/Desktop/Gaddar/android-imza/gaddar-upload.jks" \
-         | gh secret set ANDROID_UPLOAD_KEYSTORE_B64 -R umutxyp/Gaddar
-       gh secret set ANDROID_UPLOAD_KEYSTORE_PASSWORD -R umutxyp/Gaddar
-       gh secret set ANDROID_UPLOAD_KEY_ALIAS -R umutxyp/Gaddar --body upload
-       gh secret set ANDROID_UPLOAD_KEY_PASSWORD -R umutxyp/Gaddar
+         | gh secret set ANDROID_UPLOAD_KEYSTORE_B64 -R <sahip>/Gaddar
+       gh secret set ANDROID_UPLOAD_KEYSTORE_PASSWORD -R <sahip>/Gaddar
+       gh secret set ANDROID_UPLOAD_KEY_ALIAS -R <sahip>/Gaddar --body upload
+       gh secret set ANDROID_UPLOAD_KEY_PASSWORD -R <sahip>/Gaddar
 
    Bu secret'lar yoksa release workflow'u Play paketini uygulama imzalama
    anahtarıyla imzalar ve bunu bir uyarıyla söyler. Play buna da izin verir,
@@ -174,8 +174,8 @@ paketini de üretir:
 
 İndirmek için:
 
-    gh run list -R umutxyp/Gaddar -w Release -L 5
-    gh run download <run-id> -R umutxyp/Gaddar -n play-bundle
+    gh run list -R <sahip>/Gaddar -w Release -L 5
+    gh run download <run-id> -R <sahip>/Gaddar -n play-bundle
 
 Sonra Play Console → **Test et ve yayınla → Test → Dahili test** (Internal
 testing) → yeni sürüm → AAB'yi yükle. İlk sürümü her zaman dahili testte
@@ -315,7 +315,7 @@ ağın ülkesi (SIM varken SIM'inki geçer, yurt dışında dolaşımda da), yok
 telefonun dilinin bölgesi. Ülke bulunamazsa kart çıkmaz.
 
 Uygulama dosyayı
-`https://raw.githubusercontent.com/umutxyp/Gaddar/main/stores.json`
+`https://raw.githubusercontent.com/<sahip>/Gaddar/main/stores.json`
 adresinden, koruma açıkken motor üzerinden (kapalıyken doğrudan), en fazla 12
 saatte bir alır; alınamazsa bir saat sonra yeniden dener. Bir cevap bir hafta
 geçerlidir. Dosya yoksa, alınamadıysa, okunamıyorsa ya da bir haftadır
@@ -371,7 +371,7 @@ yapılamaz.
 
 URL:
 
-    https://github.com/umutxyp/Gaddar#privacy
+    https://github.com/<sahip>/Gaddar#privacy
 
 Uygulama içinde de aynı bağlantı var (Hakkında → "Privacy policy" /
 "Gizlilik politikası").
@@ -387,7 +387,7 @@ functionality is available without special access). Hesap ya da giriş yok.
 
 ### 5d. İçerik derecelendirmesi (Content rating)
 
-- E-posta: iletişim adresi (`contact@codeshare.me`).
+- E-posta: iletişim adresi (`iletisim@ornek.com`).
 - Kategori: **Yardımcı Program, Üretkenlik, İletişim veya Diğer** (Utility,
   Productivity, Communication, or Other).
 - Şiddet, cinsellik, küfür, kumar, uyuşturucu ve benzeri tüm sorulara:
@@ -493,7 +493,7 @@ The tunnel is started only by the user (the Start button, the Quick Settings
 tile, or Android's Always-on VPN setting) after Android's VPN consent dialog,
 and is stopped from the app or its ongoing notification. No personal or
 sensitive user data is collected or shared. Source code:
-https://github.com/umutxyp/Gaddar
+https://github.com/<sahip>/Gaddar
 ```
 
 VPN kullanımı değişirse (ör. uzak sunucu eklenirse) beyan yeniden
@@ -595,7 +595,7 @@ Features
   starts
 - Works with Android's Always-on VPN setting
 - 31 languages
-- Free and open source: https://github.com/umutxyp/Gaddar
+- Free and open source: https://github.com/<sahip>/Gaddar
 
 Good to know
 - Android allows one VPN at a time, so another VPN app and Gaddar cannot be
@@ -606,7 +606,7 @@ Good to know
   copies (a random id that changes every session, nothing else). You can
   turn it off in Settings.
 
-Privacy: https://github.com/umutxyp/Gaddar#privacy
+Privacy: https://github.com/<sahip>/Gaddar#privacy
 ```
 
 ### Türkçe (tr-TR)
@@ -646,7 +646,7 @@ konumunuzu gizlemez.
   açılışlar daha hızlı olur
 - Android'in "Her zaman açık VPN" ayarıyla çalışır
 - 31 dil
-- Ücretsiz ve açık kaynak: https://github.com/umutxyp/Gaddar
+- Ücretsiz ve açık kaynak: https://github.com/<sahip>/Gaddar
 
 Bilmenizde yarar var
 - Android aynı anda tek bir VPN'e izin verir; başka bir VPN uygulaması ile
@@ -657,7 +657,7 @@ Bilmenizde yarar var
   (her oturumda değişen rastgele bir kimlik, başka hiçbir şey). Ayarlar'dan
   kapatabilirsiniz.
 
-Gizlilik: https://github.com/umutxyp/Gaddar#privacy
+Gizlilik: https://github.com/<sahip>/Gaddar#privacy
 ```
 
 Grafikler: 512×512 simge, 1024×500 öne çıkan görsel, en az 2 telefon ekran

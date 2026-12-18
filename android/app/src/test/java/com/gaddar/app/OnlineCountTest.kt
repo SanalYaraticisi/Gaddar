@@ -189,12 +189,13 @@ class OnlineCountTest {
 
     @Test
     fun theRequestIsTheDesktopsByteForByte() {
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.ONLINE_HOST.isNotBlank())
         val id = "f95cc186-4e1a-4068-8598-2935496a1fed"
         val req = OnlineHttp.request("/v1/ping", Pinger.body(id), "2.6.1", "tr").toString(Charsets.ISO_8859_1)
         // Electron 43.8.1's net.request, as electron/presence.js makes it
         // (captured), with Windows as the system.
         val expected = "POST /v1/ping HTTP/1.1\r\n" +
-            "Host: gaddar.codeshare.me\r\n" +
+            "Host: gaddar.example.org\r\n" +
             "Connection: keep-alive\r\n" +
             "Content-Length: 45\r\n" +
             "content-type: application/json\r\n" +

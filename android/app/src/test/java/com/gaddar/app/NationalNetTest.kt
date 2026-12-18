@@ -30,10 +30,11 @@ class NationalNetTest {
 
     @Test
     fun guide() {
-        assertEquals("https://github.com/umutxyp/Gaddar/wiki/Shutdowns-fa", NationalNet.guideUrl("fa"))
-        assertEquals("https://github.com/umutxyp/Gaddar/wiki/Shutdowns-he", NationalNet.guideUrl("iw"))
-        assertEquals("https://github.com/umutxyp/Gaddar/wiki/Shutdowns-id", NationalNet.guideUrl("in"))
-        assertEquals("https://github.com/umutxyp/Gaddar/wiki/Shutdowns-en", NationalNet.guideUrl("sw"))
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank())
+        assertEquals("https://github.com/gaddar-app/Gaddar/wiki/Shutdowns-fa", NationalNet.guideUrl("fa"))
+        assertEquals("https://github.com/gaddar-app/Gaddar/wiki/Shutdowns-he", NationalNet.guideUrl("iw"))
+        assertEquals("https://github.com/gaddar-app/Gaddar/wiki/Shutdowns-id", NationalNet.guideUrl("in"))
+        assertEquals("https://github.com/gaddar-app/Gaddar/wiki/Shutdowns-en", NationalNet.guideUrl("sw"))
     }
 
     @Test

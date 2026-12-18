@@ -123,6 +123,7 @@ object NationalNet {
         val code = when (language) { "iw" -> "he"; "in" -> "id"; else -> language }
         val known = setOf("am", "ar", "az", "be", "bn", "de", "en", "es", "fa", "fr", "he", "hi", "id", "ja", "kk", "ku", "ky",
             "ms", "my", "ps", "pt", "ru", "tg", "th", "tk", "tr", "uk", "ur", "uz", "vi", "zh")
-        return "https://github.com/umutxyp/Gaddar/wiki/Shutdowns-${if (code in known) code else "en"}"
+        if (Endpoints.REPO.isBlank()) return ""
+        return "${Endpoints.REPO_URL}/wiki/Shutdowns-${if (code in known) code else "en"}"
     }
 }

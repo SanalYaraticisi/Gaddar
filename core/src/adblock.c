@@ -12,12 +12,11 @@
  * What Gaddar itself needs, whatever a list says. Keep in step with the
  * app: the encrypted-DNS routes
  * (electron/doh-forwarder.js, android DohForwarder.kt), updates and the list
- * download (GitHub), the live count (codeshare.me), and every domain of the
+ * download (GitHub), the live count (the project server), and every domain of the
  * services the autopilot looks after, with the captchas their logins show
  * (electron/families.js, discord-relay.js), and the stops share links make. */
 static const char *const KEPT[] = {
   /* Gaddar: the live count, the downloads page */
-  "codeshare.me",
   /* updates, and the list itself */
   "github.com", "githubusercontent.com",
   /* encrypted DNS */

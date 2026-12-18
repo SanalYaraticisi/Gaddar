@@ -19,7 +19,7 @@ import android.widget.TextView
 /*
  * What every screen of the app has around it, as the desktop app's window
  * (app/page.js): the logo, the name and tagline with the Active / Inactive
- * pill on top, and the six tabs at the bottom with "A Codeshare product"
+ * pill on top, and the six tabs at the bottom with "A Gaddar product"
  * under them. Protection, Stats, Logs and About are pages of the main
  * screen; Settings and Follow are screens of their own with the same top
  * and bottom, so a tab goes where the desktop's would.
@@ -37,9 +37,10 @@ object Chrome {
     const val EXTRA_TAB = "com.gaddar.app.TAB"
 
     /* The tabs at the bottom: Logs is a row of About instead (on a phone the
-     * bar keeps room for each name; on a TV the bar stays short). */
+     * bar keeps room for each name; on a TV the bar stays short). Follow has
+     * no accounts to show in this build, so it is left out. */
     @Suppress("UNUSED_PARAMETER")
-    fun tabs(a: Activity): List<Tab> = Tab.values().filter { it != Tab.LOGS }
+    fun tabs(a: Activity): List<Tab> = Tab.values().filter { it != Tab.LOGS && it != Tab.FOLLOW }
 
     private fun dp(a: Activity, v: Float): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, a.resources.displayMetrics).toInt()
@@ -123,7 +124,7 @@ object Chrome {
      * The tabs at the bottom, as on the iPhone: a floating rounded bar with a
      * lens over the chosen tab. A press lifts the lens over the tab under the
      * finger, the finger can slide along the bar with the lens following (a
-     * light tick at each tab), and letting go opens that tab. "A Codeshare
+     * light tick at each tab), and letting go opens that tab. "A Gaddar
      * product" under it. `onTab` gets the tab let go on, if another.
      */
     fun bottomBar(a: Activity, selected: Tab, onTab: (Tab) -> Unit): View {
@@ -223,11 +224,11 @@ object Chrome {
         box.addView(capsule, LinearLayout.LayoutParams(if (tv) ViewGroup.LayoutParams.WRAP_CONTENT else ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             gravity = Gravity.CENTER_HORIZONTAL
         })
-        // "A Codeshare product", the brand stronger, as under the desktop's tabs.
+        // "A Gaddar product", the brand stronger, as under the desktop's tabs.
         val parts = a.getString(R.string.footerProduct).split("{brand}")
         val sb = SpannableStringBuilder(parts.getOrElse(0) { "" })
         val at = sb.length
-        sb.append("Codeshare")
+        sb.append("Gaddar")
         sb.setSpan(StyleSpan(Typeface.BOLD), at, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         sb.setSpan(ForegroundColorSpan(a.getColor(R.color.text_dim)), at, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         sb.append(parts.getOrElse(1) { "" })

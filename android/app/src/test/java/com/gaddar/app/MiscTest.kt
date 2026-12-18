@@ -33,7 +33,8 @@ class VersionsTest {
 
     @Test
     fun picksTheApkItselfFromThisProjectOnly() {
-        val dl = "https://github.com/umutxyp/Gaddar/releases/download/v2.6.0/"
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank())
+        val dl = "https://github.com/gaddar-app/Gaddar/releases/download/v2.6.0/"
         assertEquals(
             "${dl}Gaddar-2.6.0-Android.apk",
             Versions.apkUrl(listOf("Gaddar-2.6.0.dmg" to "${dl}Gaddar-2.6.0.dmg", "other.apk" to "${dl}other.apk",

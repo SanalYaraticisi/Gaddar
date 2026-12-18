@@ -64,7 +64,7 @@ class TorRoute(private val ctx: Context, private val log: (String) -> Unit, priv
             if (line.startsWith("snowflake ") && !Regex(" max=\\d+").containsMatchIn(line)) "$line max=$SNOWFLAKE_PEERS" else line
 
         /* The country's bridges (the Tor Project's circumvention settings,
-         * through gaddar.codeshare.me/v1/bridges) first, then the
+         * through the project server's /v1/bridges) first, then the
          * bundle's: as the desktop (tor-route.js mergeBridges). Pure. */
         private val COUNTRY_ORDER = listOf("webtunnel", "obfs4", "snowflake", "meek")
         fun mergeBridges(country: Map<String, List<String>>?, bundled: Map<String, List<String>>): Map<String, List<String>> {

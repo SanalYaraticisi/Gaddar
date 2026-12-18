@@ -146,7 +146,7 @@ class ConnectionsActivity : Activity() {
         else -> null
     }
 
-    /* A name Gaddar itself needs (its DNS, Tor, codeshare.me, the user's own
+    /* A name Gaddar itself needs (its DNS, Tor, its own server, the user's own
      * server) is never blocked: no button is shown for it (row). */
     private fun block(host: String, on: Boolean) {
         if (on && Conns.isSystem(host, AppSettings.ownServer(this)?.host)) return

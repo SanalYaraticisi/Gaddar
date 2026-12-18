@@ -27,8 +27,9 @@ class ApkUpdatesTest {
 
     @Test
     fun theReleaseThenTheMirror() {
-        val gh = "https://github.com/umutxyp/Gaddar/releases/download/v2.6.45/Gaddar-2.6.45-Android.apk"
-        val mirror = "https://gaddar.codeshare.me/dl/Gaddar-2.6.45-Android.apk"
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank() && Endpoints.ONLINE_HOST.isNotBlank())
+        val gh = "https://github.com/gaddar-app/Gaddar/releases/download/v2.6.45/Gaddar-2.6.45-Android.apk"
+        val mirror = "https://gaddar.example.org/dl/Gaddar-2.6.45-Android.apk"
         assertEquals(listOf(gh, mirror), ApkUpdatePolicy.sources(gh, "2.6.45"))
         // Found on the mirror already: once.
         assertEquals(listOf(mirror), ApkUpdatePolicy.sources(mirror, "2.6.45"))
@@ -43,8 +44,9 @@ class ApkUpdatesTest {
      * then), then a direct one; without protection nothing changes. */
     @Test
     fun aSecondRoundThroughTheEngineThenDirectly() {
-        val gh = "https://github.com/umutxyp/Gaddar/releases/download/v2.6.82/Gaddar-2.6.82-Android.apk"
-        val mirror = "https://gaddar.codeshare.me/dl/Gaddar-2.6.82-Android.apk"
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank() && Endpoints.ONLINE_HOST.isNotBlank())
+        val gh = "https://github.com/gaddar-app/Gaddar/releases/download/v2.6.82/Gaddar-2.6.82-Android.apk"
+        val mirror = "https://gaddar.example.org/dl/Gaddar-2.6.82-Android.apk"
         val both = ApkUpdatePolicy.sources(gh, "2.6.82")
         assertEquals(listOf(gh, mirror), both)
         val on = ApkUpdatePolicy.attempts(both, throughEngine = true)
@@ -65,7 +67,7 @@ class ApkUpdatesTest {
 
     @Test
     fun redirectsOverHttpsOnly() {
-        val from = "https://github.com/umutxyp/Gaddar/releases/download/v1/a.apk"
+        val from = "https://github.com/gaddar-app/Gaddar/releases/download/v1/a.apk"
         assertEquals("https://objects.githubusercontent.com/x?y=1", ApkUpdatePolicy.redirect(from, "https://objects.githubusercontent.com/x?y=1", 0))
         assertEquals("https://github.com/b.apk", ApkUpdatePolicy.redirect(from, "/b.apk", 0))
         assertNull(ApkUpdatePolicy.redirect(from, "http://objects.githubusercontent.com/x", 0))

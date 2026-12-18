@@ -17,7 +17,7 @@ import javax.net.ssl.SSLSocketFactory
  * (electron/adblock.js). The blocking is the engine's (core/src/adblock.c):
  * a lookup of a listed name gets 0.0.0.0 / ::, a connection to one is ended
  * before anything reaches the network. Here is only the switch, the user's
- * exceptions and the list: Gaddar's own, combined every week from AdGuard
+ * exceptions and the list: the project's own, combined every week from AdGuard
  * DNS filter, HaGeZi's Multi PRO, EasyList, EasyPrivacy and StevenBlack/hosts
  * (scripts/adblock-list/build.js), fetched through the engine, checked by the
  * engine (ADBLOCK-CHECK) before it replaces the one in use, refreshed once a
@@ -26,7 +26,7 @@ import javax.net.ssl.SSLSocketFactory
  */
 object AdBlock {
     const val HOST = "raw.githubusercontent.com"
-    const val PATH = "/umutxyp/Gaddar/site-list/adblock.txt"
+    val PATH: String get() = "/${Endpoints.REPO}/site-list/adblock.txt"
     const val MAX_BYTES = 16 * 1024 * 1024        // the engine's ADB_MAX_FILE
     const val REFRESH_MS = 7L * 24 * 60 * 60 * 1000
     const val RETRY_MS = 30L * 60 * 1000
@@ -37,7 +37,7 @@ object AdBlock {
     private const val FILE = "adblock-list.txt"
     private const val NEW_FILE = "adblock-list.new"
     private const val SOURCE_FILE = "adblock-list.source"
-    const val SOURCE_KEY = HOST + PATH
+    val SOURCE_KEY: String get() = HOST + PATH
     const val ALLOW_MAX = 512                      // the engine's ADBLOCK_ALLOW_MAX
 
     private val DOMAIN = Regex("^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$")
@@ -93,7 +93,7 @@ object AdBlock {
     /* Time to fetch it (again): none yet, or a week old; not twice in half an
      * hour after a failure. */
     fun due(ctx: Context, now: Long = System.currentTimeMillis()): Boolean =
-        due(file(ctx), now, File(ctx.filesDir, SOURCE_FILE))
+        Endpoints.REPO.isNotBlank() && due(file(ctx), now, File(ctx.filesDir, SOURCE_FILE))
 
     /* source: where the list in use came from; one from elsewhere is due now. */
     internal fun due(f: File, now: Long, source: File? = null): Boolean {

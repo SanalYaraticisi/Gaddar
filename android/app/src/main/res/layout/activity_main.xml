@@ -1013,7 +1013,7 @@
             android:visibility="gone">
         <!-- ── follow ───────────────────────────────────────────────────
              Follow Gaddar, a section of its own (not a row deep in About):
-             Codeshare's and its developer's accounts (FollowActivity). -->
+             the project's accounts (FollowActivity). -->
         <TextView
             style="@style/SectionTitle"
             android:accessibilityHeading="true"
@@ -1139,7 +1139,7 @@
 
             <View style="@style/Divider" />
 
-            <!-- Who makes Gaddar: Codeshare's site, in every build (Google
+            <!-- Who makes Gaddar: the project's site, in every build (Google
                  Play's too: a company's own site, not a store or a payment). -->
             <LinearLayout
                 android:id="@+id/website"
@@ -1286,7 +1286,7 @@
     </com.gaddar.app.Column>
 </ScrollView>
 
-    <!-- The six tabs and "A Codeshare product" (Chrome.bottomBar). -->
+    <!-- The six tabs and "A Gaddar product" (Chrome.bottomBar). -->
     <FrameLayout
         android:id="@+id/bottomHost"
         android:layout_width="match_parent"

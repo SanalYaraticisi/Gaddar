@@ -80,7 +80,7 @@ static const char ACTION_TEXT[] =
   "<!-- Gaddar's Advanced mode, kept permission (core/src/advpolkit.h). Removed with Gaddar. -->\n"
   "<policyconfig>\n"
   "  <vendor>Gaddar</vendor>\n"
-  "  <vendor_url>https://github.com/umutxyp/Gaddar</vendor_url>\n"
+  "  <vendor_url>https://gaddar.app</vendor_url>\n"
   "  <icon_name>gaddar</icon_name>\n"
   "  <action id=\"" ADVPOLKIT_ACTION "\">\n"
   "    <description>Turn on Gaddar's Advanced mode</description>\n"

@@ -32,7 +32,7 @@ object InstallSource {
 
     /* Asked again every time, never remembered: a GitHub install becomes
      * Play's once Play updates it. */
-    fun githubUpdates(ctx: Context): Boolean = false
+    fun githubUpdates(ctx: Context): Boolean = Endpoints.REPO.isNotBlank() && githubUpdates(BuildConfig.STORE_BUILD, installer(ctx))
 
     /* Whether Google Play updates this copy inside the app (PlayUpdates):
      * the build made for Play, installed or last updated by Play. Play

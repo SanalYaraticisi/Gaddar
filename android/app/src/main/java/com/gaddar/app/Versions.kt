@@ -27,7 +27,7 @@ object Versions {
     fun offers(tag: String, assetNames: List<String>, current: String): Boolean =
         isNewer(tag, current) && assetNames.any { it.endsWith(".apk", ignoreCase = true) }
 
-    internal const val DOWNLOADS = "https://github.com/umutxyp/Gaddar/releases/download/"
+    internal val DOWNLOADS: String get() = if (Endpoints.REPO.isBlank()) "https://github.com//releases/download/" else "https://github.com/${Endpoints.REPO}/releases/download/"
 
     /* The release's Android APK (name, browser_download_url pairs): the one
      * named -Android.apk, else any .apk; only from this project's releases. */

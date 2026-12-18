@@ -174,7 +174,7 @@ object RemoteConfig {
         val u = try { java.net.URI(v) } catch (_: Exception) { return null }
         val host = u.host?.lowercase() ?: return null
         if (u.scheme?.lowercase() != "https" || u.rawUserInfo != null || u.port != -1 || host !in NOTICE_HOSTS) return null
-        if (host == "github.com" && !Regex("^/umutxyp/Gaddar(/|$)").containsMatchIn(u.rawPath ?: "")) return null
+        if (host == "github.com" && (Endpoints.REPO.isBlank() || !Regex("^/" + Regex.escape(Endpoints.REPO) + "(/|$)").containsMatchIn(u.rawPath ?: ""))) return null
         return u.toASCIIString()
     }
 

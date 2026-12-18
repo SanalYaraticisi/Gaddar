@@ -57,6 +57,10 @@ android {
         versionName = appVersion
         buildConfigField("boolean", "STORE_BUILD", playBuild.toString())
         buildConfigField("String", "APK_VARIANT", "\"$apkVariant\"")
+        // The GitHub repository ("owner/repo") this build looks for updates, the ad
+        // list, store cards and guides in: GADDAR_REPO in the environment (the
+        // release workflow passes its own repository); blank turns those off.
+        buildConfigField("String", "REPO", "\"${(System.getenv("GADDAR_REPO") ?: project.findProperty("gaddar.repo")?.toString() ?: "").trim()}\"")
 
         ndk { abiFilters += abis }
         externalNativeBuild {

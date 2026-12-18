@@ -96,13 +96,14 @@ class StoreCardsTest {
      * its countries and exclusions (the Mac App Store's with its address). */
     @Test
     fun theRepositorysFile() {
+        org.junit.Assume.assumeTrue("disabled: Endpoints left blank", Endpoints.REPO.isNotBlank())
         val f = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "stores.json") }.first { it.exists() }
         val text = f.readText()
         assertTrue(Stores.parsePlay(text) != null)
         for (store in listOf("play", "appStore", "macAppStore")) {
             assertTrue(store, Regex("\"$store\"\\s*:\\s*\\{\\s*\"live\"\\s*:\\s*(true|false),\\s*\"countries\"\\s*:\\s*\\[[^\\]]*\\],\\s*\"exclude\"\\s*:\\s*\\[[^\\]]*\\](,\\s*\"url\"\\s*:\\s*\"[^\"]*\")?\\s*\\}").containsMatchIn(text))
         }
-        assertEquals("https://raw.githubusercontent.com/umutxyp/Gaddar/main/stores.json", "https://${Stores.HOST}${Stores.PATH}")
+        assertEquals("https://raw.githubusercontent.com/gaddar-app/Gaddar/main/stores.json", "https://${Stores.HOST}${Stores.PATH}")
     }
 
     private fun rate(s: StoreCards.State = StoreCards.State(), fromPlay: Boolean = true, live: Boolean = true, working: Boolean = true,

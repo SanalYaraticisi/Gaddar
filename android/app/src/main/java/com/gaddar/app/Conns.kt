@@ -26,7 +26,7 @@ object Conns {
     val SYSTEM = listOf(
         "cloudflare-dns.com", "one.one.one.one", "dns.google", "dns.quad9.net", "doh.opendns.com", "dns.opendns.com",
         "doh.sb", "dns.sb", "unfiltered.adguard-dns.com", "dns.adguard-dns.com", "dns.mullvad.net",
-        "codeshare.me", "github.com", "githubusercontent.com", "api.github.com",
+        "github.com", "githubusercontent.com", "api.github.com",
         "torproject.net", "torproject.org",
     )
     private val NAME = Regex("^[a-z0-9._:-]{1,253}$")

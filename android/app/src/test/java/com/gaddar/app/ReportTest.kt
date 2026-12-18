@@ -8,7 +8,7 @@ import java.security.MessageDigest
 
 /* "Something not working?" on Android (Report): the same limits, references
  * and proof of work as the desktop (tests/net/report.test.js) and the
- * server (codeshare.me, server/gaddar/report.ts). */
+ * server (gaddar.example.org, the report server). */
 class ReportTest {
     private val now = 1_794_000_000_000L
     private val h = Report.HOUR

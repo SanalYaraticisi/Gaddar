@@ -29,7 +29,7 @@ import android.net.Uri
  */
 object Stores {
     const val HOST = "raw.githubusercontent.com"
-    const val PATH = "/umutxyp/Gaddar/main/stores.json"
+    val PATH: String get() = "/${Endpoints.REPO}/main/stores.json"
     const val EVERY_MS = 12L * 60 * 60 * 1000
     const val RETRY_MS = 60L * 60 * 1000
     const val VALID_MS = 7L * 24 * 60 * 60 * 1000
@@ -101,7 +101,7 @@ object Stores {
     fun refreshIfDue(ctx: Context, port: Int, auth: SocksAuth?) {
         val app = ctx.applicationContext
         val p = prefs(app)
-        if (asking || !due(p.getLong("checkedAt", 0), p.getLong("triedAt", 0), System.currentTimeMillis())) return
+        if (Endpoints.REPO.isBlank() || asking || !due(p.getLong("checkedAt", 0), p.getLong("triedAt", 0), System.currentTimeMillis())) return
         asking = true
         Thread({
             try {

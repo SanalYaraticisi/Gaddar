@@ -1,21 +1,21 @@
 {
-  "name": "shroudly",
+  "name": "gaddar",
   "version": "2.7.7",
   "whatsNewFor": "2.7.7",
-  "description": "Shroudly - Unseen. Unstoppable. | Cross-platform DPI bypass (self-contained engine)",
+  "description": "Gaddar - Unseen. Unstoppable. | Cross-platform DPI bypass (self-contained engine)",
   "main": "electron/main.js",
   "private": true,
   "author": {
-    "name": "Codeshare Technology Ltd",
-    "email": "contact@codeshare.me"
+    "name": "Gaddar",
+    "email": ""
   },
-  "homepage": "https://codeshare.me",
+  "homepage": "",
   "repository": {
     "type": "git",
-    "url": "https://github.com/umutxyp/Shroudly"
+    "url": ""
   },
   "bugs": {
-    "url": "https://github.com/umutxyp/Shroudly/issues"
+    "url": ""
   },
   "license": "MIT",
   "scripts": {
@@ -44,9 +44,9 @@
     "test:net": "node tests/net/run.js"
   },
   "build": {
-    "appId": "me.codeshare.shroudly",
-    "productName": "Shroudly",
-    "copyright": "Copyright © 2026 Codeshare Technology Ltd",
+    "appId": "com.gaddar.app",
+    "productName": "Gaddar",
+    "copyright": "Copyright © 2026 Gaddar Technology Ltd",
     "directories": {
       "buildResources": "public",
       "output": "dist"
@@ -192,7 +192,7 @@
           ]
         }
       ],
-      "maintainer": "Codeshare Technology Ltd <contact@codeshare.me>",
+      "maintainer": "Gaddar Technology Ltd <contact@gaddar.example.org>",
       "files": [
         "electron/tools/core/linux-${arch}/**"
       ],
@@ -218,14 +218,14 @@
         "pkexec | policykit-1"
       ],
       "fpm": [
-        "scripts/linux/me.codeshare.shroudly.policy=/usr/share/polkit-1/actions/me.codeshare.shroudly.policy"
+        "scripts/linux/com.gaddar.app.policy=/usr/share/polkit-1/actions/com.gaddar.app.policy"
       ]
     },
     "publish": [
       {
         "provider": "github",
-        "owner": "umutxyp",
-        "repo": "Shroudly",
+        "owner": "gaddar",
+        "repo": "Gaddar",
         "releaseType": "release"
       }
     ],
@@ -250,7 +250,7 @@
       "fpm": [
         "--pacman-optional-depends",
         "polkit: lets Advanced mode ask for administrator permission",
-        "scripts/linux/me.codeshare.shroudly.policy=/usr/share/polkit-1/actions/me.codeshare.shroudly.policy"
+        "scripts/linux/com.gaddar.app.policy=/usr/share/polkit-1/actions/com.gaddar.app.policy"
       ]
     },
     "rpm": {
@@ -271,7 +271,7 @@
       "fpm": [
         "--rpm-tag",
         "Recommends: polkit",
-        "scripts/linux/me.codeshare.shroudly.policy=/usr/share/polkit-1/actions/me.codeshare.shroudly.policy"
+        "scripts/linux/com.gaddar.app.policy=/usr/share/polkit-1/actions/com.gaddar.app.policy"
       ]
     }
   },

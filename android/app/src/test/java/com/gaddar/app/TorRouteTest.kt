@@ -8,7 +8,7 @@ import org.junit.Test
 class TorRouteTest {
     @Test
     fun thisCountrysBridgesComeFirstWhenTheBundlesAreBlocked() {
-        // As gaddar.codeshare.me/v1/bridges answers for Russia (read with
+        // As gaddar.example.org/v1/bridges answers for Russia (read with
         // Android's org.json, which these JVM tests do not have).
         val c = mapOf(
             "webtunnel" to listOf("webtunnel [2001:db8::1]:443 FFFF url=https://w.example/x ver=0.0.1", "bad\nline"),

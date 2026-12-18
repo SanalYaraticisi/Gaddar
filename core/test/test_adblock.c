@@ -157,7 +157,7 @@ static void test_kept(void) {
   CHECK(adb_kept("metrics.roblox.com"));
   CHECK(adb_kept("api.github.com"));
   CHECK(adb_kept("objects.githubusercontent.com"));
-  CHECK(adb_kept("gaddar.codeshare.me"));
+  CHECK(adb_kept("github.com"));
   CHECK(adb_kept("cloudflare-dns.com"));
   CHECK(adb_kept("dns.google"));
   CHECK(!adb_kept("google.com"));
