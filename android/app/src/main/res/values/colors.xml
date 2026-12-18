@@ -33,5 +33,5 @@
     <color name="ok">#FF34D399</color>
     <color name="warn">#FFFBBF24</color>
     <color name="danger">#FFF87171</color>
-    <color name="launcher_bg">#FF061830</color>
+    <color name="launcher_bg">#FF000000</color>
 </resources>

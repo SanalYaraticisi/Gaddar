@@ -40,7 +40,7 @@ object Chrome {
      * bar keeps room for each name; on a TV the bar stays short). Follow has
      * no accounts to show in this build, so it is left out. */
     @Suppress("UNUSED_PARAMETER")
-    fun tabs(a: Activity): List<Tab> = Tab.values().filter { it != Tab.LOGS && it != Tab.FOLLOW }
+    fun tabs(a: Activity): List<Tab> = Tab.values().filter { it != Tab.LOGS }
 
     private fun dp(a: Activity, v: Float): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, a.resources.displayMetrics).toInt()

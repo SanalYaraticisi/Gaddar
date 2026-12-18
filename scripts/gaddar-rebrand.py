@@ -109,6 +109,28 @@ for p in list(walk()) + ["package.json"]:
         open(p, "w", encoding="utf-8").write(n); changed += 1
 pin = "android/.shroudly-pin"
 if os.path.exists(pin): shutil.move(pin, "android/.gaddar-pin"); moved += 1
+# 3b. Gaddar's own files win over whatever upstream brought: the Follow screen
+#     (Telegram channel), Branding.kt, components/follow.json, and every logo
+#     asset (branding/make-assets.py draws them all from branding/logo-master.png).
+overlay = os.path.join("branding", "overlay")
+for dp, _, fs in os.walk(overlay):
+    for f in fs:
+        src = os.path.join(dp, f); dst = os.path.relpath(src, overlay)
+        os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
+        if not os.path.exists(dst) or open(src, "rb").read() != open(dst, "rb").read():
+            shutil.copyfile(src, dst); changed += 1
+ip = os.path.join("components", "InfoPanel.js")
+if os.path.exists(ip):
+    t = open(ip, encoding="utf-8").read()
+    t2 = "\n".join(l for l in t.split("\n") if "FOLLOW.codeshare" not in l and "FOLLOW.gaddar" not in l)
+    if t2 != t: open(ip, "w", encoding="utf-8").write(t2); changed += 1
+ch = os.path.join("android", "app", "src", "main", "java", "com", "gaddar", "app", "Chrome.kt")
+if os.path.exists(ch):
+    t = open(ch, encoding="utf-8").read()
+    t2 = t.replace("Tab.values().filter { it != Tab.LOGS && it != Tab.FOLLOW }", "Tab.values().filter { it != Tab.LOGS }")
+    if t2 != t: open(ch, "w", encoding="utf-8").write(t2); changed += 1
+import subprocess
+subprocess.run([sys.executable, os.path.join("branding", "make-assets.py")], check=True)
 print(f"rebrand: {moved} files moved/renamed, {changed} files rewritten")
 # 4. nothing left
 left = []

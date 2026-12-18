@@ -58,7 +58,6 @@ export function FollowSection() {
     <Section title={t('followTitle')} Icon={HeartIcon}>
       <p className="text-[12.5px] leading-relaxed" style={{ color: 'var(--text-dim)' }}>{t('followDesc')}</p>
       <FollowGroup title={t('followDeveloper')} links={FOLLOW.developer} />
-      <FollowGroup title={t('followCodeshare')} links={FOLLOW.codeshare} />
     </Section>
   );
 }

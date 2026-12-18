@@ -1174,6 +1174,17 @@
                 android:id="@+id/shareAppDivider"
                 style="@style/Divider" />
 
+            <!-- Gaddar Telegram channel (Branding.TELEGRAM_URL). -->
+            <TextView
+                android:id="@+id/telegramRow"
+                style="@style/AboutRowText"
+                android:drawableStart="@drawable/row_link"
+                android:text="@string/followTelegramJoin" />
+
+            <View
+                android:id="@+id/telegramDivider"
+                style="@style/Divider" />
+
             <!-- Help people in censored countries: the apps made for it
                  (HelpOthers). -->
             <TextView

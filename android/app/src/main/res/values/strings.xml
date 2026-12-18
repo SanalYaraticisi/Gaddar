@@ -356,4 +356,8 @@
     <string name="whatsNewAndroid">Tor connects again right away when your phone switches networks (Wi-Fi to mobile data and back), instead of minutes later.\nA site\'s names that a network blocks by their address now open at another of that site\'s servers that answers there (Roblox Studio on TTNet, for one).\nTor with your own bridges: where Snowflake and Tor\'s usual bridges are blocked, paste bridges you have in Settings, under the last way out. Tor tries them first.\nWhen the phone\'s own battery manager ends Gaddar anyway (vivo, Xiaomi, Huawei, Samsung, OPPO and others), Gaddar now says so and shows where that maker\'s setting is.\nYour own server keeps several servers: switch between them with a tap, or stop using one without losing it.</string>
     <string name="whatsNewOk">Got it</string>
     <string name="whatsNewTitle">What\'s new in {version}</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
+    <string name="followChannels">Channels</string>
 </resources>

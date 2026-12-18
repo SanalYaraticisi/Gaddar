@@ -230,6 +230,7 @@ open class MainActivity : Activity() {
         findViewById<View>(R.id.logsRowDivider).visibility = if (logsTab) View.GONE else View.VISIBLE
         findViewById<View>(R.id.reportLink).setOnClickListener { startActivity(Intent(this, ReportActivity::class.java)) }
         findViewById<View>(R.id.helpOthers).setOnClickListener { showHelpOthers() }
+        findViewById<View>(R.id.telegramRow).setOnClickListener { open(Branding.TELEGRAM_URL) }
         // Not where Tor itself is blocked: the user there needs the help.
         if (HelpNudge.torBlockedHere(this)) for (id in intArrayOf(R.id.helpOthers, R.id.helpOthersDivider)) findViewById<View>(id).visibility = View.GONE
         // "Share Gaddar": the APK to another phone, where there is one file to pass on.
