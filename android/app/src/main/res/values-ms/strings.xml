@@ -171,6 +171,10 @@
     <string name="excludedApps">Aplikasi yang memintas Gaddar</string>
     <string name="excludedAppsCount">Aplikasi yang memintas Gaddar: {count}</string>
     <string name="excludedAppsDesc">Trafiknya keluar terus tanpa melalui Gaddar: contohnya permainan yang tidak memerlukannya.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Ikuti Gaddar</string>
     <string name="footerProduct">Produk {brand}</string>
     <string name="helpNudgeBodyPhone">Sebuah aplikasi percuma membolehkan orang di negara yang menapis internet menggunakan sedikit sambungan telefon ini untuk melepasi sekatan. Ia selamat untuk anda: mereka tidak boleh sampai ke telefon atau rangkaian anda, dan laman web yang mereka buka tidak pernah melihat alamat anda.</string>

@@ -171,6 +171,10 @@
     <string name="excludedApps">تطبيقات تتجاوز Gaddar</string>
     <string name="excludedAppsCount">تطبيقات تتجاوز Gaddar: {count}</string>
     <string name="excludedAppsDesc">يخرج اتصالها مباشرةً دون المرور عبر Gaddar: مثل لعبة لا تحتاج إليه.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">تابع Gaddar</string>
     <string name="footerProduct">منتج من {brand}</string>
     <string name="helpNudgeBodyPhone">يتيح تطبيق مجاني للناس في البلدان التي تراقب الإنترنت استخدام جزء صغير من اتصال هذا الهاتف لتجاوز الحجب. هذا آمن لك: لا يستطيعون الوصول إلى هاتفك ولا إلى شبكتك، والمواقع التي يفتحونها لا ترى عنوانك أبدًا.</string>

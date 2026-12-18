@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} सिर्फ़ Tor नेटवर्क से खुला, जो Gaddar का आख़िरी रास्ता है: इस नेटवर्क पर और कुछ काम नहीं आया। यह धीमा है और कुछ साइटें कैप्चा माँगती हैं; आपके बाकी ऐप और साइटें पहले की तरह चलते हैं।",
   "torUsedTv": "{host} सिर्फ़ Tor नेटवर्क से खुला, जो Gaddar का आख़िरी रास्ता है। इसके वीडियो धीमे या कम क्वालिटी में लोड हो सकते हैं; आपके बाकी ऐप पहले की तरह चलते हैं।",
   "followTitle": "Gaddar को फ़ॉलो करें",
-  "followDesc": "ब्लॉक, नए वर्शन और रास्ते निकालने की ख़बरें सबसे पहले। फ़ॉलो और शेयर करने से ही Gaddar ज़रूरतमंद लोगों तक पहुँचता है, और इसमें कुछ खर्च नहीं होता।",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "इन्हें अपने फ़ोन या कंप्यूटर पर खोलें:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "अपडेट करें",
   "appleMoveTitle": "Gaddar App Store पर है",
   "appleMoveBody": "App Store से अपडेट अपने आप पाएँ: Gaddar वहाँ से इंस्टॉल करें, फिर यह कॉपी मिटा दें। आपकी बदली हुई सेटिंग्स नए सिरे से शुरू होंगी।",
-  "autoTorOff": "इस नेटवर्क पर कोई भी तकनीक {host} नहीं खोलती: इसे आख़िरी रास्ता (Tor) चाहिए, जो सेटिंग्स में बंद है। उसे वहाँ चालू करें या अपना सर्वर जोड़ें।"
+  "autoTorOff": "इस नेटवर्क पर कोई भी तकनीक {host} नहीं खोलती: इसे आख़िरी रास्ता (Tor) चाहिए, जो सेटिंग्स में बंद है। उसे वहाँ चालू करें या अपना सर्वर जोड़ें।",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

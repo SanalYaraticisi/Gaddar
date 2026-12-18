@@ -171,6 +171,10 @@
     <string name="excludedApps">যে অ্যাপগুলো Gaddar এড়িয়ে চলে</string>
     <string name="excludedAppsCount">যে অ্যাপগুলো Gaddar এড়িয়ে চলে: {count}</string>
     <string name="excludedAppsDesc">এদের ট্রাফিক Gaddar দিয়ে না গিয়ে সরাসরি বাইরে যায়: যেমন এমন একটি গেম যার এটির দরকার নেই।</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar ফলো করুন</string>
     <string name="footerProduct">{brand}-এর একটি পণ্য</string>
     <string name="helpNudgeBodyPhone">একটি বিনামূল্যের অ্যাপ সেন্সরশিপ থাকা দেশের মানুষদের বাধা পেরোতে এই ফোনের সংযোগের সামান্য অংশ ব্যবহার করতে দেয়। এটি আপনার জন্য নিরাপদ: তাঁরা আপনার ফোন বা নেটওয়ার্কে পৌঁছাতে পারেন না, আর তাঁরা যে সাইট খোলেন সেগুলো কখনো আপনার ঠিকানা দেখে না।</string>

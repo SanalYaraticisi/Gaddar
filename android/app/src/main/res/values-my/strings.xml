@@ -171,6 +171,10 @@
     <string name="excludedApps">Gaddar ကို ကျော်သွားသော အက်ပ်များ</string>
     <string name="excludedAppsCount">Gaddar ကို ကျော်သွားသော အက်ပ်များ: {count}</string>
     <string name="excludedAppsDesc">၎င်းတို့၏ ဒေတာသွားလာမှုသည် Gaddar ကို မဖြတ်ဘဲ တိုက်ရိုက်ထွက်သည်- ဥပမာ မလိုအပ်သော ဂိမ်းတစ်ခု။</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar ကို ဖော်လိုလုပ်ပါ</string>
     <string name="footerProduct">{brand} ၏ ထုတ်ကုန်</string>
     <string name="helpNudgeBodyPhone">အခမဲ့ အက်ပ်တစ်ခုက အင်တာနက်ကို ဆင်ဆာလုပ်သော နိုင်ငံများရှိ လူများအား ပိတ်ဆို့မှုများကို ကျော်ဖြတ်ရန် ဤဖုန်း၏ ချိတ်ဆက်မှု အနည်းငယ်ကို အသုံးပြုခွင့်ပေးသည်။ သင့်အတွက် ဘေးကင်းသည်- ၎င်းတို့သည် သင့်ဖုန်း သို့မဟုတ် ကွန်ရက်ထဲသို့ မရောက်နိုင်ဘဲ ၎င်းတို့ဖွင့်သော ဝဘ်ဆိုက်များသည် သင့်လိပ်စာကို ဘယ်တော့မှ မမြင်ရပါ။</string>

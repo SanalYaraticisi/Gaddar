@@ -171,6 +171,10 @@
     <string name="excludedApps">Apps que no pasan por Gaddar</string>
     <string name="excludedAppsCount">Apps que no pasan por Gaddar: {count}</string>
     <string name="excludedAppsDesc">Su tráfico sale directo, sin pasar por Gaddar: por ejemplo, un juego que no lo necesita.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Sigue a Gaddar</string>
     <string name="footerProduct">Un producto de {brand}</string>
     <string name="helpNudgeBodyPhone">Una app gratuita permite que las personas de países que censuran internet usen un poco de la conexión de este teléfono para saltarse los bloqueos. Es seguro para ti: no pueden llegar a tu teléfono ni a tu red, y los sitios que abren nunca ven tu dirección.</string>

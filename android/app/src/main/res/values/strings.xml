@@ -171,6 +171,10 @@
     <string name="excludedApps">Apps that skip Gaddar</string>
     <string name="excludedAppsCount">Apps that skip Gaddar: {count}</string>
     <string name="excludedAppsDesc">Their traffic goes straight out, past Gaddar: for example a game that does not need it.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Follow Gaddar</string>
     <string name="footerProduct">A {brand} product</string>
     <string name="helpNudgeBodyPhone">A free app lets people in countries that censor the internet use a little of this phone\'s connection to get past the blocks. It is safe for you: they cannot reach your phone or your network, and the sites they open never see your address.</string>
@@ -356,8 +360,4 @@
     <string name="whatsNewAndroid">Tor connects again right away when your phone switches networks (Wi-Fi to mobile data and back), instead of minutes later.\nA site\'s names that a network blocks by their address now open at another of that site\'s servers that answers there (Roblox Studio on TTNet, for one).\nTor with your own bridges: where Snowflake and Tor\'s usual bridges are blocked, paste bridges you have in Settings, under the last way out. Tor tries them first.\nWhen the phone\'s own battery manager ends Gaddar anyway (vivo, Xiaomi, Huawei, Samsung, OPPO and others), Gaddar now says so and shows where that maker\'s setting is.\nYour own server keeps several servers: switch between them with a tap, or stop using one without losing it.</string>
     <string name="whatsNewOk">Got it</string>
     <string name="whatsNewTitle">What\'s new in {version}</string>
-    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
-    <string name="followTelegram">Telegram channel</string>
-    <string name="followTelegramJoin">Join our Telegram channel</string>
-    <string name="followChannels">Channels</string>
 </resources>

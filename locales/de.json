@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} ließ sich nur über das Tor-Netz öffnen, Gaddars letzten Ausweg: Sonst kam in diesem Netz nichts durch. Das ist langsamer, und manche Seiten verlangen ein Captcha; deine anderen Apps und Seiten laufen wie bisher.",
   "torUsedTv": "{host} ließ sich nur über das Tor-Netz öffnen, Gaddars letzten Ausweg. Videos von dort laden womöglich langsam oder in geringerer Qualität; deine anderen Apps laufen wie bisher.",
   "followTitle": "Gaddar folgen",
-  "followDesc": "Neuigkeiten über Sperren, neue Versionen und Wege hindurch zuerst. Folgen und Teilen bringt Gaddar zu den Menschen, die es brauchen, und kostet nichts.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Öffne diese auf deinem Handy oder Computer:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Aktualisieren",
   "appleMoveTitle": "Gaddar ist im App Store",
   "appleMoveBody": "Updates automatisch aus dem App Store: Installiere Gaddar dort und lösche dann diese Kopie. Geänderte Einstellungen beginnen neu.",
-  "autoTorOff": "Keine Technik öffnet {host} in diesem Netz: Es braucht den letzten Ausweg (Tor), der in den Einstellungen ausgeschaltet ist. Schalte ihn dort ein oder füge einen eigenen Server hinzu."
+  "autoTorOff": "Keine Technik öffnet {host} in diesem Netz: Es braucht den letzten Ausweg (Tor), der in den Einstellungen ausgeschaltet ist. Schalte ihn dort ein oder füge einen eigenen Server hinzu.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

@@ -171,6 +171,10 @@
     <string name="excludedApps">Aplikasi yang tidak lewat Gaddar</string>
     <string name="excludedAppsCount">Aplikasi yang tidak lewat Gaddar: {count}</string>
     <string name="excludedAppsDesc">Lalu lintasnya langsung keluar tanpa lewat Gaddar: misalnya game yang tidak membutuhkannya.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Ikuti Gaddar</string>
     <string name="footerProduct">Produk dari {brand}</string>
     <string name="helpNudgeBodyPhone">Aplikasi gratis memungkinkan orang di negara yang menyensor internet memakai sedikit koneksi ponsel ini untuk menembus blokir. Ini aman bagi Anda: mereka tidak bisa menjangkau ponsel atau jaringan Anda, dan situs yang mereka buka tidak pernah melihat alamat Anda.</string>

@@ -171,6 +171,10 @@
     <string name="excludedApps">Gaddar-dən yan keçən tətbiqlər</string>
     <string name="excludedAppsCount">Gaddar-dən yan keçən tətbiqlər: {count}</string>
     <string name="excludedAppsDesc">Onların trafiki Gaddar-yə uğramadan birbaşa çıxır: məsələn, buna ehtiyacı olmayan bir oyun.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar-ni izlə</string>
     <string name="footerProduct">{brand} məhsulu</string>
     <string name="helpNudgeBodyPhone">Pulsuz bir tətbiq interneti senzura edən ölkələrdəki insanlara blokları keçmək üçün bu telefonun bağlantısının kiçik bir hissəsindən istifadə etməyə imkan verir. Sizin üçün təhlükəsizdir: onlar telefonunuza və ya şəbəkənizə çata bilmir, açdıqları saytlar isə heç vaxt sizin ünvanınızı görmür.</string>

@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} የተከፈተው በ Gaddar የመጨረሻ መንገድ፣ በ Tor አውታረ መረብ ብቻ ነው፦ በዚህ አውታረ መረብ ሌላ ምንም አልሰራም። ይህ ቀርፋፋ ነው፣ አንዳንድ ድረ-ገጾችም captcha ይጠይቃሉ፤ ሌሎች መተግበሪያዎችዎና ድረ-ገጾች እንደቀድሞው ይሰራሉ።",
   "torUsedTv": "{host} የተከፈተው በ Gaddar የመጨረሻ መንገድ፣ በ Tor አውታረ መረብ ብቻ ነው። ከዚያ የሚመጡ ቪዲዮዎች በዝግታ ወይም በዝቅተኛ ጥራት ሊጫኑ ይችላሉ፤ ሌሎች መተግበሪያዎችዎ እንደቀድሞው ይሰራሉ።",
   "followTitle": "Gaddarን ይከተሉ",
-  "followDesc": "ስለ እገዳዎች፣ አዳዲስ ስሪቶች እና ማለፊያ መንገዶች ዜናዎች በቅድሚያ። መከተልና ማጋራት Gaddar የሚያስፈልጋቸው ሰዎች ጋር የሚደርስበት መንገድ ነው፣ ምንም አያስከፍልም።",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "እነዚህን በስልክዎ ወይም በኮምፒውተርዎ ይክፈቱ፦",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "አዘምን",
   "appleMoveTitle": "Gaddar በApp Store ላይ አለ",
   "appleMoveBody": "ዝማኔዎችን ከApp Store በራስ-ሰር ያግኙ፦ Gaddarን ከዚያ ይጫኑ፣ ከዚያ ይህን ቅጂ ይሰርዙ። የቀየሯቸው ቅንብሮች እንደ አዲስ ይጀምራሉ።",
-  "autoTorOff": "በዚህ አውታረ መረብ ላይ ምንም ዘዴ {host}ን አይከፍትም፦ የመጨረሻውን መውጫ (Tor) ይፈልጋል፣ እሱ ደግሞ በቅንብሮች ውስጥ ጠፍቷል። እዚያ ያብሩት ወይም የራስዎን አገልጋይ ያክሉ።"
+  "autoTorOff": "በዚህ አውታረ መረብ ላይ ምንም ዘዴ {host}ን አይከፍትም፦ የመጨረሻውን መውጫ (Tor) ይፈልጋል፣ እሱ ደግሞ በቅንብሮች ውስጥ ጠፍቷል። እዚያ ያብሩት ወይም የራስዎን አገልጋይ ያክሉ።",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

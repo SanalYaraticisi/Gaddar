@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} opened only through the Tor network, Gaddar's last way out: nothing else got through on this network. It is slower, and some sites ask for a captcha; your other apps and sites go as before.",
   "torUsedTv": "{host} opened only through the Tor network, Gaddar's last way out. Videos from it can load slowly or in lower quality; your other apps go as before.",
   "followTitle": "Follow Gaddar",
-  "followDesc": "News about blocks, new versions and ways through, first. Following and sharing is how Gaddar reaches the people who need it, and it costs nothing.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Open these on your phone or computer:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Update",
   "appleMoveTitle": "Gaddar is on the App Store",
   "appleMoveBody": "Get updates automatically from the App Store: install Gaddar there, then delete this copy. Settings you changed start fresh.",
-  "autoTorOff": "No technique opens {host} on this network: it needs the last way out (Tor), which is turned off in Settings. Turn it on there, or add a server of your own."
+  "autoTorOff": "No technique opens {host} on this network: it needs the last way out (Tor), which is turned off in Settings. Turn it on there, or add a server of your own.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

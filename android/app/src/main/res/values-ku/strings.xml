@@ -171,6 +171,10 @@
     <string name="excludedApps">Sepanên ku di Gaddar re derbas nabin</string>
     <string name="excludedAppsCount">Sepanên ku di Gaddar re derbas nabin: {count}</string>
     <string name="excludedAppsDesc">Seyrûsefera wan rasterast derdikeve, bê ku di Gaddar re derbas bibe: mînak lîstikek ku hewcedariya wê pê tune.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar bişopîne</string>
     <string name="footerProduct">Berhemeke {brand}</string>
     <string name="helpNudgeBodyPhone">Sepaneke belaş dihêle ku mirovên li welatên ku înternetê sansûr dikin beşek piçûk ji girêdana vê telefonê bi kar bînin da ku astengan derbas bikin. Ji bo te ewle ye: ew nagihîjin telefon an tora te, û malperên ku ew vedikin qet navnîşana te nabînin.</string>

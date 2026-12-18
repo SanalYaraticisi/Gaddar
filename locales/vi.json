@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} chỉ mở được qua mạng Tor, đường cuối cùng của Gaddar: trên mạng này không cách nào khác vượt qua được. Tốc độ chậm hơn và một số trang yêu cầu captcha; các ứng dụng và trang khác của bạn vẫn như cũ.",
   "torUsedTv": "{host} chỉ mở được qua mạng Tor, đường cuối cùng của Gaddar. Video từ đó có thể tải chậm hoặc chất lượng thấp hơn; các ứng dụng khác của bạn vẫn như cũ.",
   "followTitle": "Theo dõi Gaddar",
-  "followDesc": "Tin về chặn mạng, phiên bản mới và cách vượt qua, sớm nhất. Theo dõi và chia sẻ là cách Gaddar đến được với những người cần nó, và hoàn toàn miễn phí.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Hãy mở chúng trên điện thoại hoặc máy tính:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Cập nhật",
   "appleMoveTitle": "Gaddar đã có trên App Store",
   "appleMoveBody": "Nhận bản cập nhật tự động từ App Store: cài Gaddar từ đó, rồi xóa bản này. Các cài đặt bạn đã đổi sẽ bắt đầu lại từ đầu.",
-  "autoTorOff": "Không kỹ thuật nào mở được {host} trên mạng này: cần lối thoát cuối cùng (Tor), nhưng nó đang tắt trong Cài đặt. Hãy bật ở đó, hoặc thêm máy chủ riêng của bạn."
+  "autoTorOff": "Không kỹ thuật nào mở được {host} trên mạng này: cần lối thoát cuối cùng (Tor), nhưng nó đang tắt trong Cài đặt. Hãy bật ở đó, hoặc thêm máy chủ riêng của bạn.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

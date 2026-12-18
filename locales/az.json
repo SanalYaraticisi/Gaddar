@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} yalnız Tor şəbəkəsi ilə açıldı — Gaddar-nin son yolu: bu şəbəkədə başqa heç nə keçmədi. Bu daha yavaşdır və bəzi saytlar captcha istəyir; digər tətbiqləriniz və saytlar əvvəlki kimi işləyir.",
   "torUsedTv": "{host} yalnız Tor şəbəkəsi ilə açıldı — Gaddar-nin son yolu. Oradakı videolar yavaş və ya aşağı keyfiyyətdə yüklənə bilər; digər tətbiqləriniz əvvəlki kimi işləyir.",
   "followTitle": "Gaddar-ni izlə",
-  "followDesc": "Bloklar, yeni versiyalar və keçid yolları haqqında xəbərlər ilk olaraq burada. İzləmək və paylaşmaq Gaddar-nin ona ehtiyacı olan insanlara çatmasının yoludur və pulsuzdur.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Bunları telefonunuzda və ya kompüterinizdə açın:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Yenilə",
   "appleMoveTitle": "Gaddar App Store-dadır",
   "appleMoveBody": "Yeniləmələri App Store-dan avtomatik al: Gaddar-ni oradan quraşdır, sonra bu nüsxəni sil. Dəyişdirdiyin ayarlar yenidən başlayır.",
-  "autoTorOff": "Bu şəbəkədə heç bir texnika {host} saytını açmır: son çıxış yolu (Tor) lazımdır, o isə Ayarlarda söndürülüb. Oradan aç və ya öz serverini əlavə et."
+  "autoTorOff": "Bu şəbəkədə heç bir texnika {host} saytını açmır: son çıxış yolu (Tor) lazımdır, o isə Ayarlarda söndürülüb. Oradan aç və ya öz serverini əlavə et.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

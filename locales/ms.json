@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} hanya dibuka melalui rangkaian Tor, jalan terakhir Gaddar: tiada cara lain yang berjaya pada rangkaian ini. Ia lebih perlahan dan sesetengah laman meminta captcha; aplikasi dan laman anda yang lain kekal seperti biasa.",
   "torUsedTv": "{host} hanya dibuka melalui rangkaian Tor, jalan terakhir Gaddar. Videonya mungkin dimuatkan perlahan atau dengan kualiti lebih rendah; aplikasi anda yang lain kekal seperti biasa.",
   "followTitle": "Ikuti Gaddar",
-  "followDesc": "Berita tentang sekatan, versi baharu dan cara melepasinya, lebih awal. Mengikuti dan berkongsi ialah cara Gaddar sampai kepada orang yang memerlukannya, dan ia percuma.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Buka ini pada telefon atau komputer anda:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Kemas kini",
   "appleMoveTitle": "Gaddar ada di App Store",
   "appleMoveBody": "Dapatkan kemas kini secara automatik dari App Store: pasang Gaddar dari sana, kemudian padam salinan ini. Tetapan yang anda ubah bermula semula.",
-  "autoTorOff": "Tiada teknik yang membuka {host} pada rangkaian ini: ia perlukan jalan terakhir (Tor), yang dimatikan dalam Tetapan. Hidupkan di sana, atau tambah pelayan anda sendiri."
+  "autoTorOff": "Tiada teknik yang membuka {host} pada rangkaian ini: ia perlukan jalan terakhir (Tor), yang dimatikan dalam Tetapan. Hidupkan di sana, atau tambah pelayan anda sendiri.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

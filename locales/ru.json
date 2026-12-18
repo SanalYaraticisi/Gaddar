@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} открылся только через сеть Tor — последний способ Gaddar: в этой сети больше ничего не сработало. Это медленнее, и некоторые сайты просят капчу; другие приложения и сайты работают как прежде.",
   "torUsedTv": "{host} открылся только через сеть Tor — последний способ Gaddar. Видео оттуда могут грузиться медленно или в худшем качестве; другие приложения работают как прежде.",
   "followTitle": "Подписаться на Gaddar",
-  "followDesc": "Новости о блокировках, новых версиях и способах обхода — первыми. Подписки и репосты помогают Gaddar дойти до тех, кому он нужен, и ничего не стоят.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Откройте их на телефоне или компьютере:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Обновить",
   "appleMoveTitle": "Gaddar есть в App Store",
   "appleMoveBody": "Получайте обновления автоматически из App Store: установите Gaddar оттуда, затем удалите эту копию. Изменённые настройки начнутся заново.",
-  "autoTorOff": "Ни одна техника не открывает {host} в этой сети: нужен последний выход (Tor), а он выключен в настройках. Включите его там или добавьте свой сервер."
+  "autoTorOff": "Ни одна техника не открывает {host} в этой сети: нужен последний выход (Tor), а он выключен в настройках. Включите его там или добавьте свой сервер.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

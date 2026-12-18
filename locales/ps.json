@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} یوازې د Tor شبکې له لارې پرانیستل شو، چې د Gaddar وروستۍ لار ده: په دې شبکه کې بل هېڅ شی کار ونه کړ. دا ورو ده او ځینې سایټونه کیپچا غواړي؛ ستاسو نور اپونه او سایټونه لکه پخوا کار کوي.",
   "torUsedTv": "{host} یوازې د Tor شبکې له لارې پرانیستل شو، چې د Gaddar وروستۍ لار ده. د هغه ویډیوګانې ښايي ورو یا په ټیټ کیفیت پورته شي؛ ستاسو نور اپونه لکه پخوا کار کوي.",
   "followTitle": "Gaddar تعقیب کړئ",
-  "followDesc": "د بندیزونو، نویو نسخو او د تېرېدو د لارو خبرونه تر ټولو مخکې. تعقیبول او شریکول هغه لار ده چې Gaddar اړو خلکو ته رسوي، او هېڅ لګښت نه لري.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "دا په خپل تلیفون یا کمپیوټر کې پرانیزئ:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "تازه کول",
   "appleMoveTitle": "‏Gaddar په App Store کې دی",
   "appleMoveBody": "تازه معلومات په خپله له App Store څخه ترلاسه کړئ: Gaddar له هغه ځایه نصب کړئ، بیا دا کاپي ړنګه کړئ. هغه تنظیمات چې تاسو بدل کړي له سره پیلېږي.",
-  "autoTorOff": "په دې شبکه کې هیڅ تخنیک {host} نه پرانیزي: وروستۍ لار (Tor) ته اړتیا لري چې په تنظیماتو کې بنده ده. هلته یې روښانه کړئ یا خپل سرور ورزیات کړئ."
+  "autoTorOff": "په دې شبکه کې هیڅ تخنیک {host} نه پرانیزي: وروستۍ لار (Tor) ته اړتیا لري چې په تنظیماتو کې بنده ده. هلته یې روښانه کړئ یا خپل سرور ورزیات کړئ.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

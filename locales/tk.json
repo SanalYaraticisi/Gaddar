@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} diňe Tor tory arkaly açyldy — bu Gaddar-niň iň soňky ýoly: bu torda başga hiç zat geçmedi. Bu haýalrak, käbir saýtlar kapça soraýar; beýleki programmalaryňyz we saýtlar öňküsi ýaly işleýär.",
   "torUsedTv": "{host} diňe Tor tory arkaly açyldy — bu Gaddar-niň iň soňky ýoly. Ondaky wideolar haýal ýa-da pes hilde ýüklenip biler; beýleki programmalaryňyz öňküsi ýaly işleýär.",
   "followTitle": "Gaddar-ni yzarla",
-  "followDesc": "Petiklemeler, täze wersiýalar we aýlanyp geçmegiň ýollary barada habarlar ilki şu ýerde. Yzarlamak we paýlaşmak Gaddar-niň oňa mätäç adamlara ýetmegine kömek edýär we mugt.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Bulary telefonyňyzda ýa-da kompýuteriňizde açyň:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Täzele",
   "appleMoveTitle": "Gaddar App Store-da bar",
   "appleMoveBody": "Täzelenmeleri App Store-dan awtomatik alyň: Gaddar-ni şol ýerden guruň, soňra bu nusgany pozuň. Üýtgeden sazlamalaryňyz täzeden başlaýar.",
-  "autoTorOff": "Bu torda hiç bir usul {host} açmaýar: soňky ýol (Tor) gerek, ol bolsa Sazlamalarda öçürilen. Ony şol ýerden açyň ýa-da öz serweriňizi goşuň."
+  "autoTorOff": "Bu torda hiç bir usul {host} açmaýar: soňky ýol (Tor) gerek, ol bolsa Sazlamalarda öçürilen. Ony şol ýerden açyň ýa-da öz serweriňizi goşuň.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

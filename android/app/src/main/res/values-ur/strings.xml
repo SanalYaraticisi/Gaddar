@@ -171,6 +171,10 @@
     <string name="excludedApps">وہ ایپس جو Gaddar سے نہیں گزرتیں</string>
     <string name="excludedAppsCount">وہ ایپس جو Gaddar سے نہیں گزرتیں: {count}</string>
     <string name="excludedAppsDesc">ان کی ٹریفک Gaddar سے گزرے بغیر سیدھی باہر جاتی ہے: مثلاً کوئی گیم جسے اس کی ضرورت نہیں۔</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar کو فالو کریں</string>
     <string name="footerProduct">{brand} کی ایک پروڈکٹ</string>
     <string name="helpNudgeBodyPhone">ایک مفت ایپ سنسر والے ملکوں کے لوگوں کو پابندیوں سے گزرنے کے لیے اس فون کے کنکشن کا تھوڑا سا حصہ استعمال کرنے دیتی ہے۔ یہ آپ کے لیے محفوظ ہے: وہ آپ کے فون یا نیٹ ورک تک نہیں پہنچ سکتے، اور جو سائٹس وہ کھولتے ہیں وہ کبھی آپ کا پتہ نہیں دیکھتیں۔</string>

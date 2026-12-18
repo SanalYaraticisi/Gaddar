@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} נפתח רק דרך רשת Tor, הדרך האחרונה של Gaddar: שום דבר אחר לא עבר ברשת הזו. זה איטי יותר, ויש אתרים שמבקשים captcha; שאר האפליקציות והאתרים שלך ממשיכים כרגיל.",
   "torUsedTv": "{host} נפתח רק דרך רשת Tor, הדרך האחרונה של Gaddar. סרטונים ממנו עלולים להיטען לאט או באיכות נמוכה יותר; שאר האפליקציות שלך ממשיכות כרגיל.",
   "followTitle": "עקבו אחרי Gaddar",
-  "followDesc": "חדשות על חסימות, גרסאות חדשות ודרכים לעקוף, ראשונים. מעקב ושיתוף הם הדרך של Gaddar להגיע למי שצריך אותה, וזה לא עולה כלום.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "פתחו אותם בטלפון או במחשב:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "עדכון",
   "appleMoveTitle": "‏Gaddar זמין ב-App Store",
   "appleMoveBody": "קבלו עדכונים אוטומטית מ-App Store: התקינו משם את Gaddar ואז מחקו את העותק הזה. הגדרות ששיניתם יתחילו מחדש.",
-  "autoTorOff": "שום טכניקה לא פותחת את {host} ברשת הזאת: צריך את המוצא האחרון (Tor), והוא כבוי בהגדרות. הפעילו אותו שם או הוסיפו שרת משלכם."
+  "autoTorOff": "שום טכניקה לא פותחת את {host} ברשת הזאת: צריך את המוצא האחרון (Tor), והוא כבוי בהגדרות. הפעילו אותו שם או הוסיפו שרת משלכם.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

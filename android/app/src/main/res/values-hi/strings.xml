@@ -171,6 +171,10 @@
     <string name="excludedApps">Gaddar को छोड़कर चलने वाले ऐप्स</string>
     <string name="excludedAppsCount">Gaddar को छोड़कर चलने वाले ऐप्स: {count}</string>
     <string name="excludedAppsDesc">इनका ट्रैफ़िक Gaddar से गुज़रे बिना सीधे बाहर जाता है: जैसे कोई गेम जिसे इसकी ज़रूरत नहीं।</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar को फ़ॉलो करें</string>
     <string name="footerProduct">{brand} का एक उत्पाद</string>
     <string name="helpNudgeBodyPhone">एक मुफ़्त ऐप उन देशों के लोगों को, जहाँ इंटरनेट सेंसर होता है, रुकावटें पार करने के लिए इस फ़ोन के कनेक्शन का थोड़ा-सा हिस्सा इस्तेमाल करने देता है। यह आपके लिए सुरक्षित है: वे आपके फ़ोन या नेटवर्क तक नहीं पहुँच सकते, और जो साइटें वे खोलते हैं वे कभी आपका पता नहीं देखतीं।</string>

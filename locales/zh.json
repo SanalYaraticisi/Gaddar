@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} 只能通过 Tor 网络打开，这是 Gaddar 的最后一招：在这个网络上其他方法都不行。速度较慢，有些网站会要求验证码；你的其他应用和网站照常。",
   "torUsedTv": "{host} 只能通过 Tor 网络打开，这是 Gaddar 的最后一招。它的视频可能加载较慢或画质较低；你的其他应用照常。",
   "followTitle": "关注 Gaddar",
-  "followDesc": "封锁消息、新版本和绕过的方法，第一时间知道。关注和分享能让 Gaddar 找到需要它的人，而且不花一分钱。",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "请在手机或电脑上打开：",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "更新",
   "appleMoveTitle": "Gaddar 已在 App Store 上架",
   "appleMoveBody": "从 App Store 自动获取更新：从那里安装 Gaddar，然后删除此副本。你更改过的设置将重新开始。",
-  "autoTorOff": "在此网络上没有任何技术能打开 {host}：它需要最后的出路（Tor），而 Tor 已在设置中关闭。请在设置中打开，或添加你自己的服务器。"
+  "autoTorOff": "在此网络上没有任何技术能打开 {host}：它需要最后的出路（Tor），而 Tor 已在设置中关闭。请在设置中打开，或添加你自己的服务器。",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

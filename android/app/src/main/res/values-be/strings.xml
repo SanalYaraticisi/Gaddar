@@ -171,6 +171,10 @@
     <string name="excludedApps">Праграмы ў абыход Gaddar</string>
     <string name="excludedAppsCount">Праграмы ў абыход Gaddar: {count}</string>
     <string name="excludedAppsDesc">Іх трафік ідзе наўпрост, міма Gaddar: напрыклад, гульня, якой ён не патрэбны.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Сачыць за Gaddar</string>
     <string name="footerProduct">Прадукт {brand}</string>
     <string name="helpNudgeBodyPhone">Бясплатная праграма дазваляе людзям у краінах, дзе цэнзуруюць інтэрнэт, выкарыстоўваць крыху падключэння гэтага тэлефона, каб абыходзіць блакіроўкі. Для вас гэта бяспечна: яны не могуць трапіць ні на ваш тэлефон, ні ў вашу сетку, а сайты, якія яны адкрываюць, ніколі не бачаць ваш адрас.</string>

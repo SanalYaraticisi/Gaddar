@@ -171,6 +171,10 @@
     <string name="excludedApps">אפליקציות שעוקפות את Gaddar</string>
     <string name="excludedAppsCount">אפליקציות שעוקפות את Gaddar: {count}</string>
     <string name="excludedAppsDesc">התעבורה שלהן יוצאת ישירות, בלי לעבור דרך Gaddar: למשל משחק שלא צריך אותו.</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">עקבו אחרי Gaddar</string>
     <string name="footerProduct">מוצר של {brand}</string>
     <string name="helpNudgeBodyPhone">אפליקציה חינמית מאפשרת לאנשים במדינות שמצנזרות את האינטרנט להשתמש במעט מהחיבור של הטלפון הזה כדי לעקוף את החסימות. זה בטוח בשבילכם: הם לא יכולים להגיע לטלפון או לרשת שלכם, והאתרים שהם פותחים אף פעם לא רואים את הכתובת שלכם.</string>

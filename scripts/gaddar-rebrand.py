@@ -129,6 +129,17 @@ if os.path.exists(ch):
     t = open(ch, encoding="utf-8").read()
     t2 = t.replace("Tab.values().filter { it != Tab.LOGS && it != Tab.FOLLOW }", "Tab.values().filter { it != Tab.LOGS }")
     if t2 != t: open(ch, "w", encoding="utf-8").write(t2); changed += 1
+# 3c. Gaddar's own strings (Follow screen) in every locale; other languages
+#     fall back to English until translated.
+ov = json.load(open(os.path.join("branding", "overlay-strings.json"), encoding="utf-8"))
+for f in sorted(os.listdir("locales")):
+    if not f.endswith(".json"): continue
+    lp = os.path.join("locales", f); code = f[:-5]
+    d = json.load(open(lp, encoding="utf-8"))
+    want = dict(ov["en"]); want.update(ov.get(code, {}))
+    if any(d.get(k) != v for k, v in want.items()):
+        d.update(want)
+        open(lp, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n"); changed += 1
 import subprocess
 subprocess.run([sys.executable, os.path.join("branding", "make-assets.py")], check=True)
 print(f"rebrand: {moved} files moved/renamed, {changed} files rewritten")

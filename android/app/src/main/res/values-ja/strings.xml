@@ -171,6 +171,10 @@
     <string name="excludedApps">Gaddar を通さないアプリ</string>
     <string name="excludedAppsCount">Gaddar を通さないアプリ：{count}</string>
     <string name="excludedAppsDesc">これらのアプリの通信は Gaddar を通らず直接出ていきます（例: 不要なゲームなど）。</string>
+    <string name="followChannels">Channels</string>
+    <string name="followDesc">News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.</string>
+    <string name="followTelegram">Telegram channel</string>
+    <string name="followTelegramJoin">Join our Telegram channel</string>
     <string name="followTitle">Gaddar をフォロー</string>
     <string name="footerProduct">{brand} の製品</string>
     <string name="helpNudgeBodyPhone">無料のアプリを使うと、インターネットが検閲されている国の人々が、この電話の接続をほんの少し使ってブロックを回避できます。あなたにとって安全です：相手はあなたの電話やネットワークに入れず、相手が開くサイトにあなたのアドレスが見えることもありません。</string>

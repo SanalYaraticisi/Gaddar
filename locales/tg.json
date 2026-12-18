@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} танҳо тавассути шабакаи Tor кушода шуд — роҳи охирини Gaddar: дар ин шабака чизи дигар кор накард. Ин сусттар аст ва баъзе сайтҳо капча мепурсанд; дигар барномаҳо ва сайтҳо мисли пештара кор мекунанд.",
   "torUsedTv": "{host} танҳо тавассути шабакаи Tor кушода шуд — роҳи охирини Gaddar. Видеоҳои он метавонанд суст ё бо сифати пасттар бор шаванд; дигар барномаҳо мисли пештара кор мекунанд.",
   "followTitle": "Gaddar-ро пайгирӣ кунед",
-  "followDesc": "Хабарҳо дар бораи бандишҳо, версияҳои нав ва роҳҳои гузаштан аввал дар ин ҷо. Пайгирӣ ва мубодила ба Gaddar кӯмак мекунад, ки ба онҳое, ки ба он ниёз доранд, бирасад ва ройгон аст.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "Инҳоро дар телефон ё компютери худ кушоед:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "Навсозӣ",
   "appleMoveTitle": "Gaddar дар App Store аст",
   "appleMoveBody": "Навсозиҳоро худкор аз App Store гиред: Gaddar-ро аз он ҷо насб кунед, баъд ин нусхаро нест кунед. Танзимоте, ки тағйир додаед, аз нав оғоз мешаванд.",
-  "autoTorOff": "Дар ин шабака ягон усул {host}-ро намекушояд: роҳи охирин (Tor) лозим аст, ки дар Танзимот хомӯш аст. Онро дар он ҷо фаъол кунед ё сервери худро илова кунед."
+  "autoTorOff": "Дар ин шабака ягон усул {host}-ро намекушояд: роҳи охирин (Tor) лозим аст, ки дар Танзимот хомӯш аст. Онро дар он ҷо фаъол кунед ё сервери худро илова кунед.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }

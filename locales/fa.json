@@ -982,7 +982,7 @@
   "torUsedPhone": "{host} فقط از راه شبکهٔ Tor، آخرین راه Gaddar، باز شد: هیچ راه دیگری در این شبکه جواب نداد. کندتر است و بعضی سایت‌ها کپچا می‌خواهند؛ بقیهٔ برنامه‌ها و سایت‌هایتان مثل قبل کار می‌کنند.",
   "torUsedTv": "{host} فقط از راه شبکهٔ Tor، آخرین راه Gaddar، باز شد. ویدیوهایش ممکن است کند یا با کیفیت پایین‌تر بارگذاری شوند؛ بقیهٔ برنامه‌هایتان مثل قبل کار می‌کنند.",
   "followTitle": "Gaddar را دنبال کنید",
-  "followDesc": "خبرهای مربوط به فیلترها، نسخه‌های تازه و راه‌های عبور، پیش از همه. دنبال کردن و هم‌رسانی راهی است که Gaddar به کسانی که به آن نیاز دارند برسد، و هزینه‌ای ندارد.",
+  "followDesc": "News about blocks, new versions and ways through, first. Join the channel and share it: that is how Gaddar reaches the people who need it.",
   "followGaddar": "Gaddar",
   "followDeveloper": "Gaddar",
   "followTv": "این‌ها را روی تلفن یا رایانهٔ خود باز کنید:",
@@ -1043,5 +1043,8 @@
   "appleUpdateOpen": "به‌روزرسانی",
   "appleMoveTitle": "‏Gaddar در App Store است",
   "appleMoveBody": "به‌روزرسانی‌ها را خودکار از App Store بگیرید: Gaddar را از آنجا نصب کنید، سپس این نسخه را پاک کنید. تنظیماتی که تغییر داده‌اید از نو شروع می‌شوند.",
-  "autoTorOff": "هیچ روشی {host} را در این شبکه باز نمی‌کند: به آخرین راه (Tor) نیاز دارد که در تنظیمات خاموش است. آن را آنجا روشن کنید یا سرور خودتان را اضافه کنید."
+  "autoTorOff": "هیچ روشی {host} را در این شبکه باز نمی‌کند: به آخرین راه (Tor) نیاز دارد که در تنظیمات خاموش است. آن را آنجا روشن کنید یا سرور خودتان را اضافه کنید.",
+  "followTelegram": "Telegram channel",
+  "followTelegramJoin": "Join our Telegram channel",
+  "followChannels": "Channels"
 }
