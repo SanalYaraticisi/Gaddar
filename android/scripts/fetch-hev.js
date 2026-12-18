@@ -14,7 +14,7 @@
  *
  * Output: android/third_party/hev-socks5-tunnel (not committed). Run again
  * any time; it does nothing when the pinned tree is already there, and
- * fetches it again when what is there differs. SHROUDLY_HEV_DIR puts it
+ * fetches it again when what is there differs. GADDAR_HEV_DIR puts it
  * elsewhere: the Apple app's copy, at the same pin (apple/scripts/fetch-hev.js).
  *
  *   node android/scripts/fetch-hev.js           fetch (or confirm) the pinned tree
@@ -22,7 +22,7 @@
  *   node android/scripts/fetch-hev.js --print   print the tree hash of what is there
  *
  * To move to a newer release: change TAG and COMMIT, run with --print after a
- * fetch with SHROUDLY_HEV_TRUST=1, read the changes, then record the new hash.
+ * fetch with GADDAR_HEV_TRUST=1, read the changes, then record the new hash.
  */
 
 const fs = require('fs');
@@ -42,8 +42,8 @@ const COMMIT = 'd9dca26c7ad0e494492244f0309e80ee583e739e';
 const TREE_SHA256 = '39010fa8d3ea1bced85ba57075328669da220854416b58300a32d98e7af4d220';
 
 const root = path.join(__dirname, '..');
-const dest = process.env.SHROUDLY_HEV_DIR || path.join(root, 'third_party', 'hev-socks5-tunnel');
-const stamp = path.join(dest, '.shroudly-pin');
+const dest = process.env.GADDAR_HEV_DIR || path.join(root, 'third_party', 'hev-socks5-tunnel');
+const stamp = path.join(dest, '.gaddar-pin');
 
 function git(args, cwd) {
   return execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'advice.detachedHead=false', ...args], {
@@ -57,7 +57,7 @@ function treeHash(dir) {
   const files = [];
   (function walk(d, rel) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (e.name === '.git' || (rel === '' && e.name === '.shroudly-pin')) continue;
+      if (e.name === '.git' || (rel === '' && e.name === '.gaddar-pin')) continue;
       const full = path.join(d, e.name);
       const r = rel ? `${rel}/${e.name}` : e.name;
       if (e.isSymbolicLink()) files.push([r, Buffer.from(`link:${fs.readlinkSync(full)}`)]);
@@ -114,7 +114,7 @@ function main() {
   }
   const tmp = fetch();
   const got = treeHash(tmp);
-  if (got !== TREE_SHA256 && process.env.SHROUDLY_HEV_TRUST !== '1') {
+  if (got !== TREE_SHA256 && process.env.GADDAR_HEV_TRUST !== '1') {
     fs.rmSync(tmp, { recursive: true, force: true });
     throw new Error(`tree hash ${got} does not match the recorded ${TREE_SHA256}`);
   }

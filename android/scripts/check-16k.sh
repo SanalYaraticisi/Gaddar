@@ -10,7 +10,7 @@
 #     are compressed, see useLegacyPackaging, so this is the 4-byte check for
 #     everything else plus the 16 KB one for anything stored);
 #   - every LOAD segment of every lib/<64-bit ABI>/*.so (the engine,
-#     libshroudlycore_jni.so, and hev) must be aligned to 0x4000 or more.
+#     libgaddarcore_jni.so, and hev) must be aligned to 0x4000 or more.
 #     32-bit ABIs are shown, not required (Play asks for 64-bit only).
 # For a bundle (needs java, and bundletool: BUNDLETOOL is the path of
 # bundletool-all-<v>.jar; without it the pinned release below is downloaded

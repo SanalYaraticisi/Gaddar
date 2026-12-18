@@ -1,11 +1,11 @@
-#ifndef SHROUDLY_WINPROCS_H
-#define SHROUDLY_WINPROCS_H
+#ifndef GADDAR_WINPROCS_H
+#define GADDAR_WINPROCS_H
 
 /*
  * What tasklist and netstat would print, read in the engine itself (Windows):
  * the app looks at the running programs and their connections every few
  * seconds while some features run (the anti-cheat guard of Advanced mode,
- * programs going around Shroudly, browsers set elsewhere), and starting
+ * programs going around Gaddar, browsers set elsewhere), and starting
  * tasklist.exe or netstat.exe for each look costs a slow PC real CPU time.
  * Here it is one system call, without a new process.
  *

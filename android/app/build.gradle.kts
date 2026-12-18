@@ -23,20 +23,20 @@ if (!File(hevDir, "Android.mk").isFile) {
 val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 // Which APK this is (issue #75): "" the one for every phone, "arm64" only
 // for 64-bit ARM phones (most of them, a third of the size), "lite" for every
-// phone without Tor (the last way out), at the size Shroudly was before it.
+// phone without Tor (the last way out), at the size Gaddar was before it.
 // Each looks for updates of its own kind (Versions.apkUrl).
-val apkVariant = providers.gradleProperty("shroudly.variant").orNull ?: ""
+val apkVariant = providers.gradleProperty("gaddar.variant").orNull ?: ""
 val abis = if (apkVariant == "arm64") listOf("arm64-v8a") else allAbis
 
 // Two channels from one source, one package and one version code:
 //  - the APK on GitHub (the default): signed with the app signing key, and
 //    looks for updates on GitHub;
-//  - the bundle for Google Play (-Pshroudly.store=play, with bundleRelease):
+//  - the bundle for Google Play (-Pgaddar.store=play, with bundleRelease):
 //    STORE_BUILD, so it never asks GitHub for updates (Google Play offers
 //    them inside the app, PlayUpdates), and signed with the upload key;
 //    Play re-signs it with the same app signing key as the APK
 //    (android/PLAY_STORE.md), so either install updates the other.
-val playBuild = providers.gradleProperty("shroudly.store").orNull == "play"
+val playBuild = providers.gradleProperty("gaddar.store").orNull == "play"
 
 // Release signing comes from the environment (CI); nothing secret is in the
 // repository. ANDROID_* is the app signing key, ANDROID_UPLOAD_* the upload key.
@@ -45,12 +45,12 @@ val keystorePath = providers.environmentVariable("${keyEnv}KEYSTORE").orNull
 val releaseSigned = !keystorePath.isNullOrBlank()
 
 android {
-    namespace = "me.codeshare.shroudly"
+    namespace = "com.gaddar.app"
     compileSdk = 36
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "me.codeshare.shroudly"
+        applicationId = "com.gaddar.app"
         minSdk = 26
         targetSdk = 36
         versionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
@@ -63,9 +63,9 @@ android {
             ndkBuild {
                 // The engine (core/src, run inside the app's process) and hev:
                 // src/main/cpp/Android.mk.
-                targets += listOf("shroudlycore_jni", "hev-socks5-tunnel")
+                targets += listOf("gaddarcore_jni", "hev-socks5-tunnel")
                 // The JNI class hev registers its natives on (see Tun2Socks.kt).
-                cFlags += listOf("-DPKGNAME=me/codeshare/shroudly", "-DCLSNAME=Tun2Socks")
+                cFlags += listOf("-DPKGNAME=com/gaddar/app", "-DCLSNAME=Tun2Socks")
                 arguments += listOf("APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true")
             }
         }
@@ -113,13 +113,13 @@ android {
     // The libraries stay compressed in the APK (a smaller download) and are
     // extracted at install, in the bundle's APKs too. Every lib*.so is linked
     // for 16 KB pages (scripts/check-16k.sh checks the APK and the bundle).
-    // libshroudlycore.so was the engine as a program of its own (up to
+    // libgaddarcore.so was the engine as a program of its own (up to
     // 2.6.1, built into src/main/jniLibs by a script); one left there by an
     // old build is not packaged.
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            excludes += "lib/*/libshroudlycore.so"
+            excludes += "lib/*/libgaddarcore.so"
             // The lite APK: no Tor (TorRoute is then not available).
             if (apkVariant == "lite") excludes += listOf("lib/*/libtor.so", "lib/*/liblyrebird.so")
         }
@@ -166,7 +166,7 @@ dependencies {
 }
 
 // The hev tree that is built must be the pinned one, file for file: a tree
-// accepted with SHROUDLY_HEV_TRUST=1, edited, or restored from a cache stops
+// accepted with GADDAR_HEV_TRUST=1, edited, or restored from a cache stops
 // the build. Hashing it takes well under a second.
 val verifyHev = tasks.register<Exec>("verifyHev") {
     workingDir = rootProject.projectDir

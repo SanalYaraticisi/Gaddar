@@ -3,14 +3,14 @@
 #include <stdlib.h>
 
 int fake_available(void) {
-#ifdef SHROUDLY_HAS_FAKE
+#ifdef GADDAR_HAS_FAKE
   return 1;
 #else
   return 0;
 #endif
 }
 
-#ifdef SHROUDLY_HAS_FAKE
+#ifdef GADDAR_HAS_FAKE
 
 /* The decoy is the real request with the server name replaced by a harmless
  * one of exactly the same length. Keeping the length identical means every

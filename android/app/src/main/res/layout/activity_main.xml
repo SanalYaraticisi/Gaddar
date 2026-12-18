@@ -22,7 +22,7 @@
     android:layout_weight="1"
     android:fillViewport="true">
 
-    <me.codeshare.shroudly.Column
+    <com.gaddar.app.Column
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
@@ -75,7 +75,7 @@
                 android:focusable="true"
                 android:stateListAnimator="@animator/press">
 
-                <!-- Shroudly's logo, as at the top left: shut and grey while
+                <!-- Gaddar's logo, as at the top left: shut and grey while
                      off, open in its colours once on (Orb fades one into the
                      other; scripts/logo makes both). -->
                 <ImageView
@@ -180,7 +180,7 @@
             android:visibility="gone" />
 
         <!-- "Something not working?", under the switch (ReportActivity):
-             always, but in Iran only for a day after Shroudly itself went
+             always, but in Iran only for a day after Gaddar itself went
              wrong, and not again after a report until it does
              (Report.offered). -->
         <TextView
@@ -188,7 +188,7 @@
             style="@style/Link"
             android:text="@string/reportLink" />
 
-        <!-- Something that keeps Shroudly from working or from saying so,
+        <!-- Something that keeps Gaddar from working or from saying so,
              with the one thing to do about it and "Not now": battery
              settings that may stop it in the background, or notifications
              turned off (MainActivity.showNotice). -->
@@ -443,7 +443,7 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- Supporting Shroudly, now and then while protection is on (the
+        <!-- Supporting Gaddar, now and then while protection is on (the
              APK from GitHub only; Support.cardDue). -->
         <LinearLayout
             android:id="@+id/support"
@@ -598,7 +598,7 @@
         </LinearLayout>
 
         <!-- Google Play (StoreCards): a rating, in the copy Play installed,
-             only while Shroudly is on Play (Stores), at a good moment, never
+             only while Gaddar is on Play (Stores), at a good moment, never
              beside another card. -->
         <LinearLayout
             android:id="@+id/storeCard"
@@ -836,7 +836,7 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <me.codeshare.shroudly.Spark
+            <com.gaddar.app.Spark
                 android:id="@+id/sparkDown"
                 android:layout_width="match_parent"
                 android:layout_height="34dp"
@@ -883,7 +883,7 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <me.codeshare.shroudly.Spark
+            <com.gaddar.app.Spark
                 android:id="@+id/sparkUp"
                 android:layout_width="match_parent"
                 android:layout_height="34dp"
@@ -893,7 +893,7 @@
 
         <!-- Two by two, as the desktop: connections and how many got past
              the block; the data carried and the time on. -->
-        <me.codeshare.shroudly.AutoRow
+        <com.gaddar.app.AutoRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
@@ -953,9 +953,9 @@
                     android:id="@+id/bypassed"
                     style="@style/StatValue" />
             </LinearLayout>
-        </me.codeshare.shroudly.AutoRow>
+        </com.gaddar.app.AutoRow>
 
-        <me.codeshare.shroudly.AutoRow
+        <com.gaddar.app.AutoRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -1001,7 +1001,7 @@
                     android:id="@+id/uptime"
                     style="@style/StatValue" />
             </LinearLayout>
-        </me.codeshare.shroudly.AutoRow>
+        </com.gaddar.app.AutoRow>
 
         </LinearLayout>
 
@@ -1012,7 +1012,7 @@
             android:orientation="vertical"
             android:visibility="gone">
         <!-- ── follow ───────────────────────────────────────────────────
-             Follow Shroudly, a section of its own (not a row deep in About):
+             Follow Gaddar, a section of its own (not a row deep in About):
              Codeshare's and its developer's accounts (FollowActivity). -->
         <TextView
             style="@style/SectionTitle"
@@ -1139,7 +1139,7 @@
 
             <View style="@style/Divider" />
 
-            <!-- Who makes Shroudly: Codeshare's site, in every build (Google
+            <!-- Who makes Gaddar: Codeshare's site, in every build (Google
                  Play's too: a company's own site, not a store or a payment). -->
             <LinearLayout
                 android:id="@+id/website"
@@ -1283,7 +1283,7 @@
                     android:textColor="@color/text_dim" />
             </LinearLayout>
         </LinearLayout>
-    </me.codeshare.shroudly.Column>
+    </com.gaddar.app.Column>
 </ScrollView>
 
     <!-- The six tabs and "A Codeshare product" (Chrome.bottomBar). -->

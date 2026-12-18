@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_RAWOWN_H
-#define SHROUDLY_RAWOWN_H
+#ifndef GADDAR_RAWOWN_H
+#define GADDAR_RAWOWN_H
 
 #include <stdint.h>
 
@@ -11,13 +11,13 @@
  * keeps the connection's sequence numbers in step for the rest of its life.
  * The engine (the proxy every browser goes through) shapes its own
  * connections already, with the technique it found for each site; growing
- * those again at the packet layer broke nearly every site through Shroudly
+ * those again at the packet layer broke nearly every site through Gaddar
  * in 2.6.29. So tlsrec is for the other programs only: a game, a launcher,
  * a client that goes around the proxy. The engine's connections keep exactly
  * what the engine sent.
  *
  * Told by the connection's owner in the system's TCP table (as netstat -ano
- * shows it) and that program's file name: shroudly-core*.exe. A program's
+ * shows it) and that program's file name: gaddar-core*.exe. A program's
  * name is remembered for a minute. Asked once per ClientHello that tlsrec
  * would grow, from the packet thread only (no lock).
  *

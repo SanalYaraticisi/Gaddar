@@ -139,16 +139,16 @@ typedef struct {
   ULONG64 BytesOut, BytesIn;
   ULONG   BytesReordered, BytesRetrans, FastRetrans, DupAcksIn, TimeoutEpisodes;
   UCHAR   SynRetrans;
-} shroudly_tcp_info_v0;
+} gaddar_tcp_info_v0;
 #endif
 
 int sock_unacked(sock_t s) {
 #if defined(_WIN32)
   DWORD ver = 0, got = 0;
-  shroudly_tcp_info_v0 ti;
+  gaddar_tcp_info_v0 ti;
   memset(&ti, 0, sizeof(ti));
   if (WSAIoctl(s, SIO_TCP_INFO, &ver, sizeof(ver), &ti, sizeof(ti), &got, NULL, NULL) != 0) return -1;
-  if (got < offsetof(shroudly_tcp_info_v0, Cwnd)) return -1;
+  if (got < offsetof(gaddar_tcp_info_v0, Cwnd)) return -1;
   return ti.BytesInFlight > 0x7fffffffu ? 0x7fffffff : (int)ti.BytesInFlight;
 #elif defined(__linux__)
   /* TCP_INFO first: Android lets an app's sockets answer it, where it may
@@ -450,7 +450,7 @@ void mutex_unlock(mutex_t *m) {
 #endif
 }
 
-/* Time since boot, plus a day. Shroudly starts at login, a minute after boot:
+/* Time since boot, plus a day. Gaddar starts at login, a minute after boot:
  * without the day, a time stamp set back by a time-to-live would wrap round to
  * the far future and an expired entry would look brand new. */
 #define CLOCK_BASE_MS (24ull * 60 * 60 * 1000)

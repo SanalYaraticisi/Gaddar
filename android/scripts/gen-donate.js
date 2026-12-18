@@ -2,7 +2,7 @@
 'use strict';
 
 /*
- * The ways to support Shroudly (components/donate.json, the desktop's), for
+ * The ways to support Gaddar (components/donate.json, the desktop's), for
  * the Android app (Support.kt), one per line:
  *   paypal <url> | recipient <name> | nopay <countries...>
  *   account <id> <currency> <countries...>, then its "field <key> <value>"

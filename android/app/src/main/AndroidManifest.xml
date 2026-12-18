@@ -14,10 +14,10 @@
     <!-- A VPN app may use the systemExempted type once the user has allowed
          the VPN (the ACTIVATE_VPN app op, which lint does not know about).
          It is the only type: the service is started only after that consent
-         (ShroudlyVpnService.start), and Google Play needs no specialUse
+         (GaddarVpnService.start), and Google Play needs no specialUse
          review for it. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
-    <!-- "Proxy only" (ShroudlyProxyService) runs with no VPN, so it is not a
+    <!-- "Proxy only" (GaddarProxyService) runs with no VPN, so it is not a
          VPN app's service then: Android 14+ needs a type for it, and none of
          the listed ones fits a local proxy (dataSync would stop it after six
          hours a day on Android 15). -->
@@ -25,7 +25,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- "Start when the phone starts" (Settings, off by default). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- "Apps that skip Shroudly" lists the apps that can be opened (their
+    <!-- "Apps that skip Gaddar" lists the apps that can be opened (their
          launcher entries), not every package on the phone; and whether the
          Play Store is there, for the suggestion to move to the copy from
          Google Play (StoreCards). -->
@@ -58,9 +58,9 @@
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Shroudly">
+        android:theme="@style/Theme.Gaddar">
 
-        <!-- "Share Shroudly": this app's APK, to the app the user picks,
+        <!-- "Share Gaddar": this app's APK, to the app the user picks,
              for that once (ApkShare). -->
         <provider
             android:name=".ApkProvider"
@@ -77,7 +77,7 @@
             android:name=".HomeActivity"
             android:exported="true"
             android:launchMode="singleTop">
-            <!-- A long press on the Quick Settings tile opens Shroudly, not
+            <!-- A long press on the Quick Settings tile opens Gaddar, not
                  Android's App info (issue #35). -->
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
@@ -372,7 +372,7 @@
         </activity-alias>
 
         <service
-            android:name=".ShroudlyVpnService"
+            android:name=".GaddarVpnService"
             android:exported="false"
             android:foregroundServiceType="systemExempted"
             android:permission="android.permission.BIND_VPN_SERVICE"
@@ -387,7 +387,7 @@
 
         <!-- Proxy only (Settings): the engine as a proxy on 127.0.0.1, no VPN. -->
         <service
-            android:name=".ShroudlyProxyService"
+            android:name=".GaddarProxyService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
@@ -407,7 +407,7 @@
             android:label="@string/reportTitle"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Follow Shroudly (FollowActivity). -->
+        <!-- Follow Gaddar (FollowActivity). -->
         <activity
             android:name=".FollowActivity"
             android:exported="false"
@@ -427,7 +427,7 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- "Start when the phone starts" (Settings), and protection back on
-             after an update of Shroudly ended it (KeepOn.updated). -->
+             after an update of Gaddar ended it (KeepOn.updated). -->
         <receiver
             android:name=".BootReceiver"
             android:exported="false">
@@ -444,15 +444,15 @@
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="me.codeshare.shroudly.action.START" />
-                <action android:name="me.codeshare.shroudly.action.STOP" />
-                <action android:name="me.codeshare.shroudly.action.TOGGLE" />
+                <action android:name="com.gaddar.app.action.START" />
+                <action android:name="com.gaddar.app.action.STOP" />
+                <action android:name="com.gaddar.app.action.TOGGLE" />
             </intent-filter>
         </receiver>
 
-        <!-- The home-screen widget (ShroudlyWidget): its own taps only. -->
+        <!-- The home-screen widget (GaddarWidget): its own taps only. -->
         <receiver
-            android:name=".ShroudlyWidget"
+            android:name=".GaddarWidget"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -472,7 +472,7 @@
         </receiver>
 
         <service
-            android:name=".ShroudlyTileService"
+            android:name=".GaddarTileService"
             android:exported="true"
             android:icon="@drawable/ic_stat_logo"
             android:label="@string/app_name"

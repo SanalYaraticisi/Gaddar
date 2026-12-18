@@ -384,7 +384,7 @@ static uint64_t age_ms(uint64_t now, uint64_t t);
 
 /* ── sites seen working ─────────────────────────────────────────────────
  * A connection to some name of a site that answered a request and was never
- * cut shows the site works through Shroudly. A ladder that gives up on
+ * cut shows the site works through Gaddar. A ladder that gives up on
  * another of its names soon after is about that name alone (an API, a
  * tracker or a WebSocket that turns this client away): not the network
  * blocking the site, and the report says so, so the app does not raise an
@@ -930,7 +930,7 @@ static void tell_kept(const char *host, int preset) {
  * blocked name, every time. ByeByeDPI, which applies one fixed method to
  * everything from the first packet, opened the same sites visibly sooner on
  * the same line (a report from Türk Telekom), with the line itself just as
- * fast through Shroudly as without it.
+ * fast through Gaddar as without it.
  *
  * So the engine keeps, for this run, which TLS technique opened which
  * sites, from proof alone: a ladder that learned it the way ladder_won
@@ -1663,7 +1663,7 @@ static int socks5_auth(sock_t c) { return socks5_auth_as(c, g_cfg.auth_user, g_c
 /* HTTP CONNECT, for the programs that can be given only an HTTP proxy.
  * Windows' WinHTTP drops a PAC's SOCKS entries (it answers "no proxy"), so a
  * program that asks it for the system proxy (Qt programs such as Telegram
- * Desktop, .NET) would otherwise go around Shroudly; the PAC offers it this
+ * Desktop, .NET) would otherwise go around Gaddar; the PAC offers it this
  * port as a "PROXY" for https:// as well (system-proxy.js). Only a tunnel:
  * "CONNECT host:port HTTP/1.x", headers to the blank line (read to the byte,
  * so nothing of the tunnel is taken with them), then the same connection as
@@ -3199,7 +3199,7 @@ static int race_head_ms(int rtt_ms) {
  * and is reported as that instead. st->made: the attempts that actually went
  * out. Two things the app needs to judge it come with it:
  *   site_ok — another name of the same site answered requests through
- *             Shroudly in the last OK_RECENT_MS: the site itself is not
+ *             Gaddar in the last OK_RECENT_MS: the site itself is not
  *             blocked, this one name does not answer this client;
  *   alert   — the untouched request was answered with a TLS alert and nothing
  *             was ever reset or closed: the server turned the handshake down
@@ -5100,7 +5100,7 @@ static int nd_sys(const char *host, char *out, size_t cap, int wait_ms) {
 
 /* The network's DNS's answer for host, as nd_sys. Nothing else from it: one
  * of Google's names goes to a front end that answered lately and that it has
- * not tried yet (see "Google's front ends"); with none kept (Shroudly just
+ * not tried yet (see "Google's front ends"); with none kept (Gaddar just
  * started), to where the network's DNS sends www.google.com, the front end
  * nearest here, unless the name already failed there. */
 static int nd_lookup(const char *host, char *out, size_t cap, int wait_ms) {
@@ -5132,7 +5132,7 @@ static int nd_lookup(const char *host, char *out, size_t cap, int wait_ms) {
  * Vietnamese ISP connected in 15 ms where the ones encrypted DNS gave took
  * 48; CloudFront 20 ms against 47. Game launchers, updaters and stores
  * download over plain HTTP from exactly those CDNs (issue #100: Epic Games
- * downloads crawled through Shroudly), and from farther away, often abroad,
+ * downloads crawled through Gaddar), and from farther away, often abroad,
  * a download is slower and goes over the links a network throttles first.
  *
  * So a connection to port 80, whose request names its site in plain text
@@ -5285,7 +5285,7 @@ static void near_failed(const char *host) { near_set(host, NEAR_BAD, NULL); }
  * proxy: Chromium falls over to the next entry of the PAC (the plain "SOCKS"
  * one, for which it looks names up through the system's DNS) and avoids this
  * one for five minutes, and on a desktop whose PAC ends in DIRECT it goes
- * around Shroudly altogether. So the proxy step succeeds, and then a TLS
+ * around Gaddar altogether. So the proxy step succeeds, and then a TLS
  * client gets a fatal unrecognized_name alert (Chromium shows
  * ERR_SSL_UNRECOGNIZED_NAME_ALERT, not a proxy failure), an HTTP one
  * "403 Forbidden", anything else the end of the connection. Nothing goes to
@@ -5500,7 +5500,7 @@ quiet:
 }
 
 /* ── datagrams through the user's own server ──────────────────────────────
- * With a SOCKS5 server of the user's own (or Shroudly's own Shadowsocks,
+ * With a SOCKS5 server of the user's own (or Gaddar's own Shadowsocks,
  * VLESS or Trojan client in front of one, which answers the same way), an
  * association's datagrams go through it too: SOCKS5 UDP ASSOCIATE (RFC 1928
  * section 7) there, and each datagram, already in its format, sent on to the
@@ -5535,7 +5535,7 @@ static void udp_up_note(int heard) {
     engine_printf("{\"type\":\"upstream_udp\",\"ok\":0,\"why\":\"silent\"}\n");
 }
 
-/* The relays the server named, but for this computer's own (Shroudly's
+/* The relays the server named, but for this computer's own (Gaddar's
  * local client): each said once ("upstream_relay", its address), so Advanced
  * mode's UDP gate leaves the engine's own datagrams to it alone. */
 #define UP_RELAYS 8
@@ -5924,13 +5924,13 @@ static void bg_search(const char *fbkey, const char *key, const char *dial_host,
  * Only where it may be used: set, the user's own server not (that one
  * carries everything already), and a destination off this computer and its
  * network. */
-/* Public DNS resolvers, by name and by address (the ones Shroudly's own
+/* Public DNS resolvers, by name and by address (the ones Gaddar's own
  * encrypted DNS goes to through the engine, and the well-known ones apps and
  * browsers use). Never the last way out's: a resolver that cannot be reached
  * has others beside it, and lookups through Tor would make every site slow.
  * It was asked for all the same: "Open cloudflare-dns.com through Tor?" on
  * Türk Telekom the moment the phone changed network, and Tor started for
- * 194.242.2.2 in Iran, both of them Shroudly's own lookups. A name matches
+ * 194.242.2.2 in Iran, both of them Gaddar's own lookups. A name matches
  * itself and the names under it. */
 static const char *const DNS_RESOLVERS[] = {
   "cloudflare-dns.com", "one.one.one.one", "dns.google", "dns.quad9.net", "adguard-dns.com", "dns.adguard.com",
@@ -7206,7 +7206,7 @@ static void engine_init_once(void) {
  * coming by a real address, carrying a site's name, while none at all come
  * by name, mean something else answers the apps' lookups: a DNS profile
  * (AdGuard, NextDNS, 1.1.1.1, a school's or employer's), or Android's
- * Private DNS. Shroudly still reads the name in each connection, but the
+ * Private DNS. Gaddar still reads the name in each connection, but the
  * apps get that other service's answers, a block page's address among them.
  * Said once a run ({"type":"dns_around"}); the app tells the user where to
  * turn it off. */

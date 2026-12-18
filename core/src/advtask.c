@@ -2,7 +2,7 @@
  * advtask.c — Advanced mode started with the permission given once (Windows).
  * See advtask.h.
  */
-#if defined(_WIN32) && defined(SHROUDLY_RAW)
+#if defined(_WIN32) && defined(GADDAR_RAW)
   #define COBJMACROS
   #include <winsock2.h>
   #include <windows.h>
@@ -85,7 +85,7 @@ int advtask_parse(char *text, size_t len, char id[ADVTASK_ID_LEN + 1], char **ar
     if (stop > p && stop[-1] == '\r') stop--;
     *stop = 0;
     if (line == 0) {
-      if (strcmp(p, "shroudly-advanced 1") != 0) return -1;
+      if (strcmp(p, "gaddar-advanced 1") != 0) return -1;
     } else if (line == 1) {
       if (!strcmp(p, "uninstall")) *uninstall = 1;
       else {
@@ -126,19 +126,19 @@ int advtask_parse(char *text, size_t len, char id[ADVTASK_ID_LEN + 1], char **ar
 }
 
 /* ── Windows: the copies, the task, and a start by the task ─────────────── */
-#if defined(_WIN32) && defined(SHROUDLY_RAW)
+#if defined(_WIN32) && defined(GADDAR_RAW)
 
 static const GUID K_CLSID_TaskScheduler = { 0x0f87369f, 0xa4e5, 0x4cfc, { 0xbd, 0x3e, 0x73, 0xe6, 0x15, 0x45, 0x72, 0xdd } };
 static const GUID K_IID_ITaskService    = { 0x2faba4c7, 0x4da9, 0x4013, { 0x96, 0x97, 0x20, 0xcc, 0x3f, 0xd4, 0x0f, 0x85 } };
 
-static const wchar_t *FILES[] = { L"shroudly-core-adv.exe", L"WinDivert.dll", L"WinDivert64.sys" };
+static const wchar_t *FILES[] = { L"gaddar-core-adv.exe", L"WinDivert.dll", L"WinDivert64.sys" };
 
 static int is_plain_dir(const wchar_t *p) {
   DWORD at = GetFileAttributesW(p);
   return at != INVALID_FILE_ATTRIBUTES && (at & FILE_ATTRIBUTE_DIRECTORY) && !(at & FILE_ATTRIBUTE_REPARSE_POINT);
 }
 
-/* <Common Files>\Shroudly\advanced, as Windows keeps Common Files (the
+/* <Common Files>\Gaddar\advanced, as Windows keeps Common Files (the
  * registry, never %CommonProgramFiles%, which whoever starts this could set
  * to anywhere). make: created when missing. */
 static int admin_dir(wchar_t out[MAX_PATH], int make) {
@@ -151,7 +151,7 @@ static int admin_dir(wchar_t out[MAX_PATH], int make) {
   /* Nothing a task's XML would read as markup. */
   if (wcspbrk(out, L"<>&\"'")) return 0;
   if (!is_plain_dir(out)) return 0;
-  static const wchar_t *parts[] = { L"\\Shroudly", L"\\advanced" };
+  static const wchar_t *parts[] = { L"\\Gaddar", L"\\advanced" };
   for (int i = 0; i < 2; i++) {
     wcscat(out, parts[i]);
     if (make && !CreateDirectoryW(out, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) return 0;
@@ -160,12 +160,12 @@ static int admin_dir(wchar_t out[MAX_PATH], int make) {
   return 1;
 }
 
-/* %LOCALAPPDATA%\Shroudly\advanced: the user's own, where the app leaves its
+/* %LOCALAPPDATA%\Gaddar\advanced: the user's own, where the app leaves its
  * request. Only ever read from. */
 static int user_dir(wchar_t out[MAX_PATH]) {
   DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", out, MAX_PATH);
   if (n < 3 || n + 80 >= MAX_PATH || out[1] != L':' || out[2] != L'\\') return 0;
-  wcscat(out, L"\\Shroudly\\advanced");
+  wcscat(out, L"\\Gaddar\\advanced");
   return 1;
 }
 
@@ -192,7 +192,7 @@ static int own_sid(wchar_t *out, size_t max) {
 /* The task's name: one per user, so two users of one PC never take each
  * other's. A user name has none of the characters a task name may not. */
 static void task_name(wchar_t *out, size_t max, const wchar_t *user) {
-  _snwprintf(out, max, L"Shroudly Advanced mode (%ls)", user);
+  _snwprintf(out, max, L"Gaddar Advanced mode (%ls)", user);
   out[max - 1] = 0;
 }
 
@@ -240,8 +240,8 @@ static HRESULT register_task(const wchar_t *name, const wchar_t *sid, const wcha
   _snwprintf(xml, 4096,
     L"<?xml version=\"1.0\" encoding=\"UTF-16\"?>"
     L"<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">"
-    L"<RegistrationInfo><Author>Shroudly</Author><Description>Starts Shroudly's Advanced mode with the administrator "
-    L"permission given once, when Shroudly asks for it. Removed when Shroudly is uninstalled.</Description></RegistrationInfo>"
+    L"<RegistrationInfo><Author>Gaddar</Author><Description>Starts Gaddar's Advanced mode with the administrator "
+    L"permission given once, when Gaddar asks for it. Removed when Gaddar is uninstalled.</Description></RegistrationInfo>"
     L"<Triggers />"
     L"<Principals><Principal id=\"Author\"><UserId>%ls</UserId><LogonType>InteractiveToken</LogonType>"
     L"<RunLevel>HighestAvailable</RunLevel></Principal></Principals>"

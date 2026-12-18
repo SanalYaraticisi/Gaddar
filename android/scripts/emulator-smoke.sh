@@ -12,7 +12,7 @@
 #   - Private DNS set to a name (strict, dns.google; Android 9+): names
 #     resolve, and still do after the tunnel has been restarted;
 #   - the network changes (Wi-Fi off and on, airplane mode on and off);
-#   - Shroudly is updated while on (installed over itself, as Google Play
+#   - Gaddar is updated while on (installed over itself, as Google Play
 #     and a new APK do): protection comes back by itself;
 #   - (with root, google_apis images) the app's own network is cut, as a
 #     phone maker's per-app network switch does: protection ends by itself,
@@ -62,10 +62,10 @@ while [ $# -gt 0 ]; do
 done
 
 : "${ANDROID_HOME:?ANDROID_HOME must point at the Android SDK}"
-PKG=me.codeshare.shroudly
+PKG=com.gaddar.app
 SERIAL="emulator-$PORT"
 OUT="$here/smoke-out"
-AVD="shroudly-smoke-$API-$ABI"
+AVD="gaddar-smoke-$API-$ABI"
 mkdir -p "$OUT"
 export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$OUT/avd}"
 mkdir -p "$ANDROID_AVD_HOME"
@@ -106,7 +106,7 @@ fail() {
     say "on screen: uiautomator could not read it ($(sh_ uiautomator dump /sdcard/ui-fail.xml | tail -1))"
   fi
   say "app log:"
-  adb_ logcat -d -s Shroudly:V 2>/dev/null | tail -40 || true
+  adb_ logcat -d -s Gaddar:V 2>/dev/null | tail -40 || true
   exit 1
 }
 
@@ -126,7 +126,7 @@ clear_log() {
   for i in 1 2 3 4 5; do adb_ logcat -c >/dev/null 2>&1 && return 0; sleep 1; done
   fail "could not clear the log"
 }
-applog() { adb_ logcat -d -s Shroudly:I 2>/dev/null | tr -d '\r' || true; }
+applog() { adb_ logcat -d -s Gaddar:I 2>/dev/null | tr -d '\r' || true; }
 # (grep -q on a pipe can end the writer early, which pipefail counts as a failure.)
 has_log() { grep -q -- "$1" <<<"$(applog)"; }
 
@@ -135,13 +135,13 @@ has_log() { grep -q -- "$1" <<<"$(applog)"; }
 # input ends, so the input stays open while the answer comes; timeout is the
 # device's own, so a stuck nc cannot hang the test.
 http_get() {
-  sh_ "(printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: shroudly-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 example.com 80 | head -1"
+  sh_ "(printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: gaddar-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 example.com 80 | head -1"
 }
 
 # The same to another name, port 80 (the engine sees the name: the tunnel
 # hands apps stand-in addresses and passes the name on).
 http_host() {
-  sh_ "(printf 'GET / HTTP/1.1\r\nHost: $1\r\nUser-Agent: shroudly-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 $1 80 | head -1"
+  sh_ "(printf 'GET / HTTP/1.1\r\nHost: $1\r\nUser-Agent: gaddar-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 $1 80 | head -1"
 }
 
 # A DNS query for example.com straight to 8.8.8.8 over UDP: not the VPN's own
@@ -159,11 +159,11 @@ stand_in() { case "$1" in 198.18.[0-9].*|198.18.[1-5][0-9].*|198.18.6[0-3].*) fa
 
 # The same request to an address (an app that kept the address it was given).
 http_get_at() {
-  sh_ "(printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: shroudly-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 $1 80 | head -1"
+  sh_ "(printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: gaddar-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 $1 80 | head -1"
 }
 
 ctl() { sh_ "am start -n $PKG/.DebugControlActivity --es cmd $1" >/dev/null; }
-# Makes one part fail while protection is on (debug builds: ShroudlyVpnService.ACTION_TEST).
+# Makes one part fail while protection is on (debug builds: GaddarVpnService.ACTION_TEST).
 fault() { sh_ "am start -n $PKG/.DebugControlActivity --es cmd test --es what $1" >/dev/null; }
 vpn_up() { grep -q "198.18.0.1" <<<"$(sh_ "ip addr")"; }
 
@@ -330,9 +330,9 @@ sh_ "am start -n $PKG/.DebugControlActivity --es cmd dns" >/dev/null
 wait_for 15 has_log "DNS server: automatic" || fail "DNS server: automatic again was not taken"
 say "DNS server: automatic again"
 
-# ── "Apps that skip Shroudly" ────────────────────────────────────────────
+# ── "Apps that skip Gaddar" ────────────────────────────────────────────
 # This shell is an app too (com.android.shell, uid 2000): set to skip
-# Shroudly, Android leaves its uid out of the VPN network (dumpsys shows the
+# Gaddar, Android leaves its uid out of the VPN network (dumpsys shows the
 # VPN's uid ranges) and its requests still load, straight out; back in, its
 # uid is in the VPN again. (The engine's own counters cannot tell: other apps
 # on the phone keep using it meanwhile.)
@@ -354,26 +354,26 @@ sys.exit(1)' "$1" <<<"$(sh_ "dumpsys connectivity")"
 }
 vpn_has_uid 2000 || fail "before: the shell's uid 2000 is not in the VPN"
 sh_ "am start -n $PKG/.DebugControlActivity --es cmd exclude --es pkg com.android.shell" >/dev/null
-wait_for 20 has_log "The apps that go through Shroudly changed" || fail "the app list change did not renew the VPN interface"
-wait_for 20 eval '! vpn_has_uid 2000' || fail "an app set to skip Shroudly is still in the VPN"
+wait_for 20 has_log "The apps that go through Gaddar changed" || fail "the app list change did not renew the VPN interface"
+wait_for 20 eval '! vpn_has_uid 2000' || fail "an app set to skip Gaddar is still in the VPN"
 # Android moves the app's routes and DNS a moment after the VPN's change.
 # An answer from the site is the proof either way; its status is example.com's
 # own (it has answered 503), not the network's.
-wait_for 30 net_up || fail "an app that skips Shroudly lost its internet ($(http_get))"
+wait_for 30 net_up || fail "an app that skips Gaddar lost its internet ($(http_get))"
 skip="$(http_get)"
 sh_ "am start -n $PKG/.DebugControlActivity --es cmd exclude --es pkg ''" >/dev/null
 wait_for 20 vpn_has_uid 2000 || fail "back in: the shell's uid 2000 is not in the VPN again"
-wait_for 30 net_up || fail "back through Shroudly, the shell's request failed ($(http_get))"
+wait_for 30 net_up || fail "back through Gaddar, the shell's request failed ($(http_get))"
 back="$(http_get)"
-say "apps that skip Shroudly: uid 2000 left out of the VPN and loading straight out (${skip%%$'\r'}), in the VPN again once back (${back%%$'\r'})"
+say "apps that skip Gaddar: uid 2000 left out of the VPN and loading straight out (${skip%%$'\r'}), in the VPN again once back (${back%%$'\r'})"
 
 # ── inside the app's process ─────────────────────────────────────────────
 # Up to 2.6.1 the engine was a process of its own, which Android 12+ and
 # phone makers end or freeze ("phantom processes"), leaving the VPN pointing
 # at nothing. Now it is a library in the app's process.
-procs="$(sh_ "ps -A -o NAME" | grep -c libshroudlycore || true)"
+procs="$(sh_ "ps -A -o NAME" | grep -c libgaddarcore || true)"
 [ "${procs:-0}" = 0 ] || fail "an engine process of its own is running"
-say "the engine runs inside the app's process (no libshroudlycore process)"
+say "the engine runs inside the app's process (no libgaddarcore process)"
 # 2.6.1 passed the VPN itself to setUnderlyingNetworks.
 conn="$(sh_ "dumpsys connectivity")"
 vpnid="$(grep -o 'network{[0-9]*}  handle{[0-9]*}  ni{VPN' <<<"$conn" | sed 's/network{\([0-9]*\)}.*/\1/' | head -1 || true)"
@@ -453,7 +453,7 @@ say "tunnel restarted: example.com -> $fresh; the old $before goes on by the nam
 # Wi-Fi off only where mobile data is up to take over (an emulator's radio
 # is not always up).
 mobile_up() { grep -qE 'MOBILE[^}]*CONNECTED' <<<"$(sh_ "dumpsys connectivity")"; }
-# The network Shroudly is on, as it last said ("Protection on: ... network:
+# The network Gaddar is on, as it last said ("Protection on: ... network:
 # X," or "Network: X,"): an emulator's Wi-Fi, joined but not yet validated,
 # can leave the phone on mobile data from the start.
 app_net() { applog | grep -oE '[Nn]etwork: [^,]+' | tail -1 | sed 's/^[Nn]etwork: //'; }
@@ -469,12 +469,12 @@ if grep -q 'inet ' <<<"$(sh_ "ip addr show wlan0")" && mobile_up; then
       fail "the network changed and the connections over the old one were kept"
   fi
   wait_for 90 net_up || fail "no internet through the VPN on mobile data after Wi-Fi went off"
-  say "Wi-Fi off (Shroudly was on ${was:-an unnamed network}): through the VPN on mobile data: $(http_get)"
+  say "Wi-Fi off (Gaddar was on ${was:-an unnamed network}): through the VPN on mobile data: $(http_get)"
   sh_ "svc wifi enable" >/dev/null
   wlan_up() { grep -q 'inet ' <<<"$(sh_ "ip addr show wlan0")"; }
   # The emulator's virtual Wi-Fi does not always join its network again by
   # itself (twice in a day on CI): once more, asked to join it. Whether it
-  # comes back is the emulator's radio, not Shroudly; what is checked is that
+  # comes back is the emulator's radio, not Gaddar; what is checked is that
   # the VPN carries the phone on whatever network is up after the change.
   if ! wait_for 45 wlan_up; then
     sh_ "svc wifi disable" >/dev/null; sleep 2; sh_ "svc wifi enable" >/dev/null; sleep 3
@@ -597,33 +597,33 @@ mode() { sh_ "am start -n $PKG/.DebugControlActivity --es cmd mode --es mode $1"
 # A client that speaks at once, as browsers do (the engine reads a first
 # payload for a moment only).
 via_connect() {
-  sh_ "(printf 'CONNECT $1:80 HTTP/1.1\r\nHost: $1:80\r\n\r\n'; sleep 0.2; printf 'GET / HTTP/1.1\r\nHost: $1\r\nUser-Agent: shroudly-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a '^HTTP/1' | tr '\n' ' '"
+  sh_ "(printf 'CONNECT $1:80 HTTP/1.1\r\nHost: $1:80\r\n\r\n'; sleep 0.2; printf 'GET / HTTP/1.1\r\nHost: $1\r\nUser-Agent: gaddar-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a '^HTTP/1' | tr '\n' ' '"
 }
 via_socks() {
-  sh_ "(printf '\\005\\001\\000'; sleep 0.3; printf '\\005\\001\\000\\003\\013example.com\\000\\120'; sleep 0.3; printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: shroudly-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a -o 'HTTP/1.[01] [0-9]*' | head -1"
+  sh_ "(printf '\\005\\001\\000'; sleep 0.3; printf '\\005\\001\\000\\003\\013example.com\\000\\120'; sleep 0.3; printf 'GET / HTTP/1.1\r\nHost: example.com\r\nUser-Agent: gaddar-smoke\r\nConnection: close\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a -o 'HTTP/1.[01] [0-9]*' | head -1"
 }
 # What an app that follows the Wi-Fi's proxy sends for a plain http:// URL:
 # the request itself, with the whole URL.
 via_plain() {
-  sh_ "(printf 'GET http://$1/ HTTP/1.1\r\nHost: $1\r\nUser-Agent: shroudly-smoke\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a -o '^HTTP/1.[01] [0-9]*' | head -1"
+  sh_ "(printf 'GET http://$1/ HTTP/1.1\r\nHost: $1\r\nUser-Agent: gaddar-smoke\r\n\r\n'; sleep 6) | timeout 20 $NC $QUIT -w 15 127.0.0.1 $pport | grep -a -o '^HTTP/1.[01] [0-9]*' | head -1"
 }
 listening() { grep -qi " 0100007F:$(printf '%04X' "$1") 00000000:0000 0A " <<<"$(sh_ "cat /proc/net/tcp")"; }
 wait_for 60 vpn_refused || fail "could not take back the VPN consent for proxy only"
 mode proxy
 # 10808 held by another app, as v2rayNG holds it while it runs (its own
-# default): Shroudly starts all the same, on the next free port, and says
+# default): Gaddar starts all the same, on the next free port, and says
 # which. Up to 2.6.43 every start failed then. Held by a listener left
 # running in the background, where this Android's shell keeps one.
 sh_ "nohup $NC -l -s 127.0.0.1 -p 10808 </dev/null >/dev/null 2>&1 &" >/dev/null
 held=0; wait_for 6 listening 10808 && held=1
 clear_log
 ctl start
-wait_for 30 has_log "Proxy only: Shroudly listens on 127.0.0.1:" || fail "proxy only did not start without the VPN consent ($(applog | grep -i 'proxy only' | tail -2 | tr '\n' ' '))"
-pport="$(applog | sed -n 's/.*Proxy only: Shroudly listens on 127\.0\.0\.1:\([0-9]*\).*/\1/p' | head -1)"
+wait_for 30 has_log "Proxy only: Gaddar listens on 127.0.0.1:" || fail "proxy only did not start without the VPN consent ($(applog | grep -i 'proxy only' | tail -2 | tr '\n' ' '))"
+pport="$(applog | sed -n 's/.*Proxy only: Gaddar listens on 127\.0\.0\.1:\([0-9]*\).*/\1/p' | head -1)"
 [ -n "$pport" ] || fail "proxy only: no port in the log"
 if [ "$held" = 1 ]; then
   [ "$pport" != 10808 ] || fail "proxy only: on 10808, which another listener held"
-  has_log "Port 10808 is taken by another app; Shroudly listens on 127.0.0.1:$pport instead" || fail "proxy only: the move off 10808 was not logged"
+  has_log "Port 10808 is taken by another app; Gaddar listens on 127.0.0.1:$pport instead" || fail "proxy only: the move off 10808 was not logged"
   wait_for 15 eval 'grep -q "Port 10808 is used by another app" <<<"$(sh_ "dumpsys notification --noredact")"' ||
     fail "proxy only: the notice does not say the port moved to $pport"
   sh_ "pkill -f 'nc -l -s 127.0.0.1 -p 10808'" >/dev/null
@@ -640,7 +640,7 @@ say "proxy only: on 127.0.0.1:$pport with the VPN consent taken back; no VPN on 
 pc="$(via_connect example.com)"
 # The tunnel is established and the engine delivered a response (a second
 # HTTP line after it). example.com's own status — it has answered 503 — is
-# not Shroudly's concern.
+# not Gaddar's concern.
 case "$pc" in *"200 Connection established"*"HTTP/1."*) ;; *) fail "proxy only: HTTP CONNECT to example.com failed (no tunnel or no response: $pc)";; esac
 ps="$(via_socks)"
 case "$ps" in HTTP/1.*) ;; *) fail "proxy only: SOCKS5 by name to example.com failed (no response: $ps)";; esac
@@ -682,9 +682,9 @@ say "proxy only: off, the port closed; back to the VPN mode"
 # ── automation apps (Settings, issue #32) ────────────────────────────────
 # What Tasker or MacroDroid send: a broadcast to the app with the action
 # START, STOP or TOGGLE (from the shell here). Nothing happens until the user
-# allows automation apps; then each one works with Shroudly in the
+# allows automation apps; then each one works with Gaddar in the
 # background, and the VPN mode needs no tap (the VPN is allowed).
-auto() { sh_ "am broadcast -a me.codeshare.shroudly.action.$1 -p $PKG" >/dev/null; }
+auto() { sh_ "am broadcast -a com.gaddar.app.action.$1 -p $PKG" >/dev/null; }
 sh_ "input keyevent KEYCODE_HOME" >/dev/null
 clear_log
 auto START
@@ -731,7 +731,7 @@ if [ "$("$ADB" -s "$SERIAL" root 2>&1 | grep -c 'cannot run as root')" = 0 ]; th
   say "app's network cut: protection ended by itself after $(( $(date +%s) - t0 )) s, other apps connect directly ($notice notices of the app)"
 
   # The network itself down (its own egress dropped, while Android still
-  # calls it working for a while): not Shroudly's doing, so protection stays.
+  # calls it working for a while): not Gaddar's doing, so protection stays.
   clear_log
   ctl start
   wait_for 60 has_log "Protection on" || fail "protection did not come on again"
@@ -854,7 +854,7 @@ window() {
   fi
 }
 # The links and Share logs are on the About tab, as on the desktop.
-about_tab() { sh_ "am start -W -n $PKG/.MainActivity --es me.codeshare.shroudly.TAB ABOUT" >/dev/null; sleep 2; }
+about_tab() { sh_ "am start -W -n $PKG/.MainActivity --es com.gaddar.app.TAB ABOUT" >/dev/null; sleep 2; }
 ui_has() { sh_ "uiautomator dump /sdcard/ui.xml" >/dev/null; grep -q -- "$1" <<<"$(sh_ "cat /sdcard/ui.xml")"; }
 # The rows are at the bottom, more than a small screen shows at once: from
 # the top, a little further down each time until the text is on screen. The
@@ -921,16 +921,16 @@ tile_pref || fail "a long press on the tile would open App info: no activity for
 tile_act="$(sh_ "cmd package query-activities --brief -a android.service.quicksettings.action.QS_TILE_PREFERENCES -p $PKG" | grep -o "$PKG/[A-Za-z0-9_.]*" | head -1)"
 clear_log
 sh_ "am start -W -a android.service.quicksettings.action.QS_TILE_PREFERENCES -n $tile_act" >/dev/null
-wait_for 20 has_log "Updates: " || fail "the tile's long press did not open Shroudly's window ($tile_act)"
+wait_for 20 has_log "Updates: " || fail "the tile's long press did not open Gaddar's window ($tile_act)"
 sh_ "am force-stop $PKG" >/dev/null
-say "a long press on the Quick Settings tile opens Shroudly's window"
+say "a long press on the Quick Settings tile opens Gaddar's window"
 
-# ── Screenshots for a layout review (SHROUDLY_SHOTS=1) ─────────────────────
+# ── Screenshots for a layout review (GADDAR_SHOTS=1) ─────────────────────
 # Protection on, then the main screen (top and scrolled), Settings,
 # Connections and Follow on a small phone, a usual phone and a tablet, in
 # English, Turkish, Persian (right to left) and German, and with large text.
 # Pictures only: nothing is checked here (android/smoke-out/shots).
-if [ "${SHROUDLY_SHOTS:-0}" = 1 ]; then
+if [ "${GADDAR_SHOTS:-0}" = 1 ]; then
   out="$(dirname "$0")/../smoke-out/shots"; mkdir -p "$out"
   ctl start; sleep 8
   shot() { sleep 2; adb_ exec-out screencap -p > "$out/$1.png" 2>/dev/null || true; }

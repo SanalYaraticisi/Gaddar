@@ -5,7 +5,7 @@
 #include <string.h>
 
 int rawown_engine_name(const char *base) {
-  static const char want[] = "shroudly-core";
+  static const char want[] = "gaddar-core";
   if (!base) return 0;
   for (size_t i = 0; i < sizeof(want) - 1; i++)
     if (tolower((unsigned char)base[i]) != want[i]) return 0;   /* a shorter name ends at its 0 */

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Shroudly" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Gaddar" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorPrimary">@color/bg</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:colorAccent">?attr/accentLight</item>
@@ -12,7 +12,7 @@
         <item name="android:textColorSecondary">@color/text_dim</item>
         <item name="android:textColorLink">?attr/accentLight</item>
         <item name="android:colorControlHighlight">?attr/accentSoft</item>
-        <item name="android:alertDialogTheme">@style/Theme.Shroudly.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Gaddar.Dialog</item>
         <item name="accent">@color/accent</item>
         <item name="accentLight">@color/accent_light</item>
         <item name="accentSoft">@color/accent_soft</item>
@@ -21,7 +21,7 @@
         <item name="accentButtonEnd">@color/accent</item>
     </style>
 
-    <style name="Theme.Shroudly.Dialog" parent="android:Theme.Material.Dialog.Alert">
+    <style name="Theme.Gaddar.Dialog" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">?attr/accentLight</item>
         <item name="android:colorBackground">@color/surface_pop</item>
         <item name="android:textColorPrimary">@color/text</item>

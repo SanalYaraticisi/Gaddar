@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_NFQ_H
-#define SHROUDLY_NFQ_H
+#ifndef GADDAR_NFQ_H
+#define GADDAR_NFQ_H
 
 /*
  * nfq — the kernel's packet queue (NFQUEUE), spoken directly over netlink.

@@ -1,9 +1,9 @@
 /*
- * Shroudly Core — platform abstraction
+ * Gaddar Core — platform abstraction
  * Only OS-provided APIs are used: BSD sockets / Winsock, pthreads / Win32 threads.
  */
-#ifndef SHROUDLY_PLATFORM_H
-#define SHROUDLY_PLATFORM_H
+#ifndef GADDAR_PLATFORM_H
+#define GADDAR_PLATFORM_H
 
 /* Expose getaddrinfo/addrinfo and friends on glibc/musl/macOS. */
 #if !defined(_WIN32)

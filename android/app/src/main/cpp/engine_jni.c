@@ -10,8 +10,8 @@
  * connections went nowhere. Run here, on a thread of the app's process, it
  * lives exactly as long as the VPN service does.
  *
- * EngineNative.run() is the shroudly-core program's whole run (engine_main in
- * core/src/main.c, built with SHROUDLY_NO_MAIN): the same options, the same
+ * EngineNative.run() is the gaddar-core program's whole run (engine_main in
+ * core/src/main.c, built with GADDAR_NO_MAIN): the same options, the same
  * commands read from one pipe and the same JSON lines written to another, as
  * the desktop app has with the program's stdin and stdout. It returns when
  * the engine stops: on STOP, or when the command pipe is closed. Nothing in
@@ -42,7 +42,7 @@ static void free_argv(char **argv, int n) {
 /* run(args, commandFd, eventFd): both descriptors are the native side's from
  * here on, and closed when the run ends (or at once, when it cannot start). */
 JNIEXPORT jint JNICALL
-Java_me_codeshare_shroudly_EngineNative_run(JNIEnv *env, jclass cls, jobjectArray jargs,
+Java_com_gaddar_app_EngineNative_run(JNIEnv *env, jclass cls, jobjectArray jargs,
                                             jint cmd_fd, jint event_fd) {
   (void)cls;
   int expected = 0;
@@ -56,7 +56,7 @@ Java_me_codeshare_shroudly_EngineNative_run(JNIEnv *env, jclass cls, jobjectArra
   int argc = n + 1;
   char **argv = (char **)calloc((size_t)argc + 1, sizeof(char *));
   int ok = argv != NULL;
-  if (ok) ok = (argv[0] = strdup("shroudly-core")) != NULL;
+  if (ok) ok = (argv[0] = strdup("gaddar-core")) != NULL;
   for (int i = 0; ok && i < n; i++) {
     jstring s = (jstring)(*env)->GetObjectArrayElement(env, jargs, i);
     const char *c = s ? (*env)->GetStringUTFChars(env, s, NULL) : NULL;
@@ -93,7 +93,7 @@ Java_me_codeshare_shroudly_EngineNative_run(JNIEnv *env, jclass cls, jobjectArra
  * UDP relay, this run (HevWatch: hev is working while this moves, even when
  * nothing comes back to the apps). */
 JNIEXPORT jlong JNICALL
-Java_me_codeshare_shroudly_EngineNative_udpIn(JNIEnv *env, jclass cls) {
+Java_com_gaddar_app_EngineNative_udpIn(JNIEnv *env, jclass cls) {
   (void)env;
   (void)cls;
   return (jlong)atomic_load(&engine_get_stats()->udp_in);
@@ -102,7 +102,7 @@ Java_me_codeshare_shroudly_EngineNative_udpIn(JNIEnv *env, jclass cls) {
 /* connsIn(): connections the engine was asked for, this run (HevWatch: hev
  * hands apps' TCP connections on while this moves). */
 JNIEXPORT jlong JNICALL
-Java_me_codeshare_shroudly_EngineNative_connsIn(JNIEnv *env, jclass cls) {
+Java_com_gaddar_app_EngineNative_connsIn(JNIEnv *env, jclass cls) {
   (void)env;
   (void)cls;
   return (jlong)atomic_load(&engine_get_stats()->conns_total);

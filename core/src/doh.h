@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_DOH_H
-#define SHROUDLY_DOH_H
+#ifndef GADDAR_DOH_H
+#define GADDAR_DOH_H
 
 #include "platform.h"
 

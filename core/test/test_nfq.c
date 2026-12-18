@@ -1,4 +1,4 @@
-/* The packet queue over netlink (nfq.c): the messages Shroudly sends are the
+/* The packet queue over netlink (nfq.c): the messages Gaddar sends are the
  * bytes the kernel's nfnetlink_queue expects, and what it reads back is
  * taken apart right, packets and the rest, whole or cut. Pure: runs on any
  * system; the socket itself runs in the Linux lab (tests/lab/advanced-lab.sh). */

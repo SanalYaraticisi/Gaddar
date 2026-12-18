@@ -7,7 +7,7 @@
  *
  * Mechanism (same family as zapret's nfqws):
  *   - An iptables (or, failing that, nftables) rule queues outbound IPv4
- *     80/443 packets into NFQUEUE. Our own fakes carry SHROUDLY_FWMARK and are
+ *     80/443 packets into NFQUEUE. Our own fakes carry GADDAR_FWMARK and are
  *     excluded, so an injected segment is never queued (and faked) again.
  *   - For each queued ClientHello we, by configuration:
  *       * send a FAKE decoy segment (scrambled SNI) with a LOW TTL and BAD
@@ -50,7 +50,7 @@
  *     outbound one already queues every resent segment.
  *
  * Requires root / CAP_NET_ADMIN + CAP_NET_RAW, and is Linux-only. Compiled only
- * when SHROUDLY_RAW is defined; the queue is spoken over netlink (nfq.c), so
+ * when GADDAR_RAW is defined; the queue is spoken over netlink (nfq.c), so
  * no library is linked or needed on the user's system.
  *
  * The backend installs the rules itself once the queue is bound, and removes
@@ -58,7 +58,7 @@
  * supervise.c). Every rule uses queue-bypass, so even a crashed backend never
  * blocks traffic.
  */
-#ifdef SHROUDLY_RAW
+#ifdef GADDAR_RAW
 #ifdef __linux__
 
 #ifndef _GNU_SOURCE
@@ -94,7 +94,7 @@
 #include "udpgate.h"
 
 static int g_raw_fd = -1;
-static int g_raw_grow_fd = -1;    /* the same, its packets also marked SHROUDLY_GROWN */
+static int g_raw_grow_fd = -1;    /* the same, its packets also marked GADDAR_GROWN */
 static raw_config g_cfg;
 static volatile int g_run = 0;
 static int g_nfq = -1;            /* the queue's netlink socket (nfq.h) */
@@ -154,14 +154,14 @@ static void build_udp_ports(void) {
  * 443 too: each went through this process and back, which on a router's
  * small processor is the whole line's speed. Only the start of a connection
  * is changed, so only that is queued now:
- *   - to 443, the first SHROUDLY_FIRST_PACKETS packets of each connection
+ *   - to 443, the first GADDAR_FIRST_PACKETS packets of each connection
  *     (conntrack's count: the handshake, the ClientHello and its resends,
  *     which the escalation watches for);
  *   - to 80, segments longer than a bare acknowledgement: every request
  *     names its site;
  *   - with tlsrec, every packet, both ways, of a connection whose ClientHello
  *     record grew: its sequence numbers are shifted for as long as it lasts.
- *     The two records sent in place of the ClientHello carry SHROUDLY_GROWN,
+ *     The two records sent in place of the ClientHello carry GADDAR_GROWN,
  *     a rule copies that to the connection's conntrack mark, and the
  *     connection's later packets are queued by that mark; every other
  *     connection's stay in the kernel.
@@ -257,7 +257,7 @@ enum { IR_O443_FIRST = 0, IR_O80_REQ, IR_O443_GROWN, IR_OALL,
 
 static int ipt_rule(const char *op, int id, const char *chain) {
   char cb[16];
-  snprintf(cb, sizeof(cb), "1:%d", SHROUDLY_FIRST_PACKETS);
+  snprintf(cb, sizeof(cb), "1:%d", GADDAR_FIRST_PACKETS);
   switch (id) {
     case IR_O443_FIRST: {
       const char *m[] = { "-p", "tcp", "--dport", "443", "-m", "connbytes", "--connbytes", cb,
@@ -355,7 +355,7 @@ static void iptables_udp_install(const char *chain) {
 static int ipt_dns(const char *op) {
   char q[16], mark[32];
   snprintf(q, sizeof(q), "%d", g_queue_num);
-  snprintf(mark, sizeof(mark), "0x%x/0x%x", SHROUDLY_FWMARK, SHROUDLY_FWMARK);
+  snprintf(mark, sizeof(mark), "0x%x/0x%x", GADDAR_FWMARK, GADDAR_FWMARK);
   char *argv[] = { "iptables", "-w", "-t", "mangle", (char *)op, "OUTPUT", "-p", "udp", "--dport", "53",
     "!", "-d", "127.0.0.0/8", "-m", "mark", "!", "--mark", mark,
     "-j", "NFQUEUE", "--queue-num", q, "--queue-bypass", NULL };
@@ -371,7 +371,7 @@ static int ipt_dns(const char *op) {
 static int ipt_ugate(const char *op, int addrtype) {
   char q[16], mark[16];
   snprintf(q, sizeof(q), "%d", g_queue_num);
-  snprintf(mark, sizeof(mark), "0x%x/0x%x", SHROUDLY_FWMARK, SHROUDLY_FWMARK);
+  snprintf(mark, sizeof(mark), "0x%x/0x%x", GADDAR_FWMARK, GADDAR_FWMARK);
   char *with[] = { "iptables", "-w", "-t", "mangle", (char *)op, "OUTPUT", "-p", "udp",
     "-m", "multiport", "!", "--dports", UGATE_SKIP_PORTS, "-m", "addrtype", "--dst-type", "UNICAST",
     "-m", "mark", "!", "--mark", mark, "-j", "NFQUEUE", "--queue-num", q, "--queue-bypass", NULL };
@@ -428,18 +428,18 @@ static int nft(const char *cmd) {
  * others: a datagram they queued and accepted comes here next. */
 static int nft_ugate_add(void) {
   char rule[512];
-  if (nft("add chain ip shroudly ugate { type filter hook output priority -149 ; }") != 0) return -1;
+  if (nft("add chain ip gaddar ugate { type filter hook output priority -149 ; }") != 0) return -1;
   snprintf(rule, sizeof(rule),
-    "add rule ip shroudly ugate udp dport != { " UGATE_SKIP_PORTS " } "
+    "add rule ip gaddar ugate udp dport != { " UGATE_SKIP_PORTS " } "
     "ip daddr != { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/3 } "
-    "meta mark and 0x%x == 0 queue num %d bypass", SHROUDLY_FWMARK, g_queue_num);
-  if (nft(rule) != 0) { nft("delete chain ip shroudly ugate"); return -1; }
+    "meta mark and 0x%x == 0 queue num %d bypass", GADDAR_FWMARK, g_queue_num);
+  if (nft(rule) != 0) { nft("delete chain ip gaddar ugate"); return -1; }
   return 0;
 }
 
 static void nft_ugate_del(void) {
-  nft("flush chain ip shroudly ugate");
-  nft("delete chain ip shroudly ugate");
+  nft("flush chain ip gaddar ugate");
+  nft("delete chain ip gaddar ugate");
 }
 
 /* The devices' IPv6 web traffic refused on a router (see "On a router"):
@@ -456,7 +456,7 @@ static int ip6_rule(const char *op, int quic) {
 static void ip6_refuse_off(void) {
   for (int i = 0; i < 8 && ip6_rule("-D", 0) == 0; i++) {}
   for (int i = 0; i < 8 && ip6_rule("-D", 1) == 0; i++) {}
-  nft("delete table ip6 shroudly6");
+  nft("delete table ip6 gaddar6");
   g_v6_refused = 0;
 }
 
@@ -479,14 +479,14 @@ static void ip6_refuse_on(void) {
   ip6_refuse_off();
   if (!has_v4_default()) return;
   if (ip6_rule("-I", 0) == 0) { ip6_rule("-I", 1); g_v6_refused = 1; return; }
-  if (nft("add table ip6 shroudly6") != 0) return;
-  if (nft("add chain ip6 shroudly6 sfwd { type filter hook forward priority -150 ; }") == 0 &&
-      nft("add rule ip6 shroudly6 sfwd tcp dport { 80, 443 } reject with tcp reset") == 0) {
-    nft("add rule ip6 shroudly6 sfwd udp dport 443 reject");
+  if (nft("add table ip6 gaddar6") != 0) return;
+  if (nft("add chain ip6 gaddar6 sfwd { type filter hook forward priority -150 ; }") == 0 &&
+      nft("add rule ip6 gaddar6 sfwd tcp dport { 80, 443 } reject with tcp reset") == 0) {
+    nft("add rule ip6 gaddar6 sfwd udp dport 443 reject");
     g_v6_refused = 1;
     return;
   }
-  nft("delete table ip6 shroudly6");
+  nft("delete table ip6 gaddar6");
 }
 
 /* Remove any rules a previous (possibly crashed) run left behind. Returns
@@ -563,24 +563,24 @@ static int nft_out_rules(const char *c) {
   char rule[400];
   if (g_limited) {
     snprintf(rule, sizeof(rule),
-      "add rule ip shroudly %s tcp dport 443 meta mark and 0x%x == 0 ct original packets 1-%d queue num %d bypass",
-      c, SHROUDLY_FWMARK, SHROUDLY_FIRST_PACKETS, g_queue_num);
+      "add rule ip gaddar %s tcp dport 443 meta mark and 0x%x == 0 ct original packets 1-%d queue num %d bypass",
+      c, GADDAR_FWMARK, GADDAR_FIRST_PACKETS, g_queue_num);
     int a = nft(rule);
     snprintf(rule, sizeof(rule),
-      "add rule ip shroudly %s tcp dport 80 ip length > 100 meta mark and 0x%x == 0 queue num %d bypass",
-      c, SHROUDLY_FWMARK, g_queue_num);
+      "add rule ip gaddar %s tcp dport 80 ip length > 100 meta mark and 0x%x == 0 queue num %d bypass",
+      c, GADDAR_FWMARK, g_queue_num);
     if (a == 0 && nft(rule) == 0) goto grown;
     return -1;
   }
   snprintf(rule, sizeof(rule),
-    "add rule ip shroudly %s tcp dport { 80, 443 } meta mark and 0x%x == 0 queue num %d bypass",
-    c, SHROUDLY_FWMARK, g_queue_num);
+    "add rule ip gaddar %s tcp dport { 80, 443 } meta mark and 0x%x == 0 queue num %d bypass",
+    c, GADDAR_FWMARK, g_queue_num);
   if (nft(rule) != 0) return -1;
 grown:
   if (g_grow_mark) {
     snprintf(rule, sizeof(rule),
-      "add rule ip shroudly %s tcp dport 443 ct mark and 0x%x == 0x%x meta mark and 0x%x == 0 queue num %d bypass",
-      c, SHROUDLY_GROWN, SHROUDLY_GROWN, SHROUDLY_FWMARK, g_queue_num);
+      "add rule ip gaddar %s tcp dport 443 ct mark and 0x%x == 0x%x meta mark and 0x%x == 0 queue num %d bypass",
+      c, GADDAR_GROWN, GADDAR_GROWN, GADDAR_FWMARK, g_queue_num);
     if (nft(rule) != 0) return -1;
   }
   if (g_udp_ports[0]) {
@@ -590,26 +590,26 @@ grown:
     int ok = 1;
     if (g_quic_block) {
       snprintf(rule, sizeof(rule),
-        "add rule ip shroudly %s udp dport 443 " UDP_NFT_QUIC_LONG " meta mark and 0x%x == 0 queue num %d bypass",
-        c, SHROUDLY_FWMARK, g_queue_num);
+        "add rule ip gaddar %s udp dport 443 " UDP_NFT_QUIC_LONG " meta mark and 0x%x == 0 queue num %d bypass",
+        c, GADDAR_FWMARK, g_queue_num);
       ok = nft(rule) == 0;
     }
     if (ok && g_udp_fake) {
       snprintf(rule, sizeof(rule),
-        "add rule ip shroudly %s udp dport { " UDP_PORTS_NFT " } " UDP_NFT_DISCOVERY " meta mark and 0x%x == 0 queue num %d bypass",
-        c, SHROUDLY_FWMARK, g_queue_num);
+        "add rule ip gaddar %s udp dport { " UDP_PORTS_NFT " } " UDP_NFT_DISCOVERY " meta mark and 0x%x == 0 queue num %d bypass",
+        c, GADDAR_FWMARK, g_queue_num);
       ok = nft(rule) == 0;
       snprintf(rule, sizeof(rule),
-        "add rule ip shroudly %s udp dport { " UDP_PORTS_NFT " } " UDP_NFT_STUN " meta mark and 0x%x == 0 queue num %d bypass",
-        c, SHROUDLY_FWMARK, g_queue_num);
+        "add rule ip gaddar %s udp dport { " UDP_PORTS_NFT " } " UDP_NFT_STUN " meta mark and 0x%x == 0 queue num %d bypass",
+        c, GADDAR_FWMARK, g_queue_num);
       ok = ok && nft(rule) == 0;
     }
     if (ok) g_udp_match = 1;
     else {
       g_udp_match = 0;
       snprintf(rule, sizeof(rule),
-        "add rule ip shroudly %s udp dport { %s } meta mark and 0x%x == 0 queue num %d bypass",
-        c, g_udp_nft, SHROUDLY_FWMARK, g_queue_num);
+        "add rule ip gaddar %s udp dport { %s } meta mark and 0x%x == 0 queue num %d bypass",
+        c, g_udp_nft, GADDAR_FWMARK, g_queue_num);
       nft(rule);
     }
   }
@@ -622,29 +622,29 @@ static int nft_in_rules(const char *c) {
   /* The TLS alert rule, best effort: the payload base (@ih) where nft and
    * the kernel know it, else the two usual TCP header lengths (20 bytes,
    * and 32 with timestamps) read from the TCP header base. */
-  snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport 443 @ih,0,16 0x1503 queue num %d bypass", c, g_queue_num);
+  snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport 443 @ih,0,16 0x1503 queue num %d bypass", c, g_queue_num);
   if (nft(rule) != 0) {
-    snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport 443 tcp doff 8 @th,256,16 0x1503 queue num %d bypass", c, g_queue_num);
+    snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport 443 tcp doff 8 @th,256,16 0x1503 queue num %d bypass", c, g_queue_num);
     int a = nft(rule);
-    snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport 443 tcp doff 5 @th,160,16 0x1503 queue num %d bypass", c, g_queue_num);
+    snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport 443 tcp doff 5 @th,160,16 0x1503 queue num %d bypass", c, g_queue_num);
     int b = nft(rule);
     if (a != 0 && b != 0) g_alert_watch = 0;
   }
   if (g_cfg.drop_rst) {
-    snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport { 80, 443 } tcp flags & rst == rst queue num %d bypass", c, g_queue_num);
+    snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport { 80, 443 } tcp flags & rst == rst queue num %d bypass", c, g_queue_num);
     if (nft(rule) != 0) return -1;
   }
   if (g_cfg.autottl) {
-    snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport { 80, 443 } tcp flags & (syn|ack) == (syn|ack) queue num %d bypass", c, g_queue_num);
+    snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport { 80, 443 } tcp flags & (syn|ack) == (syn|ack) queue num %d bypass", c, g_queue_num);
     if (nft(rule) != 0) return -1;
   }
   if (g_cfg.tlsrec) {
     /* Every segment of a grown connection (by its mark), or from 443 at all. */
     if (g_grow_mark)
-      snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport 443 ct mark and 0x%x == 0x%x queue num %d bypass",
-               c, SHROUDLY_GROWN, SHROUDLY_GROWN, g_queue_num);
+      snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport 443 ct mark and 0x%x == 0x%x queue num %d bypass",
+               c, GADDAR_GROWN, GADDAR_GROWN, g_queue_num);
     else
-      snprintf(rule, sizeof(rule), "add rule ip shroudly %s tcp sport 443 queue num %d bypass", c, g_queue_num);
+      snprintf(rule, sizeof(rule), "add rule ip gaddar %s tcp sport 443 queue num %d bypass", c, g_queue_num);
     if (nft(rule) != 0) return -1;
   }
   return 0;
@@ -654,17 +654,17 @@ static int nft_in_rules(const char *c) {
  * chain with --router). */
 static int install_nft(void) {
   char rule[320];
-  nft("delete table ip shroudly");
-  if (nft("add table ip shroudly") != 0) return -1;
-  if (nft("add chain ip shroudly out { type filter hook output priority -150 ; }") != 0) goto fail;
-  if (nft("add chain ip shroudly in { type filter hook input priority -150 ; }") != 0) goto fail;
+  nft("delete table ip gaddar");
+  if (nft("add table ip gaddar") != 0) return -1;
+  if (nft("add chain ip gaddar out { type filter hook output priority -150 ; }") != 0) goto fail;
+  if (nft("add chain ip gaddar in { type filter hook input priority -150 ; }") != 0) goto fail;
   /* Not "fwd": a keyword of nft's ("fwd to"), refused as a chain name. */
-  if (g_cfg.router && nft("add chain ip shroudly sfwd { type filter hook forward priority -150 ; }") != 0) goto fail;
+  if (g_cfg.router && nft("add chain ip gaddar sfwd { type filter hook forward priority -150 ; }") != 0) goto fail;
   /* Grown connections queued by their mark (tlsrec). */
   g_grow_mark = 0;
   if (g_cfg.tlsrec && !g_grow_mark_off) {
-    snprintf(rule, sizeof(rule), "add rule ip shroudly out meta mark and 0x%x == 0x%x ct mark set ct mark or 0x%x",
-             SHROUDLY_GROWN, SHROUDLY_GROWN, SHROUDLY_GROWN);
+    snprintf(rule, sizeof(rule), "add rule ip gaddar out meta mark and 0x%x == 0x%x ct mark set ct mark or 0x%x",
+             GADDAR_GROWN, GADDAR_GROWN, GADDAR_GROWN);
     g_grow_mark = nft(rule) == 0;
   }
   /* "ct original packets" counts only with conntrack's accounting on: with
@@ -677,35 +677,35 @@ static int install_nft(void) {
              (!g_cfg.router || (nft_out_rules("sfwd") == 0 && nft_in_rules("sfwd") == 0));
     if (g_cfg.dns_gate > 0 && ok) {
       snprintf(rule, sizeof(rule),
-        "add rule ip shroudly out udp dport 53 ip daddr != 127.0.0.0/8 meta mark and 0x%x == 0 queue num %d bypass",
-        SHROUDLY_FWMARK, g_queue_num);
+        "add rule ip gaddar out udp dport 53 ip daddr != 127.0.0.0/8 meta mark and 0x%x == 0 queue num %d bypass",
+        GADDAR_FWMARK, g_queue_num);
       if (nft(rule) != 0) g_cfg.dns_gate = 0;
     }
     if (ok) return 0;
     /* A match this nft or kernel does not know: once more, as before 2.7.3. */
     if (pass == 1 || (!g_limited && !g_grow_mark)) break;
-    nft("flush chain ip shroudly out");
-    nft("flush chain ip shroudly in");
-    if (g_cfg.router) nft("flush chain ip shroudly sfwd");
+    nft("flush chain ip gaddar out");
+    nft("flush chain ip gaddar in");
+    if (g_cfg.router) nft("flush chain ip gaddar sfwd");
     g_limited = 0;
     g_grow_mark = 0;
   }
 fail:
-  nft("delete table ip shroudly");
+  nft("delete table ip gaddar");
   return -1;
 }
 
 static int install_rule(void) {
   build_udp_ports();
-  snprintf(g_fwm, sizeof(g_fwm), "0x%x/0x%x", SHROUDLY_FWMARK, SHROUDLY_FWMARK);
-  snprintf(g_grm, sizeof(g_grm), "0x%x/0x%x", SHROUDLY_GROWN, SHROUDLY_GROWN);
+  snprintf(g_fwm, sizeof(g_fwm), "0x%x/0x%x", GADDAR_FWMARK, GADDAR_FWMARK);
+  snprintf(g_grm, sizeof(g_grm), "0x%x/0x%x", GADDAR_GROWN, GADDAR_GROWN);
   /* A grown connection's acknowledgements are ahead of what conntrack saw
    * (see "On a router"): its window check is made liberal while tlsrec runs.
    * Best effort: without it a desktop still works, a router may drop them. */
   if (g_cfg.tlsrec) sysctl_set(SYS_LIBERAL, 1, &g_liberal_was);
   ipt_clean_all();
-  /* SHROUDLY_RULES=nft (tests): nft even where iptables is there. */
-  const char *only = getenv("SHROUDLY_RULES");
+  /* GADDAR_RULES=nft (tests): nft even where iptables is there. */
+  const char *only = getenv("GADDAR_RULES");
   int nft_only = only && !strcmp(only, "nft");
   if (!nft_only && install_iptables() == 0) g_rule = RULE_IPTABLES;
   else if (install_nft() == 0) g_rule = RULE_NFT;
@@ -716,7 +716,7 @@ static int install_rule(void) {
 
 void raw_linux_teardown(void) {
   if (g_rule == RULE_IPTABLES) ipt_clean_all();
-  else if (g_rule == RULE_NFT) nft("delete table ip shroudly");
+  else if (g_rule == RULE_NFT) nft("delete table ip gaddar");
   if (g_v6_refused) ip6_refuse_off();
   restore_sysctls();
   g_rule = RULE_NONE;
@@ -728,7 +728,7 @@ void raw_linux_teardown(void) {
 }
 
 /* Inject a self-made IPv4 segment (headers included) via the raw socket. It
- * carries SHROUDLY_FWMARK (SO_MARK), so the OUTPUT rule skips it. */
+ * carries GADDAR_FWMARK (SO_MARK), so the OUTPUT rule skips it. */
 static void raw_send(const uint8_t *seg, int len, uint32_t daddr, uint16_t dport) {
   if (g_raw_fd < 0 || len <= 0) return;
   struct sockaddr_in dst;
@@ -740,7 +740,7 @@ static void raw_send(const uint8_t *seg, int len, uint32_t daddr, uint16_t dport
 }
 
 /* The two records tlsrec sends in place of a ClientHello: marked
- * SHROUDLY_GROWN too, so a rule marks their connection, whose later packets
+ * GADDAR_GROWN too, so a rule marks their connection, whose later packets
  * are then queued for translation ("What is queued"). */
 static void raw_send_grown(const uint8_t *seg, int len, uint32_t daddr, uint16_t dport) {
   if (g_raw_grow_fd < 0) { raw_send(seg, len, daddr, dport); return; }
@@ -947,7 +947,7 @@ static int handle_outbound(const struct iphdr *ip, const struct tcphdr *tcp,
  * real one (it waits in the queue until they are out): random payload of the
  * same length, valid checksums, and a TTL that should run out before the
  * server (the measured one when this address answered a TCP handshake lately,
- * else the fixed one). They carry SHROUDLY_FWMARK (SO_MARK on g_raw_fd), so
+ * else the fixed one). They carry GADDAR_FWMARK (SO_MARK on g_raw_fd), so
  * the NFQUEUE rule skips them. */
 static void send_udp_decoys(const struct iphdr *ip, const struct udphdr *udp, int plen) {
   if (g_raw_fd < 0 || plen <= 0 || plen > 1400) return;
@@ -1095,7 +1095,7 @@ int raw_linux_udpgate(const char *text, int len) {
 #define NFQ_HANDLED 0xffffffffu
 
 static uint32_t judge(const nfq_packet *q) {
-  if (q->mark & SHROUDLY_FWMARK) return NF_ACCEPT;
+  if (q->mark & GADDAR_FWMARK) return NF_ACCEPT;
 
   unsigned char *pkt = q->payload;
   int len = pkt ? q->len : 0;
@@ -1296,7 +1296,7 @@ int raw_linux_start(int queue_num, const raw_config *cfg) {
   if (setsockopt(g_raw_fd, IPPROTO_IP, IP_HDRINCL, &one, sizeof(one)) < 0) {
     perror("IP_HDRINCL"); close(g_raw_fd); g_raw_fd = -1; return -1;
   }
-  int mark = SHROUDLY_FWMARK;
+  int mark = GADDAR_FWMARK;
   if (setsockopt(g_raw_fd, SOL_SOCKET, SO_MARK, &mark, sizeof(mark)) < 0) {
     perror("SO_MARK"); close(g_raw_fd); g_raw_fd = -1; return -1;
   }
@@ -1304,7 +1304,7 @@ int raw_linux_start(int queue_num, const raw_config *cfg) {
    * a grown connection is then queued whole by the rule of 2.7.2. */
   if (g_cfg.tlsrec) {
     g_raw_grow_fd = socket(AF_INET, SOCK_RAW, IPPROTO_RAW);
-    int gm = SHROUDLY_FWMARK | SHROUDLY_GROWN;
+    int gm = GADDAR_FWMARK | GADDAR_GROWN;
     if (g_raw_grow_fd >= 0 && (setsockopt(g_raw_grow_fd, IPPROTO_IP, IP_HDRINCL, &one, sizeof(one)) < 0 ||
                                setsockopt(g_raw_grow_fd, SOL_SOCKET, SO_MARK, &gm, sizeof(gm)) < 0)) {
       close(g_raw_grow_fd); g_raw_grow_fd = -1;
@@ -1383,4 +1383,4 @@ void raw_linux_stop(void) {
 }
 
 #endif /* __linux__ */
-#endif /* SHROUDLY_RAW */
+#endif /* GADDAR_RAW */

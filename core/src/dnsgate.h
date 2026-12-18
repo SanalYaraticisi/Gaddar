@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_DNSGATE_H
-#define SHROUDLY_DNSGATE_H
+#ifndef GADDAR_DNSGATE_H
+#define GADDAR_DNSGATE_H
 /*
  * dnsgate — Advanced mode answers other programs' plain DNS with encrypted DNS.
  *

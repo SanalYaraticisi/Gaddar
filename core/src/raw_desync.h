@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_RAW_DESYNC_H
-#define SHROUDLY_RAW_DESYNC_H
+#ifndef GADDAR_RAW_DESYNC_H
+#define GADDAR_RAW_DESYNC_H
 
 #include <stdint.h>
 

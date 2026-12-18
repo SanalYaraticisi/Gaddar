@@ -1,7 +1,7 @@
-#ifndef SHROUDLY_SUPERVISE_H
-#define SHROUDLY_SUPERVISE_H
+#ifndef GADDAR_SUPERVISE_H
+#define GADDAR_SUPERVISE_H
 
-/* Lifecycle of the privileged Advanced-mode engine (shroudly-core-adv).
+/* Lifecycle of the privileged Advanced-mode engine (gaddar-core-adv).
  *
  * The app starts the engine through UAC (Windows) or pkexec (Linux), so it can
  * neither read the engine's stdout nor signal it. Instead:

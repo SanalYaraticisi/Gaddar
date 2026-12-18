@@ -1,4 +1,4 @@
-# Shroudly for Android
+# Gaddar for Android
 
 The Android app: a VPN that hands every other app's connections to the same
 engine the desktop runs (`core/`).
@@ -6,19 +6,19 @@ engine the desktop runs (`core/`).
     apps -> VPN interface -> hev-socks5-tunnel -> engine (SOCKS5 on 127.0.0.1)
          -> the network, with the engine's techniques
 
-- `app/src/main/java/me/codeshare/shroudly/` is the app: `ShroudlyVpnService`
+- `app/src/main/java/com/gaddar/app/` is the app: `GaddarVpnService`
   (the VPN, the engine and the tunnel, and watching that they work),
   `Engine` (one run of the engine), `Health` (the checks), `DohForwarder`
   (encrypted DNS for the engine), `CustomDns` (the user's own DNS server:
   DoH, DoT, TCP or UDP), `ProxyCheck` (a network proxy on the phone where
   nothing runs), `MainActivity` (the window),
-  `ShroudlyTileService` (the Quick Settings tile), `AppLog` and `Diagnostics`
+  `GaddarTileService` (the Quick Settings tile), `AppLog` and `Diagnostics`
   ("Share logs"), and `OnlineCount` (the live user count: the desktop's
   request, byte for byte, through the engine while protection is on).
 - The engine is built from `core/` by the Gradle build (ndk-build,
-  `app/src/main/cpp/Android.mk`) into `libshroudlycore_jni.so`, and runs
+  `app/src/main/cpp/Android.mk`) into `libgaddarcore_jni.so`, and runs
   inside the app's process on threads of its own: `engine_main` in
-  `core/src/main.c`, the same run as the desktop's `shroudly-core` program,
+  `core/src/main.c`, the same run as the desktop's `gaddar-core` program,
   with a pipe each way instead of stdin and stdout
   (`app/src/main/cpp/engine_jni.c`).
 - hev-socks5-tunnel is fetched at a pinned release and built with the NDK into
@@ -53,13 +53,13 @@ patch) comes from the repository's `package.json`.
 Every build first checks `third_party/hev-socks5-tunnel` file by file against
 the tree hash recorded in `scripts/fetch-hev.js` (the `verifyHev` task runs
 `fetch-hev.js --verify`). A tree that was edited, restored from a cache, or
-accepted with `SHROUDLY_HEV_TRUST=1` stops the build until it is fetched again
+accepted with `GADDAR_HEV_TRUST=1` stops the build until it is fetched again
 or its hash is recorded.
 
 ## Tests
 
     cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
-    cd android && ./gradlew -Pshroudly.store=play bundleRelease
+    cd android && ./gradlew -Pgaddar.store=play bundleRelease
     android/scripts/check-16k.sh android/app/build/outputs/apk/release/*.apk \
         android/app/build/outputs/bundle/release/app-release.aab
     android/scripts/emulator-smoke.sh [--abi arm64-v8a|x86_64] [--api 35]
@@ -96,11 +96,11 @@ emulator's port; its log and the app's own are saved to `android/smoke-out/`.
 
 ## Two channels: the APK and Google Play
 
-One source tree, one package (`me.codeshare.shroudly`), one `versionCode`:
+One source tree, one package (`com.gaddar.app`), one `versionCode`:
 
 - **The APK** on GitHub Releases (`assembleRelease`): signed with the app
   signing key, looks for updates on GitHub (`UpdateCheck`).
-- **The bundle** for Google Play (`-Pshroudly.store=play bundleRelease`):
+- **The bundle** for Google Play (`-Pgaddar.store=play bundleRelease`):
   `BuildConfig.STORE_BUILD` is true, so it never asks GitHub, and it is signed
   with the upload key. Play re-signs what it delivers with the same app
   signing key as the APK, so a Play update installs over a GitHub APK and the
@@ -140,7 +140,7 @@ A release build is signed only when these are set; without them
 | `ANDROID_KEY_ALIAS` | the key's alias |
 | `ANDROID_KEY_PASSWORD` | the key's password |
 
-The Play bundle (`-Pshroudly.store=play`) is signed with the upload key
+The Play bundle (`-Pgaddar.store=play`) is signed with the upload key
 instead: `ANDROID_UPLOAD_KEYSTORE`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,
 `ANDROID_UPLOAD_KEY_ALIAS` and `ANDROID_UPLOAD_KEY_PASSWORD`.
 
@@ -158,7 +158,7 @@ Its SHA-256 is
 
 Anyone can check a downloaded APK the same way:
 
-    apksigner verify --print-certs Shroudly-<version>-Android.apk
+    apksigner verify --print-certs Gaddar-<version>-Android.apk
 
 and compare "Signer #1 certificate SHA-256 digest" with the value above.
 
@@ -188,12 +188,12 @@ and compare "Signer #1 certificate SHA-256 digest" with the value above.
   a start, a restart or a network change, when apps keep sending into the
   tunnel and nothing comes back for 12 s, and while apps are busy at most
   every two minutes; an idle phone is never checked. A failure counts only
-  when the network underneath works for everyone but Shroudly: the same
+  when the network underneath works for everyone but Gaddar: the same
   hosts are tried from the app's own socket, outside the VPN, and when they
   do not answer there either, Android is asked to check the network again
   (`reportNetworkConnectivity`); if Android then finds no internet, it is an
-  outage or a slow handover, not Shroudly, and protection stays on. When
-  only the way through Shroudly is broken (for instance the phone maker's
+  outage or a slow handover, not Gaddar, and protection stays on. When
+  only the way through Gaddar is broken (for instance the phone maker's
   per-app network switch has cut it off), everything is started anew once;
   if that does not help, protection ends, a notification says why, and apps
   connect directly. A stuck or full hev is started again once, then the
@@ -249,7 +249,7 @@ and compare "Signer #1 certificate SHA-256 digest" with the value above.
   (`reportNetworkConnectivity`), which looks it up anew.
 - **Battery.** On phones whose maker ends or freezes apps Android itself lets
   run (Xiaomi, Huawei, Samsung and others), or when the user has restricted
-  Shroudly's background use, the window asks to let it run without battery
+  Gaddar's background use, the window asks to let it run without battery
   restrictions and opens the app's page in Settings, where every Android
   version and maker has that setting. No permission is used for it.
 - **Share logs** (About) sends, through Android's share sheet and only when
@@ -281,6 +281,6 @@ and compare "Signer #1 certificate SHA-256 digest" with the value above.
   `systemExempted`, the type Android 14+ gives a VPN the user has allowed;
   there is no `specialUse` fallback (Google Play reviews that type by hand).
   So the service is started only once `VpnService.prepare()` has nothing to
-  ask (`ShroudlyVpnService.start` returns false otherwise, and the window
+  ask (`GaddarVpnService.start` returns false otherwise, and the window
   says the VPN permission is missing); if Android still refuses, the start
   ends with the same message instead of a crash.

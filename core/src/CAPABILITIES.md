@@ -1,6 +1,6 @@
-# shroudly-core — capability & threat model
+# gaddar-core — capability & threat model
 
-Shroudly's engine is a **userspace SOCKS5 proxy** that reshapes the first client
+Gaddar's engine is a **userspace SOCKS5 proxy** that reshapes the first client
 payload (TLS ClientHello / HTTP request). This design is intentional: it needs no
 kernel driver and runs identically and unprivileged on Windows, macOS and Linux.
 
@@ -51,7 +51,7 @@ pretending otherwise.
 
 ## Roadmap for stateful DPI (optional, platform-specific)
 
-A future `SHROUDLY_RAW` build can add a packet-layer desync backend per OS. It is
+A future `GADDAR_RAW` build can add a packet-layer desync backend per OS. It is
 intentionally NOT wired into the default build, because it would reintroduce the
 driver/privilege dependency we removed. The engine's strategy parser already
 accepts `fake(...)` ops so such a backend can be slotted in without changing the
@@ -62,7 +62,7 @@ UI or control protocol.
 The optional advanced backend now exists and is tested:
 
 - `core/src/raw_linux.c` — NFQUEUE + raw-socket fake-packet injection (low TTL,
-  bad TCP checksum, scrambled SNI), built as `shroudly-core-adv` via
+  bad TCP checksum, scrambled SNI), built as `gaddar-core-adv` via
   `npm run build:core:advanced`. Needs root / CAP_NET_ADMIN + CAP_NET_RAW.
 - `electron/advanced-mode.js` — installs/removes the NFQUEUE firewall rule and
   manages the backend; always reverts the rule on stop/crash/exit.
@@ -100,7 +100,7 @@ conclusion (only its proxy, `tpws`, runs on macOS).
 
 ### Elevation and lifecycle (supervise.c)
 
-The app runs unprivileged. Advanced mode starts `shroudly-core-adv` through a
+The app runs unprivileged. Advanced mode starts `gaddar-core-adv` through a
 UAC prompt (Windows) or `pkexec` (Linux). Because an unprivileged process can
 neither pipe nor signal an elevated one, the engine is driven through files:
 
@@ -163,7 +163,7 @@ path re-injects the real datagram — the only deliberate drop is the QUIC Initi
 
 - **QUIC forced to TCP.** Browsers send HTTP/3 over QUIC (UDP/443), which never
   enters the TCP proxy and so is filtered directly, breaking YouTube/Google even
-  with Shroudly on. The backend drops the QUIC **Initial** packet (long header,
+  with Gaddar on. The backend drops the QUIC **Initial** packet (long header,
   real version v1 / v2 / `ff0000xx` draft; Version Negotiation and short-header
   packets pass), so the browser falls back to TCP — the same move GoodbyeDPI and
   zapret make. The engine has no routed-by-IP map at the packet layer (routing
@@ -386,13 +386,13 @@ desktop, by the service the address belongs to on Android — in one line that
 points at the app's own proxy setting or a VPN.
 
 Reaching apps at all: on Android every app goes through the VPN. On Windows
-and macOS an app that follows the system proxy reads Shroudly's PAC, which now
+and macOS an app that follows the system proxy reads Gaddar's PAC, which now
 sends global IPv6 addresses to the engine too (IPv4 ones already went), and in
 "listed" mode the address ranges of known services. On Windows, WinHTTP turned
 out to answer "no proxy" to any PAC answer holding a SOCKS entry (measured on
 Windows CI: only "PROXY x" alone is taken), so every program asking it (Qt
 ones such as Telegram Desktop on "use system proxy", .NET) went around
-Shroudly. For https:// the PAC now offers the engine's port as an HTTP proxy
+Gaddar. For https:// the PAC now offers the engine's port as an HTTP proxy
 only, and the engine takes HTTP CONNECT on that port (never with
 --auth-file); plain http:// keeps the SOCKS entries. The port also serves a
 plain http:// request made to it as to an HTTP proxy ("GET http://host/path",
@@ -403,7 +403,7 @@ the URL and "Connection: close"; what was for the proxy (Proxy-Connection,
 Proxy-Authorization) stays here. Only a whole http:// URL is served: what a
 web page sends to the port itself ("GET /path") is refused (400). An app that ignores the
 system proxy (Telegram Desktop on Linux without libproxy, for one) never
-reaches the engine; its own proxy setting can point at Shroudly's SOCKS5 port.
+reaches the engine; its own proxy setting can point at Gaddar's SOCKS5 port.
 
 **What is not taken for a block** (after an independent review):
 - one failed connection (a server restarting): the search starts at the

@@ -31,7 +31,7 @@
     android:layout_weight="1"
     android:fillViewport="true">
 
-    <me.codeshare.shroudly.Column
+    <com.gaddar.app.Column
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
@@ -111,7 +111,7 @@
             android:orientation="vertical"
             android:padding="1dp">
 
-            <!-- Apps that skip Shroudly, or (#60) the only ones that go
+            <!-- Apps that skip Gaddar, or (#60) the only ones that go
                  through it: the label, and how many under it. VPN mode's
                  only (Proxy only: each app's own proxy setting decides). -->
             <TextView
@@ -453,6 +453,6 @@
                     android:textSize="15sp" />
             </LinearLayout>
         </LinearLayout>
-    </me.codeshare.shroudly.Column>
+    </com.gaddar.app.Column>
 </ScrollView>
 </LinearLayout>

@@ -1,6 +1,6 @@
-#ifndef SHROUDLY_DESYNC_H
+#ifndef GADDAR_DESYNC_H
 #include <stdint.h>
-#define SHROUDLY_DESYNC_H
+#define GADDAR_DESYNC_H
 
 #include "platform.h"
 #include "strategy.h"

@@ -1,5 +1,5 @@
 /*
- * shroudly-core — cross-platform DPI-evasion engine.
+ * gaddar-core — cross-platform DPI-evasion engine.
  *
  * No kernel driver, no third-party library: it runs a local SOCKS proxy
  * (SOCKS5, and SOCKS4/4a for the clients that only speak those; SOCKS5 UDP
@@ -23,9 +23,9 @@
  *
  * The same run is engine_main() (engine.h), which the Android app calls on a
  * thread of its own process with a pipe each way instead of stdin and stdout;
- * this file is built there with SHROUDLY_NO_MAIN.
+ * this file is built there with GADDAR_NO_MAIN.
  *
- * "shroudly-core --watchdog ..." is a separate, much smaller job: see
+ * "gaddar-core --watchdog ..." is a separate, much smaller job: see
  * watchdog.h.
  */
 #include "engine.h"
@@ -43,13 +43,13 @@
 #include "advtask.h"
 #endif
 #include "advpolkit.h"
-#if defined(SHROUDLY_RAW) && defined(__linux__)
+#if defined(GADDAR_RAW) && defined(__linux__)
 #include "raw_linux.h"
 #endif
-#if defined(SHROUDLY_RAW) && defined(_WIN32)
+#if defined(GADDAR_RAW) && defined(_WIN32)
 #include "raw_windows.h"
 #endif
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
 #include "supervise.h"
 #include "raw_desync.h"
 #include "rawscope.h"
@@ -85,7 +85,7 @@ static char g_upstream_file[1024] = "";
 static char g_fallback_file[1024] = "";
 static long g_parent_pid = 0;
 static char g_adblock_file[1024] = "";
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
 /* Advanced-mode packet-layer options; defaults in raw_desync.h. */
 static int g_drop_rst = RAW_DEF_DROP_RST;
 static int g_autottl  = RAW_DEF_AUTOTTL;
@@ -113,7 +113,7 @@ static int parse_split_mode(const char *s) {
 static void on_signal(int sig) { (void)sig; engine_stop(); }
 #endif
 
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
 /* What the Advanced-mode engine did: raw_stats, and udpgate_stats while the
  * UDP gate is on. Every minute and at stop. */
 static void adv_report(void) {
@@ -148,7 +148,7 @@ static void defaults(void) {
   adblock_init();
   adblock_reset();
   proto_decoy_names_reset();
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
   g_drop_rst = RAW_DEF_DROP_RST;
   g_autottl  = RAW_DEF_AUTOTTL;
   g_seqovl   = RAW_DEF_SEQOVL;
@@ -161,7 +161,7 @@ static void defaults(void) {
 
 static void usage(void) {
   fprintf(stderr,
-    "shroudly-core [options]\n"
+    "gaddar-core [options]\n"
     "  --listen <ip>         listen address (default 127.0.0.1)\n"
     "  --port <n>            SOCKS port, v5/v4/v4a (default 10800)\n"
     "  --strategy <spec>     e.g. \"fake(ttl=4),split(sni)\"\n"
@@ -269,7 +269,7 @@ int engine_main(int argc, char **argv, FILE *in, FILE *out, int embedded) {
     else if (!strcmp(argv[i], "--tlsrec") && i+1<argc) g_tlsrec = atoi(argv[++i]) ? 1 : 0;
     else if (!strcmp(argv[i], "--keep-driver") && i+1<argc) g_keep_driver = atoi(argv[++i]) ? 1 : 0;
     else if (!strcmp(argv[i], "--router")) g_router = 1;
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
     else if (!strcmp(argv[i], "--drop-rst") && i+1<argc) g_drop_rst = atoi(argv[++i]) ? 1 : 0;
     else if (!strcmp(argv[i], "--autottl") && i+1<argc) g_autottl = atoi(argv[++i]) ? 1 : 0;
     else if (!strcmp(argv[i], "--seqovl") && i+1<argc) g_seqovl = atoi(argv[++i]);
@@ -329,7 +329,7 @@ int engine_main(int argc, char **argv, FILE *in, FILE *out, int embedded) {
     engine_printf("{\"type\":\"fallback\",\"ok\":0,\"why\":\"file unusable\"}\n");
   }
 
-#if defined(SHROUDLY_RAW)
+#if defined(GADDAR_RAW)
   /* Advanced (packet-layer) mode: run the per-OS fake-packet backend instead of
    * the userspace proxy. It runs elevated; supervise.c handles stopping. Only
    * as a program of its own: it ends the process when it stops. */
@@ -375,7 +375,7 @@ int engine_main(int argc, char **argv, FILE *in, FILE *out, int embedded) {
   #if defined(__linux__)
     sup_start(g_status_file, g_parent_pid, raw_linux_teardown);
   #elif defined(_WIN32)
-    /* A stop request (or Shroudly gone) ends the process from the watchdog:
+    /* A stop request (or Gaddar gone) ends the process from the watchdog:
      * the handle is closed and the driver unloaded there too (#56). */
     sup_start(g_status_file, g_parent_pid, raw_windows_stop);
   #else
@@ -507,8 +507,8 @@ int engine_main(int argc, char **argv, FILE *in, FILE *out, int embedded) {
   return 0;
 }
 
-#ifndef SHROUDLY_NO_MAIN
-/* "shroudly-core --broadcast-env": tell Explorer and every running program
+#ifndef GADDAR_NO_MAIN
+/* "gaddar-core --broadcast-env": tell Explorer and every running program
  * that the environment changed (WM_SETTINGCHANGE "Environment"). Explorer
  * then builds its own again from the registry, so a program started from the
  * Start menu, the taskbar or Win+R gets what the app wrote there (HTTPS_PROXY
@@ -584,7 +584,7 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
   open_missing_streams();
 #endif
-#if defined(__linux__) && defined(SHROUDLY_RAW)
+#if defined(__linux__) && defined(GADDAR_RAW)
   /* Advanced mode with the permission given once (advpolkit.h): first, so
    * that its copy run by pkexec does nothing but that. */
   { int rc = advpolkit_main(&argc, &argv); if (rc >= 0) return rc; }
@@ -596,7 +596,7 @@ int main(int argc, char **argv) {
   char **u = utf8_argv(&argc);
   if (u) argv = u;
 #endif
-#if defined(_WIN32) && defined(SHROUDLY_RAW)
+#if defined(_WIN32) && defined(GADDAR_RAW)
   /* Advanced mode with the permission given once (advtask.h). */
   if (argc > 2 && !strcmp(argv[1], "--task-install-only")) return advtask_install(argv[2]);
   if (argc > 1 && !strcmp(argv[1], "--task")) {

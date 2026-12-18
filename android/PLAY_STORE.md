@@ -1,13 +1,13 @@
-# Shroudly'yi Google Play'e koymak (sahibin adımları)
+# Gaddar'yi Google Play'e koymak (sahibin adımları)
 
-Bu dosya, Shroudly Android uygulamasını ileride Google Play'de yayınlamak için
+Bu dosya, Gaddar Android uygulamasını ileride Google Play'de yayınlamak için
 Play Console'da elle yapılacak işleri sırayla anlatır. Kod tarafı hazır:
 
 - Play için ayrı bir paket (AAB) her sürümde otomatik üretilir. Bu paket
   GitHub'a güncelleme sormaz, çünkü uygulamayı Play günceller (uygulamanın
   içinden de, Play'in kendi arayüzüyle: 4a).
 - GitHub'daki APK ile Play sürümü **aynı uygulamadır**: paket adı
-  (`me.codeshare.shroudly`), imza sertifikası ve sürüm kodu aynıdır. Bu yüzden
+  (`com.gaddar.app`), imza sertifikası ve sürüm kodu aynıdır. Bu yüzden
   APK'yı GitHub'dan kuran biri ileride Play'den güncelleme alır (Play aynı
   imzayı görüp uygulamayı eşleştirir). Play'den kuran biri de isterse GitHub
   APK'sını üstüne kurabilir.
@@ -28,7 +28,7 @@ benzer adlı menüye bak.
 
 1. **İmza sertifikası asla değişmez.** GitHub APK'sı ve Play sürümü aynı
    "uygulama imzalama anahtarıyla" imzalanır:
-   `~/Desktop/Shroudly/android-imza/shroudly-release.jks`, alias `shroudly`.
+   `~/Desktop/Gaddar/android-imza/gaddar-release.jks`, alias `gaddar`.
    Sertifikanın SHA-256 değeri:
 
        23:AC:01:4B:72:26:34:3B:74:C7:C9:C0:A4:FD:6F:1D:ED:97:51:8A:3B:FD:35:BC:DE:65:B6:C1:EC:A8:BD:76
@@ -63,11 +63,11 @@ kabul ediyor. Kişisel hesapla bu uygulama yayınlanamaz.
 
 Play Console → **Uygulama oluştur**:
 
-- Uygulama adı: `Shroudly` (adda "VPN" geçmesin, aşağıya bak)
+- Uygulama adı: `Gaddar` (adda "VPN" geçmesin, aşağıya bak)
 - Varsayılan dil: English (United States). Türkçe listeleme ayrıca eklenir.
 - Uygulama / Oyun: **Uygulama**
 - Ücretsiz / Ücretli: **Ücretsiz**
-- Paket adı ilk yüklenen pakette belirlenir: `me.codeshare.shroudly`
+- Paket adı ilk yüklenen pakette belirlenir: `com.gaddar.app`
 
 ## 3. Play Uygulama İmzalama: mevcut anahtarla
 
@@ -86,8 +86,8 @@ seçeneğini **seçme**.
 Terminalde (şifreyi `keytool` kendisi sorar, komuta yazma):
 
     keytool -list -v \
-      -keystore "$HOME/Desktop/Shroudly/android-imza/shroudly-release.jks" \
-      -alias shroudly | grep "SHA256:"
+      -keystore "$HOME/Desktop/Gaddar/android-imza/gaddar-release.jks" \
+      -alias gaddar | grep "SHA256:"
 
 Çıkan değer yukarıdaki `23:AC:01:4B:...:BD:76` ile aynı olmalı. Değilse dur:
 yanlış dosya.
@@ -104,9 +104,9 @@ Play Console'daki aynı sayfadan iki dosyayı indir: **`pepk.jar`** ve
 indirdiğin klasörde şunu çalıştır:
 
     java -jar pepk.jar \
-      --keystore="$HOME/Desktop/Shroudly/android-imza/shroudly-release.jks" \
-      --alias=shroudly \
-      --output=shroudly-play-signing-key.zip \
+      --keystore="$HOME/Desktop/Gaddar/android-imza/gaddar-release.jks" \
+      --alias=gaddar \
+      --output=gaddar-play-signing-key.zip \
       --include-cert \
       --rsa-aes-encryption \
       --encryption-key-path=encryption_public_key.pem
@@ -114,10 +114,10 @@ indirdiğin klasörde şunu çalıştır:
 - `pepk` anahtar deposu şifresini ve anahtar şifresini **kendisi sorar**.
   Şifreleri komut satırına (`--keystore-pass` vb.) yazma; terminal geçmişine
   düşer.
-- Çıkan `shroudly-play-signing-key.zip`, Google'ın ortak anahtarıyla
+- Çıkan `gaddar-play-signing-key.zip`, Google'ın ortak anahtarıyla
   şifrelidir; yalnızca Google açabilir.
 - Play Console'da bu ZIP'i yükle.
-- Yükledikten sonra ZIP'i sil (`rm shroudly-play-signing-key.zip`). Asıl `.jks`
+- Yükledikten sonra ZIP'i sil (`rm gaddar-play-signing-key.zip`). Asıl `.jks`
   dosyası olduğu yerde kalır.
 
 Not: Play Console bazen PEPK komutunu sayfada hazır verir. Onun içindeki
@@ -133,13 +133,13 @@ destek üzerinden sıfırlanabilir; uygulama imzalama anahtarı sıfırlanamaz.
 1. Yeni yükleme anahtarını üret (şifreleri `keytool` sorar):
 
        keytool -genkeypair -v \
-         -keystore "$HOME/Desktop/Shroudly/android-imza/shroudly-upload.jks" \
+         -keystore "$HOME/Desktop/Gaddar/android-imza/gaddar-upload.jks" \
          -alias upload -keyalg RSA -keysize 4096 -validity 10950
 
 2. Sertifikasını dışa aktar:
 
        keytool -export -rfc \
-         -keystore "$HOME/Desktop/Shroudly/android-imza/shroudly-upload.jks" \
+         -keystore "$HOME/Desktop/Gaddar/android-imza/gaddar-upload.jks" \
          -alias upload -file upload_certificate.pem
 
 3. Play Console'da imzalama sayfasında yükleme anahtarı sertifikası olarak
@@ -148,24 +148,24 @@ destek üzerinden sıfırlanabilir; uygulama imzalama anahtarı sıfırlanamaz.
 
 4. GitHub secret'larını ekle. `gh` şifreleri ekranda göstermeden sorar:
 
-       base64 -i "$HOME/Desktop/Shroudly/android-imza/shroudly-upload.jks" \
-         | gh secret set ANDROID_UPLOAD_KEYSTORE_B64 -R umutxyp/Shroudly
-       gh secret set ANDROID_UPLOAD_KEYSTORE_PASSWORD -R umutxyp/Shroudly
-       gh secret set ANDROID_UPLOAD_KEY_ALIAS -R umutxyp/Shroudly --body upload
-       gh secret set ANDROID_UPLOAD_KEY_PASSWORD -R umutxyp/Shroudly
+       base64 -i "$HOME/Desktop/Gaddar/android-imza/gaddar-upload.jks" \
+         | gh secret set ANDROID_UPLOAD_KEYSTORE_B64 -R umutxyp/Gaddar
+       gh secret set ANDROID_UPLOAD_KEYSTORE_PASSWORD -R umutxyp/Gaddar
+       gh secret set ANDROID_UPLOAD_KEY_ALIAS -R umutxyp/Gaddar --body upload
+       gh secret set ANDROID_UPLOAD_KEY_PASSWORD -R umutxyp/Gaddar
 
    Bu secret'lar yoksa release workflow'u Play paketini uygulama imzalama
    anahtarıyla imzalar ve bunu bir uyarıyla söyler. Play buna da izin verir,
    ama ayrı yükleme anahtarı daha güvenlidir.
 
-5. `shroudly-upload.jks` dosyasının da çevrimdışı bir yedeğini al.
+5. `gaddar-upload.jks` dosyasının da çevrimdışı bir yedeğini al.
 
 ## 4. Play paketini (AAB) almak
 
 Her `v*` etiketiyle çalışan **Release** workflow'u, APK'nın yanında Play
 paketini de üretir:
 
-- Adı: `Shroudly-<sürüm>.aab`. Aynı sürüm ve sürüm kodu, `STORE_BUILD` açık
+- Adı: `Gaddar-<sürüm>.aab`. Aynı sürüm ve sürüm kodu, `STORE_BUILD` açık
   (GitHub'a güncelleme sormaz), yükleme anahtarıyla imzalı.
 - 16 KB sayfa boyutu kontrolünden geçmiştir (APK'da ve Play'in paketten
   üreteceği tüm APK'larda).
@@ -174,8 +174,8 @@ paketini de üretir:
 
 İndirmek için:
 
-    gh run list -R umutxyp/Shroudly -w Release -L 5
-    gh run download <run-id> -R umutxyp/Shroudly -n play-bundle
+    gh run list -R umutxyp/Gaddar -w Release -L 5
+    gh run download <run-id> -R umutxyp/Gaddar -n play-bundle
 
 Sonra Play Console → **Test et ve yayınla → Test → Dahili test** (Internal
 testing) → yeni sürüm → AAB'yi yükle. İlk sürümü her zaman dahili testte
@@ -185,7 +185,7 @@ Elle üretmek gerekirse (repo kökünden, yükleme anahtarının değişkenleriy
 
     node android/scripts/fetch-hev.js
     cd android && ANDROID_UPLOAD_KEYSTORE=<yükleme-anahtarı.jks> ANDROID_UPLOAD_KEYSTORE_PASSWORD=<şifre> \
-      ANDROID_UPLOAD_KEY_ALIAS=<takma ad> ANDROID_UPLOAD_KEY_PASSWORD=<şifre> ./gradlew -Pshroudly.store=play bundleRelease
+      ANDROID_UPLOAD_KEY_ALIAS=<takma ad> ANDROID_UPLOAD_KEY_PASSWORD=<şifre> ./gradlew -Pgaddar.store=play bundleRelease
     bash scripts/check-16k.sh app/build/outputs/bundle/release/app-release.aab
     # çıktı: android/app/build/outputs/bundle/release/app-release.aab
 
@@ -205,7 +205,7 @@ Kullanıcının gördüğü:
 - Play'de daha yeni bir sürüm varsa ana penceredeki güncelleme kartı
   "Sürüm X kullanılabilir" der, düğmesi **İndir ve kur**. Play'e günde en
   fazla bir kez sorulur.
-- Play'in kendi penceresi, kullanıcı Shroudly'yi açtığında, günde en fazla
+- Play'in kendi penceresi, kullanıcı Gaddar'yi açtığında, günde en fazla
   bir kez kendiliğinden çıkar. Koruma açılırken ya da kapanırken çıkmaz.
   Varsayılan **esnek** (flexible) güncellemedir: indirme arka planda olur,
   uygulama kullanılmaya devam eder, kartta yüzde görünür.
@@ -220,12 +220,12 @@ Kullanıcının gördüğü:
   yeni çıkmışsa ya da telefonda yer azsa) ve güncelleme yukarıdaki
   durumlardan biri değilse, tam ekran kendiliğinden çıkmaz: kart bekler,
   kullanıcı düğmeye dokununca açılır.
-- Kullanıcı "hayır" derse ya da Play'in ekranını kapatırsa Shroudly normal
+- Kullanıcı "hayır" derse ya da Play'in ekranını kapatırsa Gaddar normal
   çalışır; ertesi gün yeniden sorulur. Uygulama **asla kilitlenmez**.
 - İndirme bitince: pencere açıksa kart **Şimdi yeniden başlat** der. Pencere
   kapalı ve koruma kapalıysa Play güncellemeyi sessizce kurar. Koruma açıksa
   bir bildirim çıkar ("dokununca kurulur"), çünkü kurulum korumayı bir an
-  keser; zamanı kullanıcı seçer. Shroudly'nin Ayarlar penceresi açıkken
+  keser; zamanı kullanıcı seçer. Gaddar'nin Ayarlar penceresi açıkken
   hiçbir şey ekranı kaplamaz; kart, kullanıcı ana pencereye dönünce çıkar.
 - Kurulum uygulamayı ve korumayı kapatır. Koruma açıkken güncellendiyse
   kurulum biter bitmez kendiliğinden yeniden açılır (`MY_PACKAGE_REPLACED`,
@@ -258,7 +258,7 @@ Kullanıcının gördüğü:
   Play'in tam ekran (immediate) güncellemesiyle ister; pencere her açıldığında
   yeniden sorar (bir "hayır"dan sonra en az `ASK_EVERY_MS`, 2 dakika arayla),
   Play'e saatte bir bakar (`CHECK_EVERY_MS`). Koruma güncelleme yüzünden hiç
-  durdurulmaz: sansürlü bir ağda güncellemenin kendisi Shroudly'ye muhtaç
+  durdurulmaz: sansürlü bir ağda güncellemenin kendisi Gaddar'ye muhtaç
   olabilir. Öncelik (`inAppUpdatePriority`) artık gerekmiyor.
 
 Test etmek (dahili uygulama paylaşımı, Internal app sharing):
@@ -270,7 +270,7 @@ Test etmek (dahili uygulama paylaşımı, Internal app sharing):
    bağlantısından** kur (aynı paket adı, aynı imza).
 3. Daha yüksek `versionCode`'lu AAB'yi dahili paylaşıma yükle. Bağlantıyı
    telefonda aç ama Play sayfasında **Güncelle'ye basma**.
-4. Shroudly'yi aç: kart ve Play'in penceresi çıkmalı. Günde bir sınırını
+4. Gaddar'yi aç: kart ve Play'in penceresi çıkmalı. Günde bir sınırını
    yeniden denemek için uygulamanın verilerini sil ya da bir gün bekle.
 5. Play Store'u olmayan bir telefonda ya da emülatörde Play paketi hiçbir şey
    göstermez; günlükte bir kez "Google Play gave no update information (-9)"
@@ -289,8 +289,8 @@ standart kitaplığı).
 ### 4b. Mağaza bayrağı (stores.json): puanlama kartı ve Play'e geçiş önerisi
 
 Uygulama Play'de olduğu sürece, Play'den kurulan kopyanın ana penceresinde
-arada bir küçük bir kart puan ister ("Help others find Shroudly", düğmesi
-**Rate on Google Play**). Kart yalnızca Shroudly kullanıcının ülkesinde
+arada bir küçük bir kart puan ister ("Help others find Gaddar", düğmesi
+**Rate on Google Play**). Kart yalnızca Gaddar kullanıcının ülkesinde
 gerçekten Play'deyken çıkar; bunu uygulamanın güncellenmesine gerek kalmadan
 deponun kökündeki `stores.json` söyler:
 
@@ -315,7 +315,7 @@ ağın ülkesi (SIM varken SIM'inki geçer, yurt dışında dolaşımda da), yok
 telefonun dilinin bölgesi. Ülke bulunamazsa kart çıkmaz.
 
 Uygulama dosyayı
-`https://raw.githubusercontent.com/umutxyp/Shroudly/main/stores.json`
+`https://raw.githubusercontent.com/umutxyp/Gaddar/main/stores.json`
 adresinden, koruma açıkken motor üzerinden (kapalıyken doğrudan), en fazla 12
 saatte bir alır; alınamazsa bir saat sonra yeniden dener. Bir cevap bir hafta
 geçerlidir. Dosya yoksa, alınamadıysa, okunamıyorsa ya da bir haftadır
@@ -347,8 +347,8 @@ sonra 28, 56, 112 gün sonra. **Rate on Google Play** Play'deki sayfayı açar
 şey göstermeyebilir) ve kart bir daha çıkmaz.
 
 Aynı bayrakla, Play'den **kurulmamış** kopyalarda (GitHub APK'sı ya da başka
-bir yerden kurulan) bir kez de Play'e geçme önerisi çıkar: "Shroudly is on
-Google Play" ve "güncellemeleri Play'den otomatik al: oradaki Shroudly
+bir yerden kurulan) bir kez de Play'e geçme önerisi çıkar: "Gaddar is on
+Google Play" ve "güncellemeleri Play'den otomatik al: oradaki Gaddar
 sayfasında Kaldır'a, sonra Yükle'ye dokun; sonra korumayı yeniden aç;
 değiştirdiğin ayarlar baştan başlar" (kaldırınca ayarlar gerçekten silinir,
 bu yüzden böyle söylüyor). Düğmesi **Open Google Play**. Kurallar
@@ -371,7 +371,7 @@ yapılamaz.
 
 URL:
 
-    https://github.com/umutxyp/Shroudly#privacy
+    https://github.com/umutxyp/Gaddar#privacy
 
 Uygulama içinde de aynı bağlantı var (Hakkında → "Privacy policy" /
 "Gizlilik politikası").
@@ -413,7 +413,7 @@ masaüstüyle birebir aynıdır:
   yere yazılmaz, cihazdan, hesaptan ya da kullanıcıdan türetilmez. Telefonun
   modeli, Android sürümü ya da konumu gönderilmez: istek, başlıklarıyla
   birlikte (masaüstünün de gönderdiği sistem dili başlığı dahil) Windows'taki
-  Shroudly'nin isteğinin aynısıdır, yani sunucu telefonu bilgisayardan
+  Gaddar'nin isteğinin aynısıdır, yani sunucu telefonu bilgisayardan
   ayıramaz.
 - **Ne zaman:** yalnızca koruma açıkken, sunucunun istediği aralıkla (şu an
   dakikada bir); motorun üzerinden, HTTPS ile. Telefon uyurken (Doze)
@@ -467,10 +467,10 @@ Kategori olarak **VPN uygulamanın temel işlevi** (VPN is the core
 functionality) seçeneğini seç. Açıklama alanına şunu (İngilizce) yapıştır:
 
 ```
-Shroudly's core function is getting around network-level censorship (DPI
+Gaddar's core function is getting around network-level censorship (DPI
 filtering) on the user's own device. It uses VpnService only to build a
 local, on-device tunnel: the VPN interface hands the device's connections to
-Shroudly's own engine, which runs inside the app on 127.0.0.1. There is no
+Gaddar's own engine, which runs inside the app on 127.0.0.1. There is no
 remote VPN server. No traffic is sent to any server operated by us; every
 connection goes from the device directly to the site or service the user's
 app contacts. The only request the app itself sends to us is an optional,
@@ -493,7 +493,7 @@ The tunnel is started only by the user (the Start button, the Quick Settings
 tile, or Android's Always-on VPN setting) after Android's VPN consent dialog,
 and is stopped from the app or its ongoing notification. No personal or
 sensitive user data is collected or shared. Source code:
-https://github.com/umutxyp/Shroudly
+https://github.com/umutxyp/Gaddar
 ```
 
 VPN kullanımı değişirse (ör. uzak sunucu eklenirse) beyan yeniden
@@ -502,12 +502,12 @@ gönderilmeli.
 ### 5h. Ön plan servisi (Foreground service) beyanı
 
 Hedef API 34+ olduğu için kullanılan ön plan servis türleri beyan edilir.
-Shroudly iki tür kullanır: VPN modunda **`systemExempted`** (Android'in VPN
+Gaddar iki tür kullanır: VPN modunda **`systemExempted`** (Android'in VPN
 uygulamalarına verdiği tür), "Yalnızca proxy" modunda **`specialUse`**. Form
 türleri soruyorsa ikisini de seç. `systemExempted` için açıklama gerekiyorsa:
 
 ```
-The VPN service (ShroudlyVpnService) runs in the foreground while the user's
+The VPN service (GaddarVpnService) runs in the foreground while the user's
 VPN is on, with an ongoing notification and a Stop action. It starts only
 when the user turns protection on (or Android's Always-on VPN starts it) and
 after the user has accepted Android's VPN consent dialog. Stopping it ends
@@ -554,7 +554,7 @@ tarayıcıda bir sayfa açılır → bildirimdeki "Stop".
 Kurallar:
 
 - Başlıkta ya da simgede "VPN" kelimesini, uzak sunucu / gizlilik / anonimlik
-  çağrıştıracak şekilde kullanma. Shroudly IP adresini gizlemez.
+  çağrıştıracak şekilde kullanma. Gaddar IP adresini gizlemez.
 - "Her şeyi açar", "tamamen anonim" gibi iddialar yazma.
 - Ekran görüntülerinde ve simgede Discord, Roblox gibi başka markaların
   logolarını kullanma.
@@ -562,7 +562,7 @@ Kurallar:
 
 ### English (en-US)
 
-**App name:** `Shroudly`
+**App name:** `Gaddar`
 
 **Short description** (80 characters at most):
 
@@ -571,20 +571,20 @@ Kurallar:
 **Full description:**
 
 ```
-Shroudly helps you reach websites and apps that your network blocks with
+Gaddar helps you reach websites and apps that your network blocks with
 deep packet inspection (DPI). It runs entirely on your phone: there is no
-Shroudly VPN server, no account and no sign-up.
+Gaddar VPN server, no account and no sign-up.
 
 How it works
-Android lets an app handle other apps' connections only as a VPN, so Shroudly
+Android lets an app handle other apps' connections only as a VPN, so Gaddar
 uses Android's VpnService to create a local, on-device tunnel. Your apps'
-connections go to Shroudly's engine inside the app, which changes only how
+connections go to Gaddar's engine inside the app, which changes only how
 the packets are split and ordered so that a DPI filter cannot recognise them,
-and then go straight to the site, as they would without Shroudly. Nothing is
+and then go straight to the site, as they would without Gaddar. Nothing is
 sent through a server of ours, and the contents of your connections are not
 read or changed. DNS lookups are sent over encrypted DNS (DNS over HTTPS).
 
-Shroudly is not a privacy or anonymity VPN: it does not hide your IP address
+Gaddar is not a privacy or anonymity VPN: it does not hide your IP address
 or your location.
 
 Features
@@ -595,10 +595,10 @@ Features
   starts
 - Works with Android's Always-on VPN setting
 - 31 languages
-- Free and open source: https://github.com/umutxyp/Shroudly
+- Free and open source: https://github.com/umutxyp/Gaddar
 
 Good to know
-- Android allows one VPN at a time, so another VPN app and Shroudly cannot be
+- Android allows one VPN at a time, so another VPN app and Gaddar cannot be
   on together.
 - Some blocks (for example a site that is down, or an IP address that is
   blocked outright) cannot be fixed by reshaping connections.
@@ -606,12 +606,12 @@ Good to know
   copies (a random id that changes every session, nothing else). You can
   turn it off in Settings.
 
-Privacy: https://github.com/umutxyp/Shroudly#privacy
+Privacy: https://github.com/umutxyp/Gaddar#privacy
 ```
 
 ### Türkçe (tr-TR)
 
-**Uygulama adı:** `Shroudly`
+**Uygulama adı:** `Gaddar`
 
 **Kısa açıklama** (en fazla 80 karakter):
 
@@ -620,22 +620,22 @@ Privacy: https://github.com/umutxyp/Shroudly#privacy
 **Tam açıklama:**
 
 ```
-Shroudly, ağınızın derin paket incelemesi (DPI) ile engellediği sitelere ve
-uygulamalara ulaşmanızı sağlar. Tamamen telefonunuzda çalışır: Shroudly VPN
+Gaddar, ağınızın derin paket incelemesi (DPI) ile engellediği sitelere ve
+uygulamalara ulaşmanızı sağlar. Tamamen telefonunuzda çalışır: Gaddar VPN
 sunucusu, hesap ya da üyelik yoktur.
 
 Nasıl çalışır?
 Android, bir uygulamanın diğer uygulamaların bağlantılarını yalnızca VPN
-olarak ele almasına izin verir. Bu yüzden Shroudly, Android'in VpnService
+olarak ele almasına izin verir. Bu yüzden Gaddar, Android'in VpnService
 özelliğiyle telefonun içinde yerel bir tünel kurar. Uygulamalarınızın
-bağlantıları uygulamanın içindeki Shroudly motoruna gelir; motor yalnızca
+bağlantıları uygulamanın içindeki Gaddar motoruna gelir; motor yalnızca
 paketlerin nasıl bölündüğünü ve sıralandığını değiştirir, böylece DPI
-filtresi onları tanıyamaz. Bağlantılar sonra, Shroudly yokmuş gibi doğrudan
+filtresi onları tanıyamaz. Bağlantılar sonra, Gaddar yokmuş gibi doğrudan
 siteye gider. Hiçbir trafik bizim bir sunucumuzdan geçmez ve bağlantılarınızın
 içeriği okunmaz ya da değiştirilmez. DNS sorguları şifreli DNS (DNS over
 HTTPS) ile gönderilir.
 
-Shroudly bir gizlilik ya da anonimlik VPN'i değildir: IP adresinizi ya da
+Gaddar bir gizlilik ya da anonimlik VPN'i değildir: IP adresinizi ya da
 konumunuzu gizlemez.
 
 Özellikler
@@ -646,18 +646,18 @@ konumunuzu gizlemez.
   açılışlar daha hızlı olur
 - Android'in "Her zaman açık VPN" ayarıyla çalışır
 - 31 dil
-- Ücretsiz ve açık kaynak: https://github.com/umutxyp/Shroudly
+- Ücretsiz ve açık kaynak: https://github.com/umutxyp/Gaddar
 
 Bilmenizde yarar var
 - Android aynı anda tek bir VPN'e izin verir; başka bir VPN uygulaması ile
-  Shroudly birlikte açık olamaz.
+  Gaddar birlikte açık olamaz.
 - Bazı engeller (örneğin kapalı bir site ya da doğrudan engellenmiş bir IP
   adresi) bağlantıların biçimini değiştirerek aşılamaz.
 - Koruma açıkken uygulama, çalışan kopyaların anonim canlı sayımına katılır
   (her oturumda değişen rastgele bir kimlik, başka hiçbir şey). Ayarlar'dan
   kapatabilirsiniz.
 
-Gizlilik: https://github.com/umutxyp/Shroudly#privacy
+Gizlilik: https://github.com/umutxyp/Gaddar#privacy
 ```
 
 Grafikler: 512×512 simge, 1024×500 öne çıkan görsel, en az 2 telefon ekran
@@ -679,13 +679,13 @@ dünyada. Play Console'da oluşturulan uygulamalar otomatik kaydedilir; aynı
 anahtarla imzalanan GitHub APK'sı da bu kayıttan yararlanır.
 
 Uygulama oluşturulup ilk paket yüklendikten sonra Play Console **Ana sayfa**'da
-`me.codeshare.shroudly` paketinin **kayıtlı** (registered) göründüğünü
+`com.gaddar.app` paketinin **kayıtlı** (registered) göründüğünü
 kontrol et.
 
 ## 9. Sıra (özet)
 
 1. D-U-N-S ile kuruluş hesabı.
-2. Uygulamayı oluştur (`Shroudly`, ücretsiz).
+2. Uygulamayı oluştur (`Gaddar`, ücretsiz).
 3. Uygulama imzalama: mevcut anahtarı PEPK ile yükle (3a, 3b). Google'ın
    anahtar üretmesine izin verme.
 4. Yükleme anahtarını üret, sertifikasını yükle, GitHub secret'larını ekle

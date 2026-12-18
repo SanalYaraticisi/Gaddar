@@ -2,7 +2,7 @@
  * advpolkit.c — Advanced mode started with the permission given once
  * (Linux). See advpolkit.h.
  */
-#if defined(__linux__) && defined(SHROUDLY_RAW)
+#if defined(__linux__) && defined(GADDAR_RAW)
   #ifndef _GNU_SOURCE
   #define _GNU_SOURCE
   #endif
@@ -40,10 +40,10 @@ int advpolkit_user_ok(const char *name) {
 int advpolkit_rules_text(char *out, size_t cap, const char *user) {
   if (!out || !advpolkit_user_ok(user)) return -1;
   int n = snprintf(out, cap,
-    "/* Shroudly: Advanced mode turns on without a password for %s, who allowed\n"
-    " * it once (core/src/advpolkit.h in Shroudly's source). Only Shroudly's own\n"
+    "/* Gaddar: Advanced mode turns on without a password for %s, who allowed\n"
+    " * it once (core/src/advpolkit.h in Gaddar's source). Only Gaddar's own\n"
     " * copy, which only root can change, and only to read the request %s's\n"
-    " * Shroudly left. Removed with Shroudly. */\n"
+    " * Gaddar left. Removed with Gaddar. */\n"
     "polkit.addRule(function (action, subject) {\n"
     "  if ((action.id == \"org.freedesktop.policykit.exec\" || action.id == \"" ADVPOLKIT_ACTION "\") &&\n"
     "      subject.user == \"%s\" && subject.local && subject.active &&\n"
@@ -58,10 +58,10 @@ int advpolkit_rules_text(char *out, size_t cap, const char *user) {
 int advpolkit_pkla_text(char *out, size_t cap, const char *user) {
   if (!out || !advpolkit_user_ok(user)) return -1;
   int n = snprintf(out, cap,
-    "# Shroudly: Advanced mode turns on without a password for %s, who allowed\n"
-    "# it once. Only Shroudly's own copy (" ADVPOLKIT_BIN "),\n"
-    "# which takes nothing but the request %s's Shroudly left. Removed with Shroudly.\n"
-    "[Shroudly Advanced mode for %s]\n"
+    "# Gaddar: Advanced mode turns on without a password for %s, who allowed\n"
+    "# it once. Only Gaddar's own copy (" ADVPOLKIT_BIN "),\n"
+    "# which takes nothing but the request %s's Gaddar left. Removed with Gaddar.\n"
+    "[Gaddar Advanced mode for %s]\n"
     "Identity=unix-user:%s\n"
     "Action=" ADVPOLKIT_ACTION "\n"
     "ResultAny=no\n"
@@ -71,20 +71,20 @@ int advpolkit_pkla_text(char *out, size_t cap, const char *user) {
 }
 
 /* ── Linux: the copy, the rule, and a start by it ───────────────────────── */
-#if defined(__linux__) && defined(SHROUDLY_RAW)
+#if defined(__linux__) && defined(GADDAR_RAW)
 
 static const char ACTION_TEXT[] =
   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
   "<!DOCTYPE policyconfig PUBLIC \"-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN\"\n"
   " \"http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd\">\n"
-  "<!-- Shroudly's Advanced mode, kept permission (core/src/advpolkit.h). Removed with Shroudly. -->\n"
+  "<!-- Gaddar's Advanced mode, kept permission (core/src/advpolkit.h). Removed with Gaddar. -->\n"
   "<policyconfig>\n"
-  "  <vendor>Shroudly</vendor>\n"
-  "  <vendor_url>https://github.com/umutxyp/Shroudly</vendor_url>\n"
-  "  <icon_name>shroudly</icon_name>\n"
+  "  <vendor>Gaddar</vendor>\n"
+  "  <vendor_url>https://github.com/umutxyp/Gaddar</vendor_url>\n"
+  "  <icon_name>gaddar</icon_name>\n"
   "  <action id=\"" ADVPOLKIT_ACTION "\">\n"
-  "    <description>Turn on Shroudly's Advanced mode</description>\n"
-  "    <message>Shroudly needs administrator permission to turn on Advanced mode.</message>\n"
+  "    <description>Turn on Gaddar's Advanced mode</description>\n"
+  "    <message>Gaddar needs administrator permission to turn on Advanced mode.</message>\n"
   "    <defaults>\n"
   "      <allow_any>auth_admin</allow_any>\n"
   "      <allow_inactive>auth_admin</allow_inactive>\n"
@@ -139,7 +139,7 @@ static int write_all(int fd, const void *buf, size_t len) {
 /* path written whole or not at all: a new file next to it, then renamed. */
 static int write_file(const char *path, const void *data, size_t len, mode_t mode) {
   char tmp[512];
-  if (snprintf(tmp, sizeof(tmp), "%s.shroudly-new", path) >= (int)sizeof(tmp)) return -1;
+  if (snprintf(tmp, sizeof(tmp), "%s.gaddar-new", path) >= (int)sizeof(tmp)) return -1;
   unlink(tmp);
   int fd = open(tmp, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, mode);
   if (fd < 0) return -1;
@@ -154,7 +154,7 @@ static int copy_self(const char *to) {
   int in = open("/proc/self/exe", O_RDONLY | O_CLOEXEC);
   if (in < 0) return -1;
   char tmp[512];
-  snprintf(tmp, sizeof(tmp), "%s.shroudly-new", to);
+  snprintf(tmp, sizeof(tmp), "%s.gaddar-new", to);
   unlink(tmp);
   int out = open(tmp, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0700);
   if (out < 0) { close(in); return -1; }
@@ -211,12 +211,12 @@ static void install(const char *user, long uid) {
   char text[2048], path[256];
   int n;
   if (is_dir("/etc/polkit-1") && polkit_dir(RULES_DIR) == 0 && (n = advpolkit_rules_text(text, sizeof(text), user)) > 0) {
-    snprintf(path, sizeof(path), RULES_DIR "/49-shroudly-advanced-%ld.rules", uid);
+    snprintf(path, sizeof(path), RULES_DIR "/49-gaddar-advanced-%ld.rules", uid);
     rules = write_file(path, text, (size_t)n, 0644) == 0;
   }
   /* polkit 0.105 has the localauthority folder; it needs the action too. */
   if (action && is_dir(PKLA_BASE) && polkit_dir(PKLA_DIR) == 0 && (n = advpolkit_pkla_text(text, sizeof(text), user)) > 0) {
-    snprintf(path, sizeof(path), PKLA_DIR "/shroudly-advanced-%ld.pkla", uid);
+    snprintf(path, sizeof(path), PKLA_DIR "/gaddar-advanced-%ld.pkla", uid);
     pkla = write_file(path, text, (size_t)n, 0644) == 0;
   }
   install_log(uid, rules || pkla, rules || pkla ? "" : "rule", rules, pkla, action);
@@ -225,9 +225,9 @@ static void install(const char *user, long uid) {
 /* "uninstall": this user's rule; the copy too when no one else kept it. */
 static int uninstall(long uid) {
   char path[256];
-  snprintf(path, sizeof(path), RULES_DIR "/49-shroudly-advanced-%ld.rules", uid);
+  snprintf(path, sizeof(path), RULES_DIR "/49-gaddar-advanced-%ld.rules", uid);
   unlink(path);
-  snprintf(path, sizeof(path), PKLA_DIR "/shroudly-advanced-%ld.pkla", uid);
+  snprintf(path, sizeof(path), PKLA_DIR "/gaddar-advanced-%ld.pkla", uid);
   unlink(path);
   snprintf(path, sizeof(path), ADVPOLKIT_DIR "/install-%ld.log", uid);
   unlink(path);
@@ -274,7 +274,7 @@ static int task(int *argc, char ***argv, long uid) {
   if (uid <= 0) return 2;
   char base[128], udir[160], req[192];
   snprintf(base, sizeof(base), "/run/user/%ld", uid);
-  snprintf(udir, sizeof(udir), "%s/shroudly-advanced", base);
+  snprintf(udir, sizeof(udir), "%s/gaddar-advanced", base);
   snprintf(req, sizeof(req), "%s/request", udir);
   if (!user_dir(base, uid) || !user_dir(udir, uid)) { fprintf(stderr, "no request folder\n"); return 2; }
   int fd = open(req, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
@@ -324,7 +324,7 @@ int advpolkit_main(int *argc, char ***argv) {
    * password): only ever for the request. */
   if (uid >= 0 && is_kept_copy()) {
     if (*argc == 2 && !strcmp((*argv)[1], "--polkit-task")) return task(argc, argv, uid);
-    fprintf(stderr, "this copy of the Advanced engine runs only for Shroudly's request\n");
+    fprintf(stderr, "this copy of the Advanced engine runs only for Gaddar's request\n");
     return 2;
   }
   for (int i = 1; i < *argc; i++) {

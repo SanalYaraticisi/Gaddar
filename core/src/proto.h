@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_PROTO_H
-#define SHROUDLY_PROTO_H
+#ifndef GADDAR_PROTO_H
+#define GADDAR_PROTO_H
 
 #include <stddef.h>
 #include <stdint.h>

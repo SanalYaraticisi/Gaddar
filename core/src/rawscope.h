@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_RAWSCOPE_H
-#define SHROUDLY_RAWSCOPE_H
+#ifndef GADDAR_RAWSCOPE_H
+#define GADDAR_RAWSCOPE_H
 
 #include <stddef.h>
 #include <stdint.h>

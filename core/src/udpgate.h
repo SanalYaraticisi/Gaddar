@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_UDPGATE_H
-#define SHROUDLY_UDPGATE_H
+#ifndef GADDAR_UDPGATE_H
+#define GADDAR_UDPGATE_H
 /*
  * udpgate — Advanced mode carries other programs' datagrams through the
  * user's own server.

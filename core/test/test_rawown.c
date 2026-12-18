@@ -8,12 +8,12 @@ static int fails = 0;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
 
 int main(void) {
-  CHECK(rawown_engine_name("shroudly-core.exe") == 1);
-  CHECK(rawown_engine_name("shroudly-core-adv.exe") == 1);
-  CHECK(rawown_engine_name("SHROUDLY-CORE.EXE") == 1);
-  CHECK(rawown_engine_name("Shroudly-Core") == 1);
-  CHECK(rawown_engine_name("shroudly.exe") == 0);          /* the app itself makes its own requests */
-  CHECK(rawown_engine_name("shroudly-cor") == 0);
+  CHECK(rawown_engine_name("gaddar-core.exe") == 1);
+  CHECK(rawown_engine_name("gaddar-core-adv.exe") == 1);
+  CHECK(rawown_engine_name("GADDAR-CORE.EXE") == 1);
+  CHECK(rawown_engine_name("Gaddar-Core") == 1);
+  CHECK(rawown_engine_name("gaddar.exe") == 0);          /* the app itself makes its own requests */
+  CHECK(rawown_engine_name("gaddar-cor") == 0);
   CHECK(rawown_engine_name("RiotClientServices.exe") == 0);
   CHECK(rawown_engine_name("chrome.exe") == 0);
   CHECK(rawown_engine_name("") == 0);

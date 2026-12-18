@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_ENGINE_H
-#define SHROUDLY_ENGINE_H
+#ifndef GADDAR_ENGINE_H
+#define GADDAR_ENGINE_H
 
 #include "platform.h"
 
@@ -177,7 +177,7 @@ __attribute__((format(printf, 1, 2)))
 void engine_printf(const char *fmt, ...);
 
 /* ── the whole run ───────────────────────────────────────────────────────
- * What the shroudly-core program does (main.c): read the options, start the
+ * What the gaddar-core program does (main.c): read the options, start the
  * SOCKS port, print the ready line, then obey the commands read from `in`
  * (STATS, PROBE, LEARN, STOP) until STOP or the end of `in`, and print the
  * stopped line. Events go to `out`. Returns the program's exit code.

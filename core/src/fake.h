@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_FAKE_H
-#define SHROUDLY_FAKE_H
+#ifndef GADDAR_FAKE_H
+#define GADDAR_FAKE_H
 
 #include "platform.h"
 #include "proto.h"
@@ -27,7 +27,7 @@
  * macOS offers neither mechanism, for the same reason.
  */
 #if defined(__linux__)
-#define SHROUDLY_HAS_FAKE 1
+#define GADDAR_HAS_FAKE 1
 #endif
 
 /* 1 when this build can send decoys. */

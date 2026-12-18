@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_SOCKSUDP_H
-#define SHROUDLY_SOCKSUDP_H
+#ifndef GADDAR_SOCKSUDP_H
+#define GADDAR_SOCKSUDP_H
 
 #include "platform.h"
 

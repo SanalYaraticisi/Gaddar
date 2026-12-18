@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_STRATEGY_H
-#define SHROUDLY_STRATEGY_H
+#ifndef GADDAR_STRATEGY_H
+#define GADDAR_STRATEGY_H
 
 #include <stddef.h>
 #include <stdint.h>

@@ -35,12 +35,12 @@
  * This defeats stateful DPI (Iran/China) and the inbound-RST teardown Turkish
  * networks (Türk Telekom, Turkcell) use, which the userspace engine cannot.
  *
- * Compiled only when SHROUDLY_RAW is defined, on Windows. Links against
+ * Compiled only when GADDAR_RAW is defined, on Windows. Links against
  * WinDivert.dll (and needs WinDivert.sys + WinDivert64.sys present at runtime).
  * Requires Administrator (the driver loads on first open).
  *
  * The x64 Windows package ships WinDivert.dll + WinDivert64.sys next to
- * shroudly-core-adv.exe (scripts/fetch-windivert.js). WinDivert has no ARM64
+ * gaddar-core-adv.exe (scripts/fetch-windivert.js). WinDivert has no ARM64
  * build. If the driver cannot load, the backend reports an error and the app
  * falls back to the default engine.
  *
@@ -49,7 +49,7 @@
  * code is what tells a missing file from Windows or an antivirus refusing
  * the driver (electron/security-block.js), which is what usually stops it.
  */
-#ifdef SHROUDLY_RAW
+#ifdef GADDAR_RAW
 #ifdef _WIN32
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -161,13 +161,13 @@ static void report_windivert_error(const char *code, const char *what, DWORD err
  * happens:
  *   - another program that used WinDivert (GoodbyeDPI, zapret, a VPN) left
  *     its service pointing at a folder since deleted;
- *   - the kernel cannot read the folder Shroudly runs from (a network or
+ *   - the kernel cannot read the folder Gaddar runs from (a network or
  *     substituted drive, a folder only this user can see).
  * repair_stale_service deletes a stopped "WinDivert" service: stopped, no
  * one uses it, and the next open makes a fresh one. One that runs is
  * someone's in use and stays. use_system_copy then puts the driver where
  * the kernel can always read it and only an administrator can write
- * (Common Files\Shroudly, from the registry, never from the environment)
+ * (Common Files\Gaddar, from the registry, never from the environment)
  * and loads it from there. Each says what it did in a "driver" line. */
 static HMODULE g_wd_mod;
 
@@ -249,7 +249,7 @@ static int use_system_copy(void) {
   dst[MAX_PATH - 1] = 0;
   size_t dl = wcslen(dst);
   if (dl < 3 || dst[1] != L':' || dl + 40 >= MAX_PATH) goto out;
-  wcscat(dst, L"\\Shroudly");
+  wcscat(dst, L"\\Gaddar");
   if (!CreateDirectoryW(dst, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) goto out;
   DWORD at = GetFileAttributesW(dst);
   if (at == INVALID_FILE_ATTRIBUTES || !(at & FILE_ATTRIBUTE_DIRECTORY) || (at & FILE_ATTRIBUTE_REPARSE_POINT)) goto out;
@@ -668,7 +668,7 @@ static int strong_fits(const proto_info *pi, int dport, const uint8_t *pkt, int 
 /* tlsrec grows a ClientHello only as a program's TLS library sent it, on a
  * connection of a program other than the app's engine (rawown.h): the engine
  * shapes its own connections with the technique it found for each site, and
- * growing them again broke nearly every site through Shroudly in 2.6.29. A
+ * growing them again broke nearly every site through Gaddar in 2.6.29. A
  * ClientHello already in several records (the engine's own split) is left
  * too, and so is a first segment that went the stronger way before (its
  * bytes may be at the server cut that way). A connection that grew already
@@ -1393,7 +1393,7 @@ void raw_windows_pause(void) {
 
 void raw_windows_resume(void) { InterlockedExchange(&g_standby, 0); }
 
-/* Every stop path: the watchdog's (a stop request, Shroudly gone; the process
+/* Every stop path: the watchdog's (a stop request, Gaddar gone; the process
  * ends right after) and the end of the packet loop. The handle is taken once,
  * whichever comes first. */
 void raw_windows_stop(void) {
@@ -1410,4 +1410,4 @@ void raw_windows_stop(void) {
 }
 
 #endif /* _WIN32 */
-#endif /* SHROUDLY_RAW */
+#endif /* GADDAR_RAW */

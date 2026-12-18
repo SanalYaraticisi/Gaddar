@@ -1,5 +1,5 @@
-#ifndef SHROUDLY_PROBE_H
-#define SHROUDLY_PROBE_H
+#ifndef GADDAR_PROBE_H
+#define GADDAR_PROBE_H
 
 #include "engine.h"
 
