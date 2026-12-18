@@ -74,6 +74,7 @@ jobs:
             fi
             git commit --no-edit
           fi
+          python3 -m pip install --quiet pillow
           python3 scripts/gaddar-rebrand.py
           node android/scripts/gen-strings.js
           echo "${{ steps.up.outputs.upstream }}" > .upstream-version
